@@ -7,7 +7,7 @@ book:
     tools:
       - icon: file-pdf
         text: "Download PDF"
-        href: https://github.com/rich-ramsey/doing-psych-brain-science/raw/main/_book-pdf/Doing-Psychological-and-Brain-Science-Research--A-Field-Report-On-Scientific-Workflows.pdf
+        href: https://github.com/rich-ramsey/doing-psych-brain-science/raw/main/_book-pdf/Doing-Psychological-and-Brain-Science-Research.pdf
         target: _blank
   chapters:
     - index.qmd
