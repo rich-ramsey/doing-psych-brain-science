@@ -6,14 +6,24 @@
 Establish a workflow for making inferences, which is general enough that it can be used in a wide range of settings [@mcelreathStatisticalRethinkingBayesian2020; @gelmanBayesianWorkflow2026].
 :::
 
+```{r}
+#| label: setup
+#| include: false
+
+library(tibble)
+library(ggplot2)
+library(ggdist)
+library(patchwork)
+```
+
 The approach described here follows aspects of Bayesian workflows that have been outlined by several researchers [@mcelreathStatisticalRethinkingBayesian2020; @kruschkeDoingBayesianData2015; @gelmanBayesianWorkflow2020; @gelmanBayesianWorkflow2026].
-We implement the approach in R using [brms](https://paulbuerkner.com/brms/) and [Stan](https://mc-stan.org/). 
+We implement the approach in R using [`brms`](https://paulbuerkner.com/brms/) and [`Stan`](https://mc-stan.org/). 
 Of course, this is not the only principled approach to data analysis. 
 It is the one we use, and it is general enough to handle the vast majority of data structures encountered in cognitive and brain science.
 
 A disclaimer: we do not use the entire workflow in every project (although I wish we did).
-Instead, given that we find the general approach very satisfying, and we borrow from it whenever we can in combination with other tools and approaches.
-In the subsections that follow, we outline key features of our preferred inferential workflow, along with some cautionary notes and examples.
+Instead, because we find the general approach very satisfying, we borrow from it whenever we can, in combination with other tools and approaches.
+In the subsections that follow, I outline key features of our preferred inferential workflow, along with some cautionary notes and examples.
 
 ## Why an inferential workflow?
 
@@ -22,7 +32,7 @@ Instead, we try to embrace a workflow approach to inference, which involves a se
 The distinction matters because it changes what you are trying to do.
 You are not trying to produce a p-value in a ritualistic manner [@gigerenzerStatisticalRitualsReplication2018].
 You are trying to build a model of the process that generated your data, check whether it is a reasonable model, and use it to update your uncertainty about the question you started with.
-Fully and consistently embracing a worked-up inferential workflow remains an ambition for my group, rather than a consistent reality.
+Fully and consistently embracing a worked-up inferential workflow remains an ambition for my lab, rather than a consistent reality.
 But the change in mindset from a testing strategy to a workflow fundamentally changes what you might be able to expect from a research endeavour.
 
 ## Caution first, last and always
@@ -82,9 +92,6 @@ Here are four possibilities based on simulated data, just to illustrate the proc
 #| message: false
 #| warning: false
 #| code-fold: true
-library(tidyverse)
-library(ggdist)
-library(patchwork)
 
 # Fixed x-axis so zero sits in the same position across all four panels
 x_lim <- c(-150, 150)
@@ -190,14 +197,14 @@ Richard McElreath's textbook [@mcelreathStatisticalRethinkingBayesian2020] sugge
 If it turns out that a simpler, single level model is most appropriate, then that's fine.
 In our experience working in cognitive psychology and neuroscience, where data typically spans repeat observations within participants and/or stimulus types, this default expectation is sensible.
 We also adopt a maximal varying effects structure whenever possible, based on the suggestions by Dale Barr and colleagues [@barrRandomEffectsStructure2013].
-And this is one reason why we use a Bayesian approach to building regression models because frequentist equivalents, such as those built lme4, frequently fail to converge. 
-On a practical level, therefore, we are able to consistently fit fairly complex models, with the cost being that they take more time to setup and they take longer to build.
+And this is one reason why we use a Bayesian approach to building regression models because frequentist equivalents, such as those built using lme4, frequently fail to converge. 
+On a practical level, therefore, we are able to consistently fit fairly complex models, with the cost being that they take more time to set up, and they take longer to build.
 
 ## The value of posterior predictions
 
 Posterior predictions are predicted data values that are generated from your model.
 They can be useful for at least two reasons. 
-First, as part of a model checking procedure, they can be useful to check that your model can create data looks like the original data.
+First, as part of a model checking procedure, they can be useful to check that your model can create data that looks like the original data.
 Second, to draw inferences, rather than interpret coefficients and model parameters, it can often be more intuitive to take complex models and make predictions in the natural scale that the observations were made in [@arel-bundockHowInterpretStatistical2024; @arel-bundockModelMeaningHow2025; @rohrerModelsPredictionMachines2026]. 
 Rather than trying to directly interpret parameters in a regression model, you get values on the natural scale as a function of the research design.
-This textbook by Vincent Arel-Bundock [Model to meaning](https://marginaleffects.com/) is a really helpful starting point with easy-to-use code and practical examples.
+This textbook by Vincent Arel-Bundock [Model to meaning](https://marginaleffects.com/) is a really helpful starting point with easy-to-use code and practical example [@arel-bundockModelMeaningHow2025].

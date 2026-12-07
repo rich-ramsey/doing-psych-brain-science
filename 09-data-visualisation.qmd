@@ -3,15 +3,27 @@
 ::: {.callout-tip}
 ## tl;dr
 
-Make your data sing with [ggplot2](https://ggplot2.tidyverse.org/) [@nordmannDataVisualizationUsing2022; @healyDataVisualizationPractical2019].
+Make your data sing with [`ggplot2`](https://ggplot2.tidyverse.org/) [@nordmannDataVisualizationUsing2022; @healyDataVisualizationPractical2019].
 :::
+
+```{r}
+#| label: setup
+#| include: false
+
+library(dplyr)
+library(ggplot2)
+library(palmerpenguins)
+library(ggdist)
+library(patchwork)
+library(brms)
+```
 
 Visualisation is not a final step. 
 It is a practice that runs through the entire research workflow from data simulation, to the first look at raw data to the figures in a paper. 
 Treating it as decoration, something to be polished once the analysis is done, misses most of its value.
 
 We actually do not find the process of data visualisation to be particularly intuitive or easy, and we are always trying to find better ways to plot aspects of our data and models.
-Fortunately, help is at hand, as there are several excellent resources that have helped develop our thinking and that warrant a close read in our view [@healyDataVisualizationPractical2019; @nordmannDataVisualizationUsing2022; @gabryVisualizationBayesianWorkflow2019; @kayGgdistVisualizationsDistributions2024].
+Fortunately, help is at hand, as there are several excellent resources that have helped develop our thinking and that warrant a close read in our view [@healyDataVisualizationPractical2019; @nordmannDataVisualizationUsing2022; @gabryVisualizationBayesianWorkflow2019; @kayGgdistVisualizationsDistributions2024; @rougierTenSimpleRules2014; @weissgerber2015].
 
 
 ## Guiding principles
@@ -31,28 +43,22 @@ Given the vast range of options in terms of aesthetics and layouts, we seek pre-
 
 ## Our current stack
 
-- [ggplot2](https://ggplot2.tidyverse.org/) as the foundation.
-- [ggdist](https://mjskay.github.io/ggdist/) for distributional plots and posterior visualisation of model objects.
-- [patchwork](https://patchwork.data-imaginist.com/) for multi-panel figures.
+- [`ggplot2`](https://ggplot2.tidyverse.org/) as the foundation.
+- [`ggdist`](https://mjskay.github.io/ggdist/) for distributional plots and posterior visualisation of model objects.
+- [`patchwork`](https://patchwork.data-imaginist.com/) for multi-panel figures.
 
 ## Some examples
 
 The four plots below illustrate the guiding principles described above, using the `palmerpenguins` dataset throughout.
 They are assembled into a single figure using `patchwork`.
 
-We first get some data and fit a model in brms.
+First, load some data and fit a model in `brms`.
 
 ```{r}
 #| label: setup-dataviz
 #| code-fold: true
 #| message: false
 #| warning: false
-library(tidyverse)
-library(palmerpenguins)
-library(ggdist)
-library(patchwork)
-library(brms)
-library(RColorBrewer)
 
 # Remove rows with missing values in key columns
 penguins_clean <- penguins |>
@@ -82,7 +88,7 @@ if (!file.exists("models/m_penguins.rds")) {
 }
 ```
 
-And then we show some plots.
+Then make some plots.
 The top row is raw data.
 The bottom row is from the fitted model object.
 
@@ -178,7 +184,7 @@ p_c <- pp_check(
   theme_book()
 
 # --- Plot D: Quantile intervals ---
-# Median with nested 50%, 80%, and 95% intervals per species and sex.
+# Median with nested 66% and 95% intervals per species and sex.
 # A clean way to communicate uncertainty without a full distribution.
 p_d <- penguins_clean |>
   ggplot(aes(x = species, y = bill_length_mm)) +
@@ -188,7 +194,6 @@ p_d <- penguins_clean |>
     .width = c(0.66, 0.95),
     position = position_dodge(0.4),
     colour = "black",
-    #fill = after_stat(level),
     alpha = 0.7
   ) +
   scale_fill_brewer(na.translate = FALSE) +

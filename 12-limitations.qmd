@@ -25,7 +25,7 @@ And one may not use **any** of the tools that I presented, but instead use anoth
 As outlined in the @sec-overview section, the workflow that we use spans a number of interconnected tools. 
 And depending on your familiarity with such tools, the sheer volume can be overwhelming.
 If you do decide to adopt aspects of this workflow, I suggest embracing principles of effective behaviour change [@poldrackHardBreakWhy2021].
-And watch this [documentary](https://en.wikipedia.org/wiki/The_Weight_of_the_Nation) on weight loss programme effectiveness, which is instructive and engaging when it comes to thinking about principles of effective behaviour change.
+And watch this [documentary](https://en.wikipedia.org/wiki/The_Weight_of_the_Nation) on the effectiveness of weight loss programmes, which is instructive and engaging when it comes to thinking about principles of effective behaviour change.
 
 Some quick starting points would be: 
 

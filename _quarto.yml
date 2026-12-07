@@ -6,15 +6,20 @@ profile:
       - [html, pdf] 
   
 book:
-  title: "Doing Psychological and Brain Science Research: A Field Report On Scientific Workflows"
-  author: "Rich Ramsey"
-  version: "0.1"
+  title: "Doing Psychological and Brain Science Research"
+  subtitle: "A Field Report On Scientific Workflows"
+  author: 
+    - name: "Rich Ramsey"
+      orcid: 0000-0002-0329-2112
+      email: git.ramsey@gmail.com
+      url: https://rich-ramsey.com
+  version: "1.0.0"
   date: today
   repo-url: https://github.com/rich-ramsey/doing-psych-brain-science
   repo-actions: [issue, source]
 
   page-footer:
-    left: "© Rich Ramsey, ETH Zürich. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+    left: "© Rich Ramsey. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
     right:
       - icon: github
         href: https://github.com/rich-ramsey/doing-cognitive-brain-science

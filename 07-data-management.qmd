@@ -6,11 +6,23 @@
 Read this book by [Chrystal Lewis](https://cghlewis.com/) from cover to cover [@lewisDataManagementLargeScale2024], and check out here fabulous [blog posts](https://cghlewis.com/blog).
 :::
 
+```{r}
+#| label: setup
+#| include: false
+
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(tibble)
+library(knitr)
+library(kableExtra)
+```
+
 Data management is the least glamorous part of the research workflow and probably one of the most foundational. 
 The decisions made about how to structure, name, and document data before and during collection determine how smoothly everything downstream goes, as well as the degree to which FAIR principles are satisfied. 
 Retrofitting good data management onto a badly organised dataset is painful. 
 Starting with it costs very little.
-And it is something that my team and I could very much improve upon.
+And it is something that my lab could very much improve upon.
 
 This is another big topic, one that fills an entire book [@lewisDataManagementLargeScale2024].
 Here, I just highlight five aspects that do not cost too much time or effort, but really add value in our experience.
@@ -46,7 +58,7 @@ A data dictionary is a standardised way of reporting features of all variables i
 Every person who has worked with behavioural data has at some point encountered a dataset where it is unclear which way round the coding goes.
 A data dictionary makes that unambiguous.
 To make this concrete, consider a typical reaction time dataset with five variables.
-First, we simulate the data and take a look at the first few rows.
+First, I simulate some reaction time data and take a look at the first few rows.
 
 ```{r}
 #| label: tbl-rt-head
@@ -55,12 +67,10 @@ First, we simulate the data and take a look at the first few rows.
 #| message: false
 #| warning: false
 #| echo: false
-library(tidyverse)
-library(kableExtra)
 
 # Simulate a typical RT dataset
 # 10 participants, 10 items, 2 conditions, RT in ms, accuracy as 0/1
-set.seed(123)
+set.seed(1234)
 
 dat <- crossing(
   subj = str_pad(1:10, width = 2, pad = "0"),
@@ -83,20 +93,10 @@ dat <- crossing(
 # Show the first six rows
 dat |>
   head() |>
-  knitr::kable(
+  kable(
     col.names = c("subj", "item", "condition", "rt", "acc"),
     align = "lllrr"
   )
-
-# head() |>
-# kbl(
-#   col.names = c("subj", "item", "condition", "rt", "acc"),
-#   align     = "lllrr"
-# ) |>
-# kable_styling(
-#   bootstrap_options = c("striped", "hover"),
-#   full_width        = FALSE
-# )
 ```
 
 The dataset has `r nrow(dat)` rows (`r n_distinct(dat$subj)` participants × `r n_distinct(dat$item)` items × `r n_distinct(dat$condition)` conditions) and `r ncol(dat)` variables.
@@ -151,20 +151,20 @@ tbl <- tibble(
     "primary"
   )
 ) |>
-  knitr::kable(align = "llllll")
+  kable(align = "llllll")
 
-if (knitr::is_html_output()) {
+if (is_html_output()) {
   tbl |>
-    kableExtra::kable_styling(
+    kable_styling(
       bootstrap_options = c("striped", "hover"),
       full_width = TRUE
     ) |>
-    kableExtra::column_spec(1, bold = TRUE, monospace = TRUE, width = "10%") |>
-    kableExtra::column_spec(2, width = "20%") |>
-    kableExtra::column_spec(3, width = "10%") |>
-    kableExtra::column_spec(4, width = "15%") |>
-    kableExtra::column_spec(5, width = "35%") |>
-    kableExtra::column_spec(6, width = "10%")
+    column_spec(1, bold = TRUE, monospace = TRUE, width = "10%") |>
+    column_spec(2, width = "20%") |>
+    column_spec(3, width = "10%") |>
+    column_spec(4, width = "15%") |>
+    column_spec(5, width = "35%") |>
+    column_spec(6, width = "10%")
 } else {
   tbl
 }

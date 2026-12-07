@@ -11,13 +11,13 @@ For centuries (or longer) scientists have been confronted with this problem.
 This book just takes a snapshot of how modern tools can be arranged into a workflow to address it.
 
 What follows is not a suggestion that this workflow is "correct" in any meaningful way. 
-It is just one concrete template of a workflow that gets closer to a reality where we can meet the fundamental challenge that our work can be easy to access and verify.
+It is just one concrete template of a workflow that gets closer to a reality where research materials are easy to access and verify.
 As such, this book is a field report on current scientific workflows from an active cognitive neuroscience lab. 
 It is not a manifesto for change or a best-practice manual.
 
 ## Who is this book for
 
-This book is primarily written for future me (so I don't forget), as well as for people in my group and for collaborators. 
+This book is primarily written for future me (so I don't forget), as well as for people in my lab and for collaborators. 
 The hope is that it replaces conversations that tend to happen repeatedly as new people join a project. 
 Such conversations are necessary but hard to scale, and people cannot reasonably retain everything instantly. 
 
@@ -27,16 +27,19 @@ Ultimately, the book is situated in psychological and brain science research, si
 
 ## Prerequisites
 
-- No prior material understanding of psychology or cognitive neuroscience is required: it is the principles and infrastructure that matters most, rather than domain-specific topics or methods. 
-- Basic programming skills in R (or another language).
-- Familiarity with the basic aims of common data analysis and statistical approaches. 
-- Some basic sense of common research designs, such as experimental vs. cross-sectional designs.
-- An understanding that much of psychology and cognitive neuroscience research involves data collected from human participants.
+The book is written to be accessible to a broad audience.
+You do not need a background in psychology or cognitive neuroscience. 
+The focus is on the principles and infrastructure of research workflows, rather than domain-specific topics or methods.
+
+That said, the following may be helpful: 
+
+- Some experience of collecting or analysing data from human participants.
+- Some programming experience in R (or another language).^[The book can be read without coding experience, but you will get more from the worked examples if you can run and adapt the code yourself.]
 
 ## Basic structure 
 
 After introductory chapters, which provide relevant historical context and general aims and scope, the book follows the rough chronology of a research project — from the initial commitment to make your work findable and reusable, through planning, data management, processing, visualisation, and analysis, to dissemination. 
-The infrastructure that holds all of this together (code, version control, reproducible pipelines) gets its own chapter early on, because without it the rest is harder.
+The infrastructure that holds all of this together (code, version control, reproducible pipelines) gets its own chapter early on, because without it the rest is harder to understand.
 Each chapter is short by design. 
 The goal is to be clear about what we do and not to be comprehensive.
 Where others have written better and more technical accounts of a particular topic, I point to them and move on.
@@ -47,8 +50,7 @@ There are two broad themes that intersect across the book.
 
 **Theme 1:** Domain-general software tools that are likely to be relevant for ***any*** scientific project.
 
-**Theme 2:** A scienfitic workflow for research projects in psychology, neuroscience and related disciplines.
-
+**Theme 2:** A scientific workflow for research projects in psychology, neuroscience and related disciplines.
 
 ## What this book is not
 
@@ -71,10 +73,18 @@ The tools are one implementation of those principles.
 
 ## How should you read this book?
 
-Ideally, the book is intended to be read linearly, as the chapters do build on each other.
-And the later chapters may be easier to digest and understand if you understand the basic aims and setup.
-However, each chapter is largely self-contained and can be read in isolation.
-Therefore, if there is a particular topic that you want to focus on, then just go straight to that chapter.
+The chapters build on each other, so the book works best read from start to finish.
+The later chapters in particular will be easier to follow once you understand the basic aims and setup.
+That said, each chapter is largely self-contained, so if you want to focus on a particular topic, feel free to go straight to that chapter.
+
+The book is written in the first person because the arguments and choices in it are mine, and so are its mistakes.
+Many of the ideas came from the wider literature, and I brought them into my lab.
+Turning them into a workflow that actually works in practice was something I did together with members of my lab, and when I describe what "my lab" does, I mean practices we developed in this way.
+When I write "we" or "our", I mean my lab, and the practices described are ones we use in our day-to-day work.
+
+This book is designed to be read online, where it is kept up to date and the links, code and navigation work best.
+A PDF version is also available if you prefer to read offline or in print (use the download icon in the sidebar).
+The PDF is a snapshot of the online version at the time of rendering, so the online version should be treated as the definitive copy.
 
 ## Living document and updates
 
@@ -89,22 +99,39 @@ The purpose of this book is to provide a practical example of a current scientif
 Therefore, in the sections on infrastructure and software, I will discuss tools that I use, rather than develop myself.
 This means that I am very much a beginner in the software space and I use these tools out of what I perceive to be a necessary condition of doing modern science.
 
+I used Claude (Anthropic) for drafting code, as well as editing parts of the text. 
+I reviewed and verified all suggestions.
+
 ## Acknowledgements
 
-## License and citation
+I thank the following people for helpful comments on an earlier version of this book: Sven Panis and Ryssa Moffat.
+I also thank lab members from over the years, as well as collaborators, for helping to shape my thinking on these topics.
 
-© Rich Ramsey, ETH Zürich. Licensed under 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+## License
+
+© Rich Ramsey (2026). 
+
+Text and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Code licensed under the [MIT License](https://opensource.org/licenses/MIT).
+
+## Citation
+
+Please cite as:
+
+Ramsey, R. (2026). *Doing Psychological and Brain Science Research: A Field Report On Scientific Workflows.* [https://rich-ramsey.github.io/doing-psych-brain-science/](https://rich-ramsey.github.io/doing-psych-brain-science/). doi: TBC
 
 ```{r}
+#| label: citation
 #| eval: false
+#| code-summary: "Show BibTeX entry"
 
-@book{RamseyDoingPsychBrainScience2026,
+@book{ramsey-doing-psych-brain-science-2026,
   title = {Doing Psychological and Brain Science Research: A Field Report On Scientific Workflows},
   author = {Ramsey, Richard},
   year = {2026},
-  month = {10},
-  edition = {version 0.1},
+  month = {12},
+  version = {1.0.0},
   url = {https://rich-ramsey.github.io/doing-psych-brain-science/}
 }
 ```

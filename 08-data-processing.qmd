@@ -3,8 +3,19 @@
 ::: {.callout-tip}
 ## tl;dr
 
-Learn to love [tidy data](https://tidyr.tidyverse.org/articles/tidy-data.html) and the [tidyverse](https://tidyverse.org/) [@wickhamDataScience2023]
+Learn to love [tidy data](https://tidyr.tidyverse.org/articles/tidy-data.html) and the [`tidyverse`](https://tidyverse.org/) [@wickhamDataScience2023; @hussey-data-book-26]
 :::
+
+```{r}
+#| label: setup
+#| include: false
+
+library(dplyr)
+library(ggplot2)
+library(palmerpenguins)
+library(knitr)
+library(kableExtra)
+```
 
 Data processing, which typically involves re-shaping and cleaning data, is where most of the actual work happens and where methods sections can fall somewhat silent. 
 A typical paper will describe the design in detail and the statistical model at length, and then dispose of everything in between with a far briefer set of notes and rest on allusions to "standard preprocessing." 
@@ -39,7 +50,7 @@ We find this helpful for many reasons:
 
 My feelings about using R + Tidyverse tools for data science is nicely summarised in this [post](https://borkar.substack.com/p/unlocking-zen-powerful-analytics) by Amol Borkar.
 
-More specifically, I like using dplyr verbs for at least four reasons.
+More specifically, I like using `dplyr` verbs for at least four reasons.
 
 1. The syntax is easy to understand and relies on a small set of verbs.
 2. They can be piped into a chain and easily commented.
@@ -56,7 +67,7 @@ In the following subsections, I outline each of these benefits in a little more 
 #| echo: false
 #| message: false
 #| warning: false
-verbs <- data.frame(
+verbs <- tibble(
   Verb = c(
     "`filter()`",
     "`select()`",
@@ -96,17 +107,17 @@ verbs <- data.frame(
 )
 
 tbl <- verbs |>
-  knitr::kable(col.names = c("Verb", "Purpose", "Example"))
+  kable(col.names = c("Verb", "Purpose", "Example"))
 
-if (knitr::is_html_output()) {
+if (is_html_output()) {
   tbl |>
-    kableExtra::kable_styling(
+    kable_styling(
       bootstrap_options = c("striped", "hover", "bordered"),
       full_width = TRUE,
       font_size = 14
     ) |>
-    kableExtra::column_spec(1, monospace = TRUE) |>
-    kableExtra::column_spec(3, monospace = TRUE)
+    column_spec(1, monospace = TRUE) |>
+    column_spec(3, monospace = TRUE)
 } else {
   tbl
 }
@@ -114,7 +125,7 @@ if (knitr::is_html_output()) {
 
 ### (2) Piping verbs together {.unnumbered}
 
-The real power of dplyr is chaining verbs with the pipe operator (`|>`).
+The real power of `dplyr` is chaining verbs with the pipe operator (`|>`).
 Each step reads as a plain-English instruction, and comments make the intent explicit.
 
 ```{r}
@@ -123,8 +134,6 @@ Each step reads as a plain-English instruction, and comments make the intent exp
 #| code-fold: false
 #| message: false
 #| warning: false
-library(tidyverse)
-library(palmerpenguins)
 
 # Start with the penguins dataset
 penguins |>
@@ -152,11 +161,11 @@ Each step is independently understandable, and the comments make it easy to retu
 
 ### (3) Seamless integration with ggplot2 {.unnumbered}
 
-Because dplyr and ggplot2 share the same data grammar, a pipeline can flow directly into a plot.
+Because `dplyr` and `ggplot2` share the same data grammar, a pipeline can flow directly into a plot.
 
 ```{r}
-#| label: fig-rt-plot
-#| fig-cap: "Bill length by species and sex in the Palmer Penguins dataset. Points show individual observations; error bars show 95% confidence intervals."
+#| label: fig-penguin-bill
+#| fig-cap: "Bill length by species and sex in the Palmer Penguins dataset. Points show individual observations."
 #| code-fold: false
 #| message: false
 #| warning: false
@@ -186,5 +195,5 @@ The wrangling and the visualisation are in one place, which means the figure is 
 ### (4) Functional programming {.unnumbered}
 
 Functional programming is a compact way to avoid writing step-by-step loops.
-For more information, see this [talk](https://www.youtube.com/watch?v=rz3_FDVt9eg) by Hadley Wickham and this [vignette](https://purrr.tidyverse.org/articles/purrr.html) of the tidyverse purrr package.
+For more information, see this [talk](https://www.youtube.com/watch?v=rz3_FDVt9eg) by Hadley Wickham and this [vignette](https://purrr.tidyverse.org/articles/purrr.html) of the `purrr` package.
 We find it helpful to think about data wrangling in this way, and we suspect it reduces the number of bugs in our code.

@@ -12,4 +12,8 @@ Errors, suggestions, and perspectives are welcome via the issue tracker: https:/
 
 ## License
 
-© Rich Ramsey. Licensed under CC BY 4.0.
+© Rich Ramsey (2026). 
+
+Text and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Code licensed under the [MIT License](https://opensource.org/licenses/MIT).

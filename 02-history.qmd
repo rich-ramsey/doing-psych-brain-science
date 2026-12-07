@@ -17,13 +17,13 @@ To make this concrete, let's look at a few moments in history.
 ## The emergence of the Royal Society (1600s)
 
 The motto of the UK's [Royal Society](https://royalsociety.org/about-us/who-we-are/history/) (founded in 1662), is 'nullius in verba', which means 'take nobody's word for it'.
-And indeed, in 1679, Edmond Halley travelled to Poland along with his own equipment to verify the observations made by Johannes Hevelius [@jonesHalleyAstronomer1957].
+And indeed, in 1679, Edmond Halley travelled to Poland along with his own research equipment to verify the observations made by Johannes Hevelius [@jonesHalleyAstronomer1957].
 This would have been costly, in terms of time and money, but clearly underscores the value placed on verification.
 But the world and science was not as widespread or as interconnected as it is now.
 
 ## The Industrial Publishing Complex (1950s onwards)
 
-From at least the 1950s onwards, academic publishing changed dramatically in pace, scale and reach with a proliferation of journals, institutions and people working as professional academics all over the world. 
+From at least the 1950s onwards, academic publishing changed dramatically in pace, scale and reach with a proliferation of journals, institutions and people working as professional academics all over the world [@buranyiStaggeringlyProfitableBusiness2017]. 
 But, prior to the mass availability of the internet, sharing research materials would have remained difficult and expensive. 
 And responsibilities were unclear and/or unspecified. 
 For example, should the journal host all raw materials and share them upon request from others?
@@ -34,7 +34,7 @@ As such, before the internet revolution changed things, there were legitimate pr
 
 Even when I did my PhD, in an era when the internet was very much widespread, the idea that raw data or code would be submitted alongside a journal submission was largely unheard of in disciplines associated with psychology and neuroscience.
 As an illustrative example of the times, as I prepared my very first journal article submission, I burned the raw data to a DVD (young people, see [here](https://en.wikipedia.org/wiki/Optical_disc_authoring)).
-In the next meeting with my supervisors, I placed the DVD in a jiffy bag and asked: do I address this to the Editor-in-Chief and send it to the journal's mailing address?
+In the next meeting with my supervisors, I placed the DVD in a mailing bag and asked: do I address this to the Editor-in-Chief and send it to the journal's mailing address?
 My supervisors laughed out loud.
 They then mentioned that they had heard about journals doing "data audits" before, but they didn't happen very often, and they had never been audited yet.
 
@@ -47,7 +47,7 @@ And it was also obvious that this was not how the public expected science to ope
 
 ## Towards "born open" science (2015 onwards)
 
-As we move towards the present day, attitudes are slowly shifting.
+Moving towards the present day, attitudes are slowly shifting.
 Instead of a static pdf document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is merely window dressing for everything else that supports the claims being made, such as data, code and experimental materials [@buckheitWaveLabReproducibleResearch1995; @donohoInvitationReproducibleComputational2010].
 The challenge now is to build workflows that can deliver in response to this challenge.
 What might that such a workflow look like, in terms of infrastructure in general and in terms of research workflows in cognitive neuroscience?

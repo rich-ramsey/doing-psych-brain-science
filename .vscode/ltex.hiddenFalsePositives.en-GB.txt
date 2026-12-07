@@ -1,0 +1,17 @@
+{"rule":"OXFORD_SPELLING_Z_NOT_S","sentence":"^\\QPrioritise low-hanging fruit first to get some easy and enjoyable wins under your belt.\\E$"}
+{"rule":"OXFORD_SPELLING_Z_NOT_S","sentence":"^\\QFor instance, maybe some research tools, such as MRI, EEG or pupillometry measures, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines.\\E$"}
+{"rule":"MORFOLOGIK_RULE_EN_GB","sentence":"^\\QMy feelings about using R + Tidyverse tools for data science is nicely summarised in this post by Amol Borkar.\\E$"}
+{"rule":"ENGLISH_WORD_REPEAT_BEGINNING_RULE","sentence":"^\\QThey fit nicely into a functional programming approach, which makes it easy to write compact loops.\\E$"}
+{"rule":"OXFORD_SPELLING_Z_NOT_S","sentence":"^\\QData Visualisation {#sec-data-visualisation}\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Q\"once the data have been collected, the most important decisions have already been done\".\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qit generates fully reproducible documents.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qprose and code (in multiple programming languages) are combined.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qthere is easy integration with version control systems that provide a single source of truth.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qcollaboration can easily be coordinated via shared access to a repository.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qone common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qextensions like quarto-preprint automate the formatting, so you can focus on the content.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qcitations are seamlessly integrated.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qit is free and open source.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qif your collaborators are not familiar with using Quarto and markdown documents, then it can be less straightforward.\\E$"}
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qif your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.\\E$"}
+{"rule":"MORFOLOGIK_RULE_EN_GB","sentence":"^\\QFor instance, preregistation has several benefits built-in by design as it prevents p-hacking, HARKing, and publication bias, whilst also placing constraints on underpowered studies @scheelExcessPositiveResults2021; @lakensBenefitsPreregistrationRegistered2024.\\E$"}

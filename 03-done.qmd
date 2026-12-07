@@ -6,16 +6,17 @@
 Science is **much** more than a static pdf article.
 :::
 
-Before getting into the details, it is worth being clear about what we are working towards.
+Before getting into the details, it is worth being clear about what the workflow is working towards.
 
-At the end of any research project involving data, there are a few things that, whenever possible, should exist in a usable state: the data, the code used to analyse it, and any other research materials that are needed to understand and reproduce what was done. 
+At the end of any research project involving data, there are a few things that, whenever possible, should exist in a usable state.
+These include the data, the code used to analyse it, and any other research materials that are needed to understand and reproduce what was done. 
 This is not a scientific argument. 
 It is closer to a basic obligation.
 
 Most psychological and brain science research is publicly funded. 
 The data collected, the analyses run, the findings reported were paid for by public money in the expectation that they would produce knowledge that is available to the public, to future researchers, to clinicians, to anyone with a legitimate interest. 
 Keeping those materials locked in a lab drive, or failing to document them well enough for anyone else to use them, is a failure of that obligation. 
-There can be legitimate exceptions to this obligation, such as in relation to participant privacy, commercial sensitivity, or genuine practical constraints, but they are fewer and further between than current practice implies [@chambersSevenDeadlySins2017].
+There can be legitimate exceptions to this obligation, such as in relation to participant privacy, commercial sensitivity, or genuine practical constraints, but they are a tiny minority of cases and far fewer than current practice implies [@chambersSevenDeadlySins2017].
 
 ## Towards FAIRness 
 
@@ -59,7 +60,7 @@ Once it exists, you cannot update it.
 The infrastructure described in the chapters that follow makes a different model possible. 
 A dataset lives in a version-controlled repository. 
 A codebook is a text file with a commit history. 
-A Zenodo deposit can have multiple versions, each with its own DOI, each traceable to a specific state of the project at a specific point in time. 
+A permanent deposit can have multiple versions, each with its own DOI, each traceable to a specific state of the project at a specific point in time (e.g., archived via [Zenodo](https://zenodo.org/)). 
 When someone finds a typo in a variable label, you fix it and commit. 
 When a preprocessing error is identified after publication, you correct it, document what changed and why, and release a new version. 
 The record of what happened is preserved. 

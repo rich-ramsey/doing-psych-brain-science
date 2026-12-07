@@ -126,6 +126,7 @@
           subfloat-numbering(n-super, subfloat-idx)
         })
         show figure.where(kind: kind): set figure.caption(position: position)
+        show figure.where(kind: kind): set figure(outlined: false)
 
         show figure: it => {
           let num = numbering(subcapnumbering, n-super, quartosubfloatcounter.get().first() + 1)
@@ -304,6 +305,10 @@
   toc_title: none,
   toc_depth: none,
   toc_indent: 1.5em,
+  lof: false,
+  lof-title: none,
+  lot: false,
+  lot-title: none,
   doc,
 ) = {
   // Set document metadata for PDF accessibility
@@ -401,10 +406,22 @@
     }
     block(above: 0em, below: 2em)[
     #outline(
-      title: toc_title,
+      title: title,
       depth: toc_depth,
       indent: toc_indent
     );
+    ]
+  }
+
+  if lof {
+    block(above: 0em, below: 2em)[
+    #outline(title: lof-title, target: figure.where(kind: "quarto-float-fig"));
+    ]
+  }
+
+  if lot {
+    block(above: 0em, below: 2em)[
+    #outline(title: lot-title, target: figure.where(kind: "quarto-float-tbl"));
     ]
   }
 
@@ -441,15 +458,17 @@
 #import "@preview/orange-book:0.7.1": book, part, chapter, appendices
 
 #show: book.with(
-  title: [Doing Psychological and Brain Science Research: A Field Report On Scientific Workflows],
+  title: [Doing Psychological and Brain Science Research],
+  subtitle: [A Field Report On Scientific Workflows],
   author: "Rich Ramsey",
-  date: "2026-10-29",
+  date: "2026-12-07",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
     if logo-info != none { image(logo-info.path, alt: logo-info.at("alt", default: none)) }
   },
   outline-depth: 3,
+  supplement-chapter: "Chapter",
 )
 
 
@@ -475,25 +494,26 @@ This book has one fundamental premise. The foundations of scientific claims shou
 
 Of course, the need to verify the foundations for other scientist's claims is far from a new problem. For centuries (or longer) scientists have been confronted with this problem. This book just takes a snapshot of how modern tools can be arranged into a workflow to address it.
 
-What follows is not a suggestion that this workflow is "correct" in any meaningful way. It is just one concrete template of a workflow that gets closer to a reality where we can meet the fundamental challenge that our work can be easy to access and verify. As such, this book is a field report on current scientific workflows from an active cognitive neuroscience lab. It is not a manifesto for change or a best-practice manual.
+What follows is not a suggestion that this workflow is "correct" in any meaningful way. It is just one concrete template of a workflow that gets closer to a reality where research materials are easy to access and verify. As such, this book is a field report on current scientific workflows from an active cognitive neuroscience lab. It is not a manifesto for change or a best-practice manual.
 
 #heading(level: 2, numbering: none)[Who is this book for]
 <who-is-this-book-for>
-This book is primarily written for future me (so I don't forget), as well as for people in my group and for collaborators. The hope is that it replaces conversations that tend to happen repeatedly as new people join a project. Such conversations are necessary but hard to scale, and people cannot reasonably retain everything instantly.
+This book is primarily written for future me (so I don't forget), as well as for people in my lab and for collaborators. The hope is that it replaces conversations that tend to happen repeatedly as new people join a project. Such conversations are necessary but hard to scale, and people cannot reasonably retain everything instantly.
 
 Of course, other psychology or brain science researchers may find it useful too. At the broadest level, given that the fundamentals apply to #strong[#emph[any]] quantitative project, folks in wider domains of behavioural science, medicine, biology, and neuroscience might be interested too. Ultimately, the book is situated in psychological and brain science research, since that is what I am familiar with.
 
 #heading(level: 2, numbering: none)[Prerequisites]
 <prerequisites>
-- No prior material understanding of psychology or cognitive neuroscience is required: it is the principles and infrastructure that matters most, rather than domain-specific topics or methods.
-- Basic programming skills in R (or another language).
-- Familiarity with the basic aims of common data analysis and statistical approaches.
-- Some basic sense of common research designs, such as experimental vs.~cross-sectional designs.
-- An understanding that much of psychology and cognitive neuroscience research involves data collected from human participants.
+The book is written to be accessible to a broad audience. You do not need a background in psychology or cognitive neuroscience. The focus is on the principles and infrastructure of research workflows, rather than domain-specific topics or methods.
+
+That said, the following may be helpful:
+
+- Some experience of collecting or analysing data from human participants.
+- Some programming experience in R (or another language).#footnote[The book can be read without coding experience, but you will get more from the worked examples if you can run and adapt the code yourself.]
 
 #heading(level: 2, numbering: none)[Basic structure]
 <basic-structure>
-After introductory chapters, which provide relevant historical context and general aims and scope, the book follows the rough chronology of a research project --- from the initial commitment to make your work findable and reusable, through planning, data management, processing, visualisation, and analysis, to dissemination. The infrastructure that holds all of this together (code, version control, reproducible pipelines) gets its own chapter early on, because without it the rest is harder. Each chapter is short by design. The goal is to be clear about what we do and not to be comprehensive. Where others have written better and more technical accounts of a particular topic, I point to them and move on.
+After introductory chapters, which provide relevant historical context and general aims and scope, the book follows the rough chronology of a research project --- from the initial commitment to make your work findable and reusable, through planning, data management, processing, visualisation, and analysis, to dissemination. The infrastructure that holds all of this together (code, version control, reproducible pipelines) gets its own chapter early on, because without it the rest is harder to understand. Each chapter is short by design. The goal is to be clear about what we do and not to be comprehensive. Where others have written better and more technical accounts of a particular topic, I point to them and move on.
 
 #heading(level: 2, numbering: none)[Themes]
 <themes>
@@ -501,7 +521,7 @@ There are two broad themes that intersect across the book.
 
 #strong[Theme 1:] Domain-general software tools that are likely to be relevant for #strong[#emph[any]] scientific project.
 
-#strong[Theme 2:] A scienfitic workflow for research projects in psychology, neuroscience and related disciplines.
+#strong[Theme 2:] A scientific workflow for research projects in psychology, neuroscience and related disciplines.
 
 #heading(level: 2, numbering: none)[What this book is not]
 <what-this-book-is-not>
@@ -518,7 +538,11 @@ Where specific tools are mentioned (e.g., R, brms, Stan, Git, OSF, Docker, Zenod
 
 #heading(level: 2, numbering: none)[How should you read this book?]
 <how-should-you-read-this-book>
-Ideally, the book is intended to be read linearly, as the chapters do build on each other. And the later chapters may be easier to digest and understand if you understand the basic aims and setup. However, each chapter is largely self-contained and can be read in isolation. Therefore, if there is a particular topic that you want to focus on, then just go straight to that chapter.
+The chapters build on each other, so the book works best read from start to finish. The later chapters in particular will be easier to follow once you understand the basic aims and setup. That said, each chapter is largely self-contained, so if you want to focus on a particular topic, feel free to go straight to that chapter.
+
+The book is written in the first person because the arguments and choices in it are mine, and so are its mistakes. Many of the ideas came from the wider literature, and I brought them into my lab. Turning them into a workflow that actually works in practice was something I did together with members of my lab, and when I describe what "my lab" does, I mean practices we developed in this way. When I write "we" or "our", I mean my lab, and the practices described are ones we use in our day-to-day work.
+
+This book is designed to be read online, where it is kept up to date and the links, code and navigation work best. A PDF version is also available if you prefer to read offline or in print (use the download icon in the sidebar). The PDF is a snapshot of the online version at the time of rendering, so the online version should be treated as the definitive copy.
 
 #heading(level: 2, numbering: none)[Living document and updates]
 <living-document-and-updates>
@@ -528,11 +552,25 @@ The book is intended to be a living document, which changes as things change in 
 <disclaimers>
 I am not a software engineer and I have no formal training in this domain. My training is in experimental psychology and cognitive neuroscience. The purpose of this book is to provide a practical example of a current scientific workflow based on my training and perspective as an active researcher. Therefore, in the sections on infrastructure and software, I will discuss tools that I use, rather than develop myself. This means that I am very much a beginner in the software space and I use these tools out of what I perceive to be a necessary condition of doing modern science.
 
+I used Claude (Anthropic) for drafting code, as well as editing parts of the text. I reviewed and verified all suggestions.
+
 #heading(level: 2, numbering: none)[Acknowledgements]
 <acknowledgements>
-#heading(level: 2, numbering: none)[License and citation]
-<license-and-citation>
-© Rich Ramsey, ETH Zürich. Licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].
+I thank the following people for helpful comments on an earlier version of this book: Sven Panis and Ryssa Moffat. I also thank lab members from over the years, as well as collaborators, for helping to shape my thinking on these topics.
+
+#heading(level: 2, numbering: none)[License]
+<license>
+© Rich Ramsey (2026).
+
+Text and figures are licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].
+
+Code licensed under the #link("https://opensource.org/licenses/MIT")[MIT License].
+
+#heading(level: 2, numbering: none)[Citation]
+<citation>
+Please cite as:
+
+Ramsey, R. (2026). #emph[Doing Psychological and Brain Science Research: A Field Report On Scientific Workflows.] #link("https://rich-ramsey.github.io/doing-psych-brain-science/"). doi: TBC
 
 #part[Introduction]
 = What's in your head?
@@ -565,19 +603,19 @@ white
 ]
 I remember taking a final year undergraduate class on neuropsychology and being utterly fascinated. The brain controlled movements, breathing, social interactions, disease, disorder, rehabilitation, expertise, and on and on. How could one #strong[#emph[not]] be fascinated?
 
-The potential seemed enormous. It immediately made me want to do a PhD in a related field. If only we could understand cognitive and brain "mechanisms" better, then all manner of possibilities and opportunities might open up to understand how humans experience in the world. And that genuine level of excitement about the #strong[#emph[potential]] of psychological and brain science research feels about as right today as it did back then in 2003.
+The potential seemed enormous. It immediately made me want to do a PhD in a related field. If only there was a better understanding of cognitive and brain "mechanisms", then all manner of possibilities and opportunities might open up to understand how humans experience in the world. And that genuine level of excitement about the #strong[#emph[potential]] of psychological and brain science research feels about as right today as it did back then in 2003.
 
 == Research materials are #strong[#emph[not]] routinely verified
 <research-materials-are-not-routinely-verified>
-But, how are research findings in relation to mental processes verified? How would we know if conclusions and subsequent societal decisions were based on solid foundations? A layperson may expect that a dispassionate, sober, professional, careful and "scientific" process exists for verifying scientific research. And they would be wrong. And that is a big problem.
+But, how are research findings in relation to mental processes verified? How would anyone know if conclusions and subsequent societal decisions were based on solid foundations? A layperson may expect that a dispassionate, sober, professional, careful and "scientific" process exists for verifying scientific research. And they would be wrong. And that is a big problem.
 
 For the vast majority of research reports in academic journals, the underlying research materials, such as data and code, are not available to #strong[#emph[anyone else]] to verify. This is because they were simply never shared in the first place. Even the academics who peer-review the work at the request of a journal, and who make a formal recommendation about the quality of the research, do not typically get access to these materials. Instead, all the reviewers see is a static pdf document and nothing else.
 
-Sometimes data and code are made "available on request". But, when these materials are formally requested they are often not provided @husseyDataNotAvailable2025. And in many cases, the written report is hidden behind paywalls and only available via subscription, which excludes many institutions and the public from access. In response, there have been some recent changes in culture and expectations that have led to more sharing of data and code @wilkinsonFAIRGuidingPrinciples2016, but this comes from a very low base and without widespread formal training or standardisation.
+Sometimes data and code are made "available on request". But, when these materials are formally requested they are often not provided @husseyDataNotAvailable2025. And in many cases, the written report is hidden behind paywalls and only available via subscription, which excludes many institutions and the public from access. In response, there have been some recent changes in culture and expectations that have led to more sharing of data and code @wilkinsonFAIRGuidingPrinciples2016, albeit from a low baseline level. More generally, such attempts are situated in an environment that lacks widespread formal training and standardisation of procedures to make sharing more efficient and effective.
 
 == Towards realising potential
 <towards-realising-potential>
-If we want to realise the potential of cognitive and brain science, one that seeks credibility and legitimacy to impact society, then a more professional approach to the fundamental importance of verification is required. If these fundamentals are not achieved (or even strived for in a meaningful manner) then one might ask: What's the point of doing the research in the first place? For example, if research cannot be accessed or used by other professional scientists easily and reliably, then what chance is there of making genuine societal impact in the domains of health, education or public policy? I agree with others that the chances are close to zero @arslanScienceNeedsDownvotes2026.
+To realise the potential of cognitive and brain science, one that seeks credibility and legitimacy to impact society, then a more professional approach to the fundamental importance of verification is required. If these fundamentals are not achieved (or even strived for in a meaningful manner) then one might ask: What's the point of doing the research in the first place? For example, if research cannot be accessed or used by other professional scientists easily and reliably, then what chance is there of making genuine societal impact in the domains of health, education or public policy? I agree with others that the chances are close to zero @arslanScienceNeedsDownvotes2026.
 
 = Historical context
 <sec-history>
@@ -611,21 +649,21 @@ The desire to check others' research is an old endeavour. And it is not easy to 
 
 == The emergence of the Royal Society (1600s)
 <the-emergence-of-the-royal-society-1600s>
-The motto of the UK's #link("https://royalsociety.org/about-us/who-we-are/history/")[Royal Society] (founded in 1662), is 'nullius in verba', which means 'take nobody's word for it'. And indeed, in 1679, Edmond Halley travelled to Poland along with his own equipment to verify the observations made by Johannes Hevelius @jonesHalleyAstronomer1957. This would have been costly, in terms of time and money, but clearly underscores the value placed on verification. But the world and science was not as widespread or as interconnected as it is now.
+The motto of the UK's #link("https://royalsociety.org/about-us/who-we-are/history/")[Royal Society] (founded in 1662), is 'nullius in verba', which means 'take nobody's word for it'. And indeed, in 1679, Edmond Halley travelled to Poland along with his own research equipment to verify the observations made by Johannes Hevelius @jonesHalleyAstronomer1957. This would have been costly, in terms of time and money, but clearly underscores the value placed on verification. But the world and science was not as widespread or as interconnected as it is now.
 
 == The Industrial Publishing Complex (1950s onwards)
 <the-industrial-publishing-complex-1950s-onwards>
-From at least the 1950s onwards, academic publishing changed dramatically in pace, scale and reach with a proliferation of journals, institutions and people working as professional academics all over the world. But, prior to the mass availability of the internet, sharing research materials would have remained difficult and expensive. And responsibilities were unclear and/or unspecified. For example, should the journal host all raw materials and share them upon request from others? And who would pay for any or all of this? As such, before the internet revolution changed things, there were legitimate practical barriers to sharing materials.
+From at least the 1950s onwards, academic publishing changed dramatically in pace, scale and reach with a proliferation of journals, institutions and people working as professional academics all over the world @buranyiStaggeringlyProfitableBusiness2017. But, prior to the mass availability of the internet, sharing research materials would have remained difficult and expensive. And responsibilities were unclear and/or unspecified. For example, should the journal host all raw materials and share them upon request from others? And who would pay for any or all of this? As such, before the internet revolution changed things, there were legitimate practical barriers to sharing materials.
 
 == My PhD days (2004-2007)
 <my-phd-days-2004-2007>
-Even when I did my PhD, in an era when the internet was very much widespread, the idea that raw data or code would be submitted alongside a journal submission was largely unheard of in disciplines associated with psychology and neuroscience. As an illustrative example of the times, as I prepared my very first journal article submission, I burned the raw data to a DVD (young people, see #link("https://en.wikipedia.org/wiki/Optical_disc_authoring")[here]). In the next meeting with my supervisors, I placed the DVD in a jiffy bag and asked: do I address this to the Editor-in-Chief and send it to the journal's mailing address? My supervisors laughed out loud. They then mentioned that they had heard about journals doing "data audits" before, but they didn't happen very often, and they had never been audited yet.
+Even when I did my PhD, in an era when the internet was very much widespread, the idea that raw data or code would be submitted alongside a journal submission was largely unheard of in disciplines associated with psychology and neuroscience. As an illustrative example of the times, as I prepared my very first journal article submission, I burned the raw data to a DVD (young people, see #link("https://en.wikipedia.org/wiki/Optical_disc_authoring")[here]). In the next meeting with my supervisors, I placed the DVD in a mailing bag and asked: do I address this to the Editor-in-Chief and send it to the journal's mailing address? My supervisors laughed out loud. They then mentioned that they had heard about journals doing "data audits" before, but they didn't happen very often, and they had never been audited yet.
 
 As a young trainee scientist, I was genuinely shocked that nobody else, other than my coauthors, would check the data. And even then, it was certainly not routine for co-authors to go through the data and analysis steps with a fine tooth comb. To be clear, I was very lucky to have such supportive, involved and generous supervisors. My observation is simply that there was a complete absence of industry standard on sharing research materials. Even in my naive researcher state, it was clear to me that this was not how science should be conducted. And it was also obvious that this was not how the public expected science to operate when spending taxpayer's money.
 
 == Towards "born open" science (2015 onwards)
 <towards-born-open-science-2015-onwards>
-As we move towards the present day, attitudes are slowly shifting. Instead of a static pdf document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is merely window dressing for everything else that supports the claims being made, such as data, code and experimental materials @buckheitWaveLabReproducibleResearch1995@donohoInvitationReproducibleComputational2010. The challenge now is to build workflows that can deliver in response to this challenge. What might that such a workflow look like, in terms of infrastructure in general and in terms of research workflows in cognitive neuroscience? That is what this book addresses, but from the perspective of one lab.
+Moving towards the present day, attitudes are slowly shifting. Instead of a static pdf document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is merely window dressing for everything else that supports the claims being made, such as data, code and experimental materials @buckheitWaveLabReproducibleResearch1995@donohoInvitationReproducibleComputational2010. The challenge now is to build workflows that can deliver in response to this challenge. What might that such a workflow look like, in terms of infrastructure in general and in terms of research workflows in cognitive neuroscience? That is what this book addresses, but from the perspective of one lab.
 
 = What Done Looks Like
 <sec-done>
@@ -655,11 +693,11 @@ body_background_color:
 white
 )
 ]
-Before getting into the details, it is worth being clear about what we are working towards.
+Before getting into the details, it is worth being clear about what the workflow is working towards.
 
-At the end of any research project involving data, there are a few things that, whenever possible, should exist in a usable state: the data, the code used to analyse it, and any other research materials that are needed to understand and reproduce what was done. This is not a scientific argument. It is closer to a basic obligation.
+At the end of any research project involving data, there are a few things that, whenever possible, should exist in a usable state. These include the data, the code used to analyse it, and any other research materials that are needed to understand and reproduce what was done. This is not a scientific argument. It is closer to a basic obligation.
 
-Most psychological and brain science research is publicly funded. The data collected, the analyses run, the findings reported were paid for by public money in the expectation that they would produce knowledge that is available to the public, to future researchers, to clinicians, to anyone with a legitimate interest. Keeping those materials locked in a lab drive, or failing to document them well enough for anyone else to use them, is a failure of that obligation. There can be legitimate exceptions to this obligation, such as in relation to participant privacy, commercial sensitivity, or genuine practical constraints, but they are fewer and further between than current practice implies @chambersSevenDeadlySins2017.
+Most psychological and brain science research is publicly funded. The data collected, the analyses run, the findings reported were paid for by public money in the expectation that they would produce knowledge that is available to the public, to future researchers, to clinicians, to anyone with a legitimate interest. Keeping those materials locked in a lab drive, or failing to document them well enough for anyone else to use them, is a failure of that obligation. There can be legitimate exceptions to this obligation, such as in relation to participant privacy, commercial sensitivity, or genuine practical constraints, but they are a tiny minority of cases and far fewer than current practice implies @chambersSevenDeadlySins2017.
 
 == Towards FAIRness
 <towards-fairness>
@@ -682,7 +720,7 @@ You can think about it like baking a cake. The cake you want is a FAIR, document
 <done-can-be-fluid-rather-than-static>
 There is a tempting but mistaken idea that making your work open and reproducible is something you do at the end of a project as a final administrative step before moving on. Upload the data, share the code, tick the box. This framing treats a research output as a static artifact, like a paper in print. Once it exists, you cannot update it.
 
-The infrastructure described in the chapters that follow makes a different model possible. A dataset lives in a version-controlled repository. A codebook is a text file with a commit history. A Zenodo deposit can have multiple versions, each with its own DOI, each traceable to a specific state of the project at a specific point in time. When someone finds a typo in a variable label, you fix it and commit. When a preprocessing error is identified after publication, you correct it, document what changed and why, and release a new version. The record of what happened is preserved. The current best version is available.
+The infrastructure described in the chapters that follow makes a different model possible. A dataset lives in a version-controlled repository. A codebook is a text file with a commit history. A permanent deposit can have multiple versions, each with its own DOI, each traceable to a specific state of the project at a specific point in time (e.g., archived via #link("https://zenodo.org/")[Zenodo]). When someone finds a typo in a variable label, you fix it and commit. When a preprocessing error is identified after publication, you correct it, document what changed and why, and release a new version. The record of what happened is preserved. The current best version is available.
 
 This is closer to how software is maintained than how academic papers are typically published. It requires a shift in how you think about a research output. Rather than a document that is finished, it is a project that is responsibly maintained. The overhead is low if the infrastructure is in place from the start. It is considerable if you are trying to retrofit it two years after data collection ended. None of this means a research project has no natural endpoint. It means that an endpoint is better understood as "in good enough shape that someone else could take it from here", rather than as "submitted and never touched again."
 
@@ -731,12 +769,11 @@ This chapter covers the general-purpose tools that make everything else in the w
 
 == Why borrow from software engineering?
 <why-borrow-from-software-engineering>
-The tools described here were not developed for science. They were developed by software engineers to solve related problems: how do you write code that works, that can be modified without breaking everything, that multiple people can work on simultaneously, and that you can return to six months later and still understand? These are exactly the problems a research lab faces with data and analysis code. The solutions transfer almost directly. This is a big area, which I do not attempt to cover in any great detail. Instead, in #ref(<sec-basic-infrastructure>, supplement: [Section]) below, I highlight three key aspects of infrastructure.
+The tools described here were not developed for science. They were developed by software engineers to solve related problems. How do you write code that works, that can be modified without breaking everything, that multiple people can work on simultaneously, and that you can return to six months later and still understand? These are exactly the problems a research lab faces with data and analysis code. The solutions transfer almost directly. This is a big area, which I do not attempt to cover in any great detail. Instead, in #ref(<sec-basic-infrastructure>, supplement: [Section]) below, I highlight three key aspects of infrastructure.
 
 == What if you don't feel like a software developer?
 <what-if-you-dont-feel-like-a-software-developer>
-I certainly don't feel like a software developer, and I have no credentials as one either. At the same time, in the process of doing science, I write code that analyses data, produces visualisations and builds models that #strong[DIRECTLY] substantiate the scientific conclusions that I make in published work. \
-If the materials used to make scientific claims should be routinely accessible and verifiable, then scientists have an obligation to make all computer code available. And such an obligation is orthogonal to your level of experience in programming and software development. Thus, I think we have to recognise a hard truth: if your code is not ready for public scrutiny, then your science is not ready for public consumption.
+I certainly don't feel like a software developer, and I have no credentials as one either. At the same time, in the process of doing science, I write code that analyses data, produces visualisations and builds models that #strong[DIRECTLY] substantiate the scientific conclusions that I make in published work. \ If the materials used to make scientific claims should be routinely accessible and verifiable, then scientists have an obligation to make all computer code available. And such an obligation is orthogonal to your level of experience in programming and software development. Thus, I think researchers have to recognise a hard truth: if your code is not ready for public scrutiny, then your science is not ready for public consumption.
 
 == Basic infrastructure
 <sec-basic-infrastructure>
@@ -744,23 +781,23 @@ In the following subsections, I outline three key themes regarding infrastructur
 
 === Project organisation
 <project-organisation>
-There are several useful resources that outline general principles of good project organisation, such as this textbook on data management @lewisDataManagementLargeScale2024 and this journal article on code development @rothTenPrinciplesReliable2025. More details can also be found in the #ref(<sec-data-management>, supplement: [Chapter]) section of this book.
+There are several useful resources that outline general principles of good project organisation, such as these books on data management @lewisDataManagementLargeScale2024 and data processing @hussey-data-book-26, as well as this journal article on code development @rothTenPrinciplesReliable2025. More details can also be found in the #ref(<sec-data-management>, supplement: [Chapter]) section of this book.
 
 Some key themes in summary are as follows. Start the project with the intention of it being a public facing resource in the end. Only things that absolutely must be kept private should be inaccessible. Each project has one folder, which adopts a consistent structure across different projects, such as using consistent folder and filename conventions. There is a #link("https://www.makeareadme.com/")[README file] at the project root folder, which outlines details of the repository. Then whenever you land on a project, you consult the README file for an orientation. There is clear separation between raw and processed data, as well as a clear description of datasets in a data dictionary.
 
 === Version control, backup and collaboration
 <version-control-backup-and-collaboration>
-We use Git to version control all projects, and we use GitHub for an online backup of code and to collaborate on projects. If you are unfamiliar with version control software, such as Git, then there are many helpful tutorials online (see #link("https://happygitwithr.com/")[here] and #link("https://www.atlassian.com/git/tutorials")[here]). And if you use R and R Studio (or Positron), then this paper is particularly helpful @vuorreCuratingResearchAssets2018.
+In my lab, we use Git to version control all projects, and use GitHub for an online backup of code and to collaborate on projects. If you are unfamiliar with version control software, such as Git, then there are many helpful tutorials online (see #link("https://happygitwithr.com/")[here] and #link("https://www.atlassian.com/git/tutorials")[here]). And if you use R and R Studio (or Positron), then this paper is particularly helpful @vuorreCuratingResearchAssets2018.
 
-Git is designed primarily for code and limited to relatively small file sizes, but larger files (e.g., data and model objects) can be stored in other data repositories. We work within an Integrated Development Environment (IDE) that is designed for data science, such as Positron (previously RStudio), as this can make working with data and code so much easier, as well as more efficient and enjoyable. We connect local projects to an online repo, in order to iterate and collaborate with colleagues. The online repo can remain private during development, before being made public at a suitable point.
+Git is designed primarily for code and limited to relatively small file sizes, but larger files (e.g., data and model objects) can be stored in other data repositories. Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron (previously RStudio), this can make working with data and code so much easier, as well as more efficient and enjoyable. Local projects can be connected to an online repo, in order to iterate and collaborate with colleagues. The online repo can remain private during development, before being made public at a suitable point.
 
 === Reproducible pipelines
 <reproducible-pipelines>
-The goal here is that you can reproduce your own work easily and efficiently, and others can reproduce it too. We use #link("https://quarto.org/")[#NormalTok("Quarto");] documents for everything that we possibly can from data analysis files to written manuscripts and presentations. Quarto docs mix prose, as well as code from multiple languages (Python, R, Julia), and output to a wide range of document types (.html, pdf, word, presentation slides etc.).
+The goal here is that you can reproduce your own work easily and efficiently, and others can reproduce it too @hussey-data-book-26. #link("https://quarto.org/")[Quarto] documents can be used for everything from data analysis files to written manuscripts and presentations. Quarto docs mix prose, as well as code from multiple languages (Python, R, Julia), and output to a wide range of document types (HTML, PDF, DOCX, presentation slides etc.).
 
-Within the R ecosystem we use #link("https://rstudio.github.io/renv/articles/renv.html")[#NormalTok("renv");] for package management. #NormalTok("renv"); tracks the specific R package versions that you used per project and, in theory, allows other to use the same package versions when attempting to reproduce your analyses.
+Within the R ecosystem #link("https://rstudio.github.io/renv/articles/renv.html")[#NormalTok("renv");] can be used for package management. #NormalTok("renv"); tracks the specific R package versions that you used per project and, in theory, allows others to use the same package versions when attempting to reproduce your analyses. But #NormalTok("renv"); is not perfect, and there can still be problems reproducing work across time and system settings, which this #link("https://www.youtube.com/watch?v=l01u7Ue9pIQ")[talk] outlines.
 
-But #NormalTok("renv"); is not perfect, and there can still be problems reproducing work across time and system settings, which this #link("https://www.youtube.com/watch?v=l01u7Ue9pIQ")[talk] outlines. A more comprehensive solution is to use a container, such as #link("https://www.docker.com/")[#NormalTok("Docker");], to reproduce the entire system. Containers can be a bit off-putting initially, but this tutorial paper is an excellent starting point @wiebelsLeveragingContainersReproducible2021b. A container is a shareable Linux environment with the appropriate package and system versions that anyone else can use or create. For instance, if you use a different Operating System, or typically use different programming language, such as a Python user inspecting R code, then you can run and verify the code in a container. To see and work with a minimal test example that uses my group's typical data science workflow using Positron, then go #link("https://github.com/rich-ramsey/positron-test")[here].
+A more comprehensive solution is to use a container, such as #link("https://www.docker.com/")[Docker], to reproduce the entire system. Containers can be a bit off-putting initially, but this tutorial paper is an excellent starting point @wiebelsLeveragingContainersReproducible2021b. A container is a shareable Linux environment with the appropriate package and system versions that anyone else can use or create. For instance, if you use a different Operating System, or typically use different programming language, such as a Python user inspecting R code, then you can run and verify the code in a container. To see and work with a minimal test example that uses my lab's typical data science workflow using Positron, then go #link("https://github.com/rich-ramsey/positron-test")[here].
 
 == The basic rule
 <the-basic-rule>
@@ -795,15 +832,15 @@ body_background_color:
 white
 )
 ]
-In this chapter, I want to summarise my group's current scientific workflow. I use the term "scientific workflow" as a bridge to link general software tools, such as git and containers, with more specific data science tools and choices regarding various things, such as research design, data wrangling, visualisation and model building. For instance, one may change the coding language from R to Python or make different data wrangling, visualisation or modelling choices, whilst still using git and container for version control and reproducibility. The aim of the chapter is to provide a clear and coherent overview that can act as a roadmap for subsequent chapters.
+In this chapter, I want to summarise my lab's current scientific workflow. I use the term "scientific workflow" as a bridge to link general software tools, such as version control and containers, with more specific data science tools and choices regarding various things, such as research design, data wrangling, visualisation and model building. For instance, one may change the coding language from R to Python or make different data wrangling, visualisation or modelling choices, whilst still using Git and Docker for version control and reproducibility. The aim of the chapter is to provide a clear and coherent overview that can act as a roadmap for subsequent chapters.
 
 == Guiding principles
 <guiding-principles>
-- We aim to use software that is open source and free whenever possible.
+- Use open source and free software whenever possible.
 
-- We want the default workflow to be general enough for most use-cases that we encounter in psychology and neuroscience #footnote[There will be exceptions, of course. For example, specialised human neuroscience measurements might be one such exception. But the basic set of steps and tools should be useful in most cases as they are, whilst also serving as an excellent starting point to depart from when necessary.].
+- Establish a workflow that is general enough for most use-cases that my lab encounters.#footnote[There will be exceptions, of course. For example, specialised human neuroscience measurements might be one such exception. But the basic set of steps and tools should be useful in most cases as they are, whilst also serving as an excellent starting point to depart from when necessary.]
 
-  - As such, the workflow should embody what we consider "sensible defaults".
+  - As such, the workflow should embody "sensible defaults".
 
 == Benefits of using "sensible defaults"
 <benefits-of-using-sensible-defaults>
@@ -824,20 +861,20 @@ Here I build on the #ref(<sec-infrastructure>, supplement: [Chapter]) section, b
 - #strong[IDE]: #link("https://positron.posit.co")[Positron] (VS Code-based, R/Python)
   - We use Positron as the primary IDE (previously RStudio).
 - #strong[Version control/Collaboration/Backup/Sharing]: Git and GitHub (see #link("https://happygitwithr.com/")[here] and #link("https://www.atlassian.com/git/tutorials")[here])
-  - We use git for version control and GitHub for collaboration, backup and sharing.
+  - We use Git for version control and GitHub for collaboration, backup and sharing.
 - #strong[Language]: #link("https://www.r-project.org/")[R]
   - We try to use R for everything.
 - #strong[Pre-registration]: #link("https://osf.io")[OSF] & #link("https://aspredicted.org/")[AsPredicted.org]
-  - We pre-register all confirmatory studies via the OSF or aspredicted.
-- #strong[Data wrangling and visualisation]: #link("https://tidyverse.org/")[Tidyverse]
+  - We pre-register all confirmatory studies via the OSF or AsPredicted.
+- #strong[Data wrangling and visualisation]: #link("https://tidyverse.org/")[#NormalTok("Tidyverse");]
   - We use the Tidyverse tools to make "tidy", long format dataframes and data visualisations.
-- #strong[Modelling]: #link("https://paul-buerkner.github.io/brms/")[brms] + #link("https://mc-stan.org/cmdstanr/")[cmdstanr] + #link("https://mc-stan.org/docs/cmdstan-guide/")[CmdStan]
-  - We use brms to fit Bayesian regression models, which uses stan on the backend.
-- #strong[Package management]: #link("https://rstudio.github.io/renv/")[renv]
+- #strong[Modelling]: #link("https://paul-buerkner.github.io/brms/")[#NormalTok("brms");] + #link("https://mc-stan.org/cmdstanr/")[#NormalTok("cmdstanr");] + #link("https://mc-stan.org/docs/cmdstan-guide/")[CmdStan]
+  - We use brms to fit Bayesian regression models, which uses Stan on the backend.
+- #strong[Package management]: #link("https://rstudio.github.io/renv/")[#NormalTok("renv");]
   - We use renv to manage and track the exact package versions used in each specific project.
 - #strong[Manuscript]: #link("https://quarto.org")[Quarto] + #link("https://github.com/mvuorre/quarto-preprint")[quarto-preprint] (Typst PDF + HTML)
-  - We write manuscripts in quarto and output to .html, .pdf and even MS Word (if forced).
-- #strong[Reproducible environment]: #link("https://www.docker.com")[Docker] + #link("https://rocker-project.org")[rocker]
+  - We write manuscripts in Quarto and output to \.html, \.pdf and even MS Word (if forced).
+- #strong[Reproducible environment]: #link("https://www.docker.com")[Docker] + #link("https://rocker-project.org")[#NormalTok("rocker");]
   - We have recently started using Docker to containerise our work.
 - #strong[Data and model storage]: #link("https://osf.io")[OSF] / #link("https://zenodo.org")[Zenodo] (for large files)
   - We #emph[previously] used the OSF to store large files and model objects.
@@ -847,19 +884,19 @@ Here I build on the #ref(<sec-infrastructure>, supplement: [Chapter]) section, b
 
 == Workflow in practice
 <workflow-in-practice>
-Although the above may seem like a long list, I think a worked example of the main phases may help contextualise the workflow. More specifically, it will hopefully highlight a set of practices that we have developed in an attempt to make them habitual and thus easier to use in a routine and cognitively efficient manner.
+Although the above may seem like a long list, a worked example of the main phases may help contextualise the workflow. More specifically, it will hopefully highlight a set of practices that have been developed in an attempt to make them habitual and thus easier to use in a routine and cognitively efficient manner.
 
-+ #strong[Setup.] We always start by pointing the IDE (Positron) to the project folder and initialising git and renv. From then on, we are working in a self-contained project, which is version controlled and uses project-specific R package versions. And we only ever use a handful of commands from git and renv, so it is not overly cumbersome.
++ #strong[Setup.] We always start by pointing the IDE (Positron) to the project folder and initialising Git and #NormalTok("renv");. From then on, we are working in a self-contained project, which is version controlled and uses project-specific R package versions. And we only ever use a handful of commands from Git and #NormalTok("renv");, so it is not overly cumbersome.
 
-+ #strong[Project development.] We use quarto docs for everything that we possibly can. They can combine prose and code and are therefore suitable for programmatic data analysis pipelines, as well as technical reports such as journal articles. We collaborate in teams at this point via GitHub.
++ #strong[Project development.] We use Quarto docs for everything that we possibly can. They can combine prose and code and are therefore suitable for programmatic data analysis pipelines, as well as technical reports such as journal articles. We collaborate in teams at this point via GitHub.
 
 + #strong[Dissemination.] We publish a pre-print that includes links to the GitHub repo, as well as any other relevant links, such as OSF pages and any records of pre-registrations.
 
-+ #strong[Archive.] In addition to the GitHub repo, which is publically available, once the paper is accepted at a journal and/or we feel that we have enough peer-review feedback, we have started linking GitHub repos to Zenodo. Zenodo provides an independent and versioned archive via a DOI and can be easily linked to existing GitHub repos with minimal setup.
++ #strong[Archive.] In addition to the GitHub repo, which is publicly available, once the paper is accepted at a journal and/or we feel that we have enough peer-review feedback, we have started linking GitHub repos to Zenodo. Zenodo provides an independent and versioned archive via a DOI and can be easily linked to existing GitHub repos with minimal setup.
 
 == What comes next?
 <what-comes-next>
-Now that we have a birds eye view of the basic workflow, it is time to fill in a few more details. In the following six chapters, I briefly unpack some of the key themes that arise in almost any research project. I do this in the rough chronology of a research project, which starts from planning and runs to dissemination.
+With a bird's-eye view of the basic workflow in place, it is time to fill in a few more details. In the following six chapters, I briefly unpack some of the key themes that arise in almost any research project. I do this in the rough chronology of a research project, which starts from planning and runs to dissemination.
 
 = Planning
 <sec-planning>
@@ -899,13 +936,15 @@ And there's no need to take my word for it. Andrew Gelman is a statistician who 
 
 Compared to the other chapters in this section, this chapter on planning feels the most diffuse, wide-ranging and impactful. The sheer number, depth and complexity of themes that seem like reasonable considerations could constitute a book in their own right. Set within this context, the best I can offer at this stage is to stress the importance of planning and the myriad forms that such planning might take @scheelWhyHypothesisTesters2021. To this end, below I highlight some themes and decision spaces that we find ourselves in on a regular basis. These decision spaces are supposed to highlight the difficulties that we often face in planning studies, rather than to provide a neat set of solutions.
 
-Set within this context, each decision space outlined below typically prompts the recognition that much more reading is required before making any final decisions. Wider and deeper reading often also makes it clear that a collaboration with other colleagues may also be necessary. The planning process is not linear, but better represented as a cycle of many different conversations and considerations. It is also an iterative process, where each section can feed into and help inform other sections. A decision on whether to start a project, as well as how it should be designed, requires an overall assessment and integration of many different factors. I highlight some of these factors and associated questions in the subsections that follows.
+Each decision space outlined below typically prompts the recognition that much more reading is required before making any final decisions. Wider and deeper reading often also makes it clear that a collaboration with other colleagues may also be necessary. The planning process is not linear, but better represented as a cycle of many different conversations and considerations. It is also an iterative process, where each section can feed into and help inform other sections. A decision on whether to start a project, as well as how it should be designed, requires an overall assessment and integration of many different factors. I highlight some of these factors and associated questions in the subsections that follows.
 
 == Aims
 <aims>
-Aims and objectives should be clear and honest #footnote[What I mean by honest is that a particular theory is not retro-fitted onto the paper once the study has been completed, just because journal editors and reviewers demand "theory-driven research".].
+Aims and objectives should be clear and honest.#footnote[What I mean by honest is that a particular theory is not retro-fitted onto the paper once the study has been completed, just because journal editors and reviewers demand "theory-driven research".]
 
-Here are some questions that we routinely ask ourselves:
+And we try to keep in mind that there is no single "correct" way to do science, and different modes of research can each make legitimate contributions @kellertScientificPluralism2006@feestScientificConceptsInvestigative2012@steinleEnteringNewFields1997@bogenSavingPhenomena1988@haigInvestigatingPsychologicalWorld2014. For example, some research is more exploratory, aiming to map out new territory, form concepts and detect phenomena before well-specified theories exist. Other research is more theory-driven, aiming to explain phenomena or test clearly specified hypotheses.
+
+With this mindset, here are some questions that we routinely ask ourselves:
 
 - What kind of research is being conducted, or what "mode" of science are you operating in? And what literature is being used to determine this?
 - Is it helpful to consider a continuum between exploratory and confirmatory research, and how is the distinction being operationalised @feestMoreAccurateNotion2025?
@@ -930,7 +969,7 @@ We also routinely ask these questions about feasibility.
 - Do we think the cost-benefit is worthwhile?
 - In terms of opportunity cost, what other projects could we run instead?
 - Can we afford to run multi-method or multi-experiment projects?
-- Do we need to setup formal collaborations to deepen and broaden the scope of expertise in the project?
+- Do we need to set up formal collaborations to deepen and broaden the scope of expertise in the project?
 
 == Theory
 <theory>
@@ -994,13 +1033,13 @@ Given that we typically use multi-level models, which account for the nested str
 <simulation>
 I have found the recent rise in popularity of data simulation approaches to be one of the biggest advantages to psychology and brain science research. I think it should become a core component of graduate training.
 
-There are many reasons to simulate data throughout different phases of a scientific project @gelman2024before@debruineUnderstandingMixedEffectsModels2021. Lisa DeBruine summarises these reasons in this #link("https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide")[talk]. When planning a project, one may use simulation to determine a sample size. Good examples include Solomon Kurz's blog #link("https://solomonkurz.netlify.app/tags/power/")[posts], and Lisa Debruine's R package #link("https://www.scienceverse.org/faux/")[faux{}] @debruineUnderstandingMixedEffectsModels2021. In particular, the faux package #link("https://www.scienceverse.org/faux/articles/")[vignettes] are excellent resources to get a foothold in the world of data simulation for planning purposes. I have also written up a worked example of planning via simulation in the context of education research, which outlines some key steps in the process (see this book #link("https://rich-ramsey.github.io/li-lab-workflow/01-planning.html")[chapter]\; #cite(<RamseyliLabworkflow2026>, form: "prose")).
+There are many reasons to simulate data throughout different phases of a scientific project @gelman2024before@debruineUnderstandingMixedEffectsModels2021. Lisa DeBruine summarises these reasons in this #link("https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide")[talk]. When planning a project, one may use simulation to determine a sample size. Good examples include Solomon Kurz's blog #link("https://solomonkurz.netlify.app/tags/power/")[posts], and Lisa Debruine's R package #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] @debruineUnderstandingMixedEffectsModels2021. In particular, the faux package #link("https://www.scienceverse.org/faux/articles/")[vignettes] are excellent resources to get a foothold in the world of data simulation for planning purposes. I have also written up a worked example of planning via simulation in the context of education research, which outlines some key steps in the process (see this book #link("https://rich-ramsey.github.io/li-lab-workflow/01-planning.html")[chapter]\; #cite(<RamseyliLabworkflow2026>, form: "prose")).
 
 == Pre-registration
 <pre-registration>
-Lots has been written about the pros and cons of pre-registration @krypotosPreregistrationDefinitionAdvantages2022@p.simmonsPreregistrationWhyHow2021@nosekPreregistrationHardWorthwhile2019. For instance, preregistation has several benefits built-in by design as it prevents p-hacking, HARKing, and publication bias, whilst also placing constraints on underpowered studies @scheelExcessPositiveResults2021@lakensBenefitsPreregistrationRegistered2024. But it is just one tool, and therefore it has a restrictive use case, which does not apply to all forms of science.
+Lots has been written about the pros and cons of pre-registration @krypotosPreregistrationDefinitionAdvantages2022@p.simmonsPreregistrationWhyHow2021@nosekPreregistrationHardWorthwhile2019. For instance, pre-registation has several benefits built-in by design as it prevents p-hacking, HARKing, and publication bias, whilst also placing constraints on underpowered studies @scheelExcessPositiveResults2021@lakensBenefitsPreregistrationRegistered2024. But it is just one tool, and therefore it has a restrictive use case, which does not apply to all forms of science.
 
-My group has been routinely pre-registering experiments since 2017. In our experience, it fundamentally changes the conversation that team members have before running the study. The depth of discussion is qualitatively different if you have to address concrete and hard questions before you run the study, and you know that you will be accountable to those decisions after you get the data.
+My lab has been routinely pre-registering experiments since 2017. In our experience, it fundamentally changes the conversation that team members have before running the study. The depth of discussion is qualitatively different if you have to address concrete and hard questions before you run the study, and you know that you will be accountable to those decisions after you get the data.
 
 It often forces a reckoning about the actual aims of the research and/or the resources available. In many situations, during the process of drafting a pre-registration, it made us realise that we were not ready or able to run the experiment that we had initially conceived. So, we changed the project in substantial ways, or we simply didn't run the study at all. Overall, the process has been really beneficial in using resources more efficiently in our view. For more of my thoughts on pre-registration, see this book #link("https://rich-ramsey.github.io/li-lab-workflow/02-prereg.html")[chapter] @RamseyliLabworkflow2026.
 
@@ -1032,7 +1071,7 @@ body_background_color:
 white
 )
 ]
-Data management is the least glamorous part of the research workflow and probably one of the most foundational. The decisions made about how to structure, name, and document data before and during collection determine how smoothly everything downstream goes, as well as the degree to which FAIR principles are satisfied. Retrofitting good data management onto a badly organised dataset is painful. Starting with it costs very little. And it is something that my team and I could very much improve upon.
+Data management is the least glamorous part of the research workflow and probably one of the most foundational. The decisions made about how to structure, name, and document data before and during collection determine how smoothly everything downstream goes, as well as the degree to which FAIR principles are satisfied. Retrofitting good data management onto a badly organised dataset is painful. Starting with it costs very little. And it is something that my lab could very much improve upon.
 
 This is another big topic, one that fills an entire book @lewisDataManagementLargeScale2024. Here, I just highlight five aspects that do not cost too much time or effort, but really add value in our experience.
 
@@ -1054,7 +1093,7 @@ As already mentioned in the #ref(<sec-infrastructure>, supplement: [Chapter]) se
 
 == Data dictionaries
 <data-dictionaries>
-A data dictionary is a standardised way of reporting features of all variables in a dataset. Every person who has worked with behavioural data has at some point encountered a dataset where it is unclear which way round the coding goes. A data dictionary makes that unambiguous. To make this concrete, consider a typical reaction time dataset with five variables. First, we simulate the data and take a look at the first few rows.
+A data dictionary is a standardised way of reporting features of all variables in a dataset. Every person who has worked with behavioural data has at some point encountered a dataset where it is unclear which way round the coding goes. A data dictionary makes that unambiguous. To make this concrete, consider a typical reaction time dataset with five variables. First, I simulate some reaction time data and take a look at the first few rows.
 
 #figure([
 #table(
@@ -1062,12 +1101,12 @@ A data dictionary is a standardised way of reporting features of all variables i
   align: (left,left,left,right,right,),
   table.header([subj], [item], [condition], [rt], [acc],),
   table.hline(),
-  [01], [01], [congruent], [475], [1],
-  [01], [01], [incongruent], [738], [1],
-  [01], [02], [congruent], [645], [1],
-  [01], [02], [incongruent], [669], [0],
-  [01], [03], [congruent], [530], [1],
-  [01], [03], [incongruent], [577], [1],
+  [01], [01], [congruent], [423], [1],
+  [01], [01], [incongruent], [683], [1],
+  [01], [02], [congruent], [607], [1],
+  [01], [02], [incongruent], [683], [1],
+  [01], [03], [congruent], [554], [1],
+  [01], [03], [incongruent], [688], [1],
 )
 ], caption: figure.caption(
 position: top, 
@@ -1136,7 +1175,7 @@ Data should be stored in open (non-proprietary) file formats, such as CSV for ta
 #callout(
 body: 
 [
-Learn to love #link("https://tidyr.tidyverse.org/articles/tidy-data.html")[tidy data] and the #link("https://tidyverse.org/")[tidyverse] @wickhamDataScience2023
+Learn to love #link("https://tidyr.tidyverse.org/articles/tidy-data.html")[tidy data] and the #link("https://tidyverse.org/")[#NormalTok("tidyverse");] @wickhamDataScience2023@hussey-data-book-26
 
 ]
 , 
@@ -1182,7 +1221,7 @@ The raw-to-processed pipeline should be fully reproducible from a script. This m
 <the-ease-of-dplyr-commands>
 My feelings about using R + Tidyverse tools for data science is nicely summarised in this #link("https://borkar.substack.com/p/unlocking-zen-powerful-analytics")[post] by Amol Borkar.
 
-More specifically, I like using dplyr verbs for at least four reasons.
+More specifically, I like using #NormalTok("dplyr"); verbs for at least four reasons.
 
 + The syntax is easy to understand and relies on a small set of verbs.
 + They can be piped into a chain and easily commented.
@@ -1223,13 +1262,10 @@ supplement: "Table",
 
 #heading(level: 3, numbering: none)[\(2) Piping verbs together]
 <piping-verbs-together>
-The real power of dplyr is chaining verbs with the pipe operator (#NormalTok("|>");). Each step reads as a plain-English instruction, and comments make the intent explicit.
+The real power of #NormalTok("dplyr"); is chaining verbs with the pipe operator (#NormalTok("|>");). Each step reads as a plain-English instruction, and comments make the intent explicit.
 
 #block[
-#Skylighting(([#FunctionTok("library");#NormalTok("(tidyverse)");],
-[#FunctionTok("library");#NormalTok("(palmerpenguins)");],
-[],
-[#CommentTok("# Start with the penguins dataset");],
+#Skylighting(([#CommentTok("# Start with the penguins dataset");],
 [#NormalTok("penguins ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#CommentTok("# Remove rows with missing values in key columns");],
 [#NormalTok("  ");#FunctionTok("filter");#NormalTok("(");#SpecialCharTok("!");#FunctionTok("is.na");#NormalTok("(bill_length_mm), ");#SpecialCharTok("!");#FunctionTok("is.na");#NormalTok("(body_mass_g)) ");#SpecialCharTok("|>");],
@@ -1266,7 +1302,7 @@ The pipeline above is a readable record of every data transformation decision. E
 
 #heading(level: 3, numbering: none)[\(3) Seamless integration with ggplot2]
 <seamless-integration-with-ggplot2>
-Because dplyr and ggplot2 share the same data grammar, a pipeline can flow directly into a plot.
+Because #NormalTok("dplyr"); and #NormalTok("ggplot2"); share the same data grammar, a pipeline can flow directly into a plot.
 
 #Skylighting(([#CommentTok("# Start with the penguins dataset");],
 [#NormalTok("penguins ");#SpecialCharTok("|>");],
@@ -1286,23 +1322,23 @@ Because dplyr and ggplot2 share the same data grammar, a pipeline can flow direc
 [#NormalTok("  ");#CommentTok("# Clean minimal theme with base font size 13");],
 [#NormalTok("  ");#FunctionTok("theme_minimal");#NormalTok("(");#AttributeTok("base_size =");#NormalTok(" ");#DecValTok("13");#NormalTok(")");],));
 #figure([
-#box(image("08-data-processing_files/figure-typst/fig-rt-plot-1.svg"))
+#box(image("08-data-processing_files/figure-typst/fig-penguin-bill-1.svg"))
 ], caption: figure.caption(
 position: bottom, 
 [
-Bill length by species and sex in the Palmer Penguins dataset. Points show individual observations; error bars show 95% confidence intervals.
+Bill length by species and sex in the Palmer Penguins dataset. Points show individual observations.
 ]), 
 kind: "quarto-float-fig", 
 supplement: "Figure", 
 )
-<fig-rt-plot>
+<fig-penguin-bill>
 
 
 The pipeline from raw data to final figure is a single unbroken chain. The wrangling and the visualisation are in one place, which means the figure is always reproducible from the data without any intermediate steps that could be lost or forgotten.
 
 #heading(level: 3, numbering: none)[\(4) Functional programming]
 <functional-programming>
-Functional programming is a compact way to avoid writing step-by-step loops. For more information, see this #link("https://www.youtube.com/watch?v=rz3_FDVt9eg")[talk] by Hadley Wickham and this #link("https://purrr.tidyverse.org/articles/purrr.html")[vignette] of the tidyverse purrr package. We find it helpful to think about data wrangling in this way, and we suspect it reduces the number of bugs in our code.
+Functional programming is a compact way to avoid writing step-by-step loops. For more information, see this #link("https://www.youtube.com/watch?v=rz3_FDVt9eg")[talk] by Hadley Wickham and this #link("https://purrr.tidyverse.org/articles/purrr.html")[vignette] of the #NormalTok("purrr"); package. We find it helpful to think about data wrangling in this way, and we suspect it reduces the number of bugs in our code.
 
 = Data Visualisation
 <sec-data-visualisation>
@@ -1310,7 +1346,7 @@ Functional programming is a compact way to avoid writing step-by-step loops. For
 #callout(
 body: 
 [
-Make your data sing with #link("https://ggplot2.tidyverse.org/")[ggplot2] @nordmannDataVisualizationUsing2022@healyDataVisualizationPractical2019.
+Make your data sing with #link("https://ggplot2.tidyverse.org/")[#NormalTok("ggplot2");] @nordmannDataVisualizationUsing2022@healyDataVisualizationPractical2019.
 
 ]
 , 
@@ -1334,7 +1370,7 @@ white
 ]
 Visualisation is not a final step. It is a practice that runs through the entire research workflow from data simulation, to the first look at raw data to the figures in a paper. Treating it as decoration, something to be polished once the analysis is done, misses most of its value.
 
-We actually do not find the process of data visualisation to be particularly intuitive or easy, and we are always trying to find better ways to plot aspects of our data and models. Fortunately, help is at hand, as there are several excellent resources that have helped develop our thinking and that warrant a close read in our view @healyDataVisualizationPractical2019@nordmannDataVisualizationUsing2022@gabryVisualizationBayesianWorkflow2019@kayGgdistVisualizationsDistributions2024.
+We actually do not find the process of data visualisation to be particularly intuitive or easy, and we are always trying to find better ways to plot aspects of our data and models. Fortunately, help is at hand, as there are several excellent resources that have helped develop our thinking and that warrant a close read in our view @healyDataVisualizationPractical2019@nordmannDataVisualizationUsing2022@gabryVisualizationBayesianWorkflow2019@kayGgdistVisualizationsDistributions2024@rougierTenSimpleRules2014@weissgerber2015.
 
 == Guiding principles
 <guiding-principles-1>
@@ -1350,17 +1386,17 @@ We actually do not find the process of data visualisation to be particularly int
 
 == Our current stack
 <our-current-stack>
-- #link("https://ggplot2.tidyverse.org/")[ggplot2] as the foundation.
-- #link("https://mjskay.github.io/ggdist/")[ggdist] for distributional plots and posterior visualisation of model objects.
-- #link("https://patchwork.data-imaginist.com/")[patchwork] for multi-panel figures.
+- #link("https://ggplot2.tidyverse.org/")[#NormalTok("ggplot2");] as the foundation.
+- #link("https://mjskay.github.io/ggdist/")[#NormalTok("ggdist");] for distributional plots and posterior visualisation of model objects.
+- #link("https://patchwork.data-imaginist.com/")[#NormalTok("patchwork");] for multi-panel figures.
 
 == Some examples
 <some-examples>
 The four plots below illustrate the guiding principles described above, using the #NormalTok("palmerpenguins"); dataset throughout. They are assembled into a single figure using #NormalTok("patchwork");.
 
-We first get some data and fit a model in brms.
+First, load some data and fit a model in #NormalTok("brms");.
 
-And then we show some plots. The top row is raw data. The bottom row is from the fitted model object.
+Then make some plots. The top row is raw data. The bottom row is from the fitted model object.
 
 #figure([
 #box(image("09-data-visualisation_files/figure-typst/fig-dataviz-examples-1.svg"))
@@ -1403,13 +1439,13 @@ body_background_color:
 white
 )
 ]
-The approach described here follows aspects of Bayesian workflows that have been outlined by several researchers @mcelreathStatisticalRethinkingBayesian2020@kruschkeDoingBayesianData2015@gelmanBayesianWorkflow2020@gelmanBayesianWorkflow2026. We implement the approach in R using #link("https://paulbuerkner.com/brms/")[brms] and #link("https://mc-stan.org/")[Stan]. Of course, this is not the only principled approach to data analysis. It is the one we use, and it is general enough to handle the vast majority of data structures encountered in cognitive and brain science.
+The approach described here follows aspects of Bayesian workflows that have been outlined by several researchers @mcelreathStatisticalRethinkingBayesian2020@kruschkeDoingBayesianData2015@gelmanBayesianWorkflow2020@gelmanBayesianWorkflow2026. We implement the approach in R using #link("https://paulbuerkner.com/brms/")[#NormalTok("brms");] and #link("https://mc-stan.org/")[#NormalTok("Stan");]. Of course, this is not the only principled approach to data analysis. It is the one we use, and it is general enough to handle the vast majority of data structures encountered in cognitive and brain science.
 
-A disclaimer: we do not use the entire workflow in every project (although I wish we did). Instead, given that we find the general approach very satisfying, and we borrow from it whenever we can in combination with other tools and approaches. In the subsections that follow, we outline key features of our preferred inferential workflow, along with some cautionary notes and examples.
+A disclaimer: we do not use the entire workflow in every project (although I wish we did). Instead, because we find the general approach very satisfying, we borrow from it whenever we can, in combination with other tools and approaches. In the subsections that follow, I outline key features of our preferred inferential workflow, along with some cautionary notes and examples.
 
 == Why an inferential workflow?
 <why-an-inferential-workflow>
-The term "statistical analysis" often implies a single inferential step based on the output of a regression model or statistical test. Instead, we try to embrace a workflow approach to inference, which involves a series of decisions about model structure, prior specification, checking, and interpretation that requires iteration and judgement at every stage @gelmanBayesianWorkflow2020@gelmanStatisticalWorkflow2026. The distinction matters because it changes what you are trying to do. You are not trying to produce a p-value in a ritualistic manner @gigerenzerStatisticalRitualsReplication2018. You are trying to build a model of the process that generated your data, check whether it is a reasonable model, and use it to update your uncertainty about the question you started with. Fully and consistently embracing a worked-up inferential workflow remains an ambition for my group, rather than a consistent reality. But the change in mindset from a testing strategy to a workflow fundamentally changes what you might be able to expect from a research endeavour.
+The term "statistical analysis" often implies a single inferential step based on the output of a regression model or statistical test. Instead, we try to embrace a workflow approach to inference, which involves a series of decisions about model structure, prior specification, checking, and interpretation that requires iteration and judgement at every stage @gelmanBayesianWorkflow2020@gelmanStatisticalWorkflow2026. The distinction matters because it changes what you are trying to do. You are not trying to produce a p-value in a ritualistic manner @gigerenzerStatisticalRitualsReplication2018. You are trying to build a model of the process that generated your data, check whether it is a reasonable model, and use it to update your uncertainty about the question you started with. Fully and consistently embracing a worked-up inferential workflow remains an ambition for my lab, rather than a consistent reality. But the change in mindset from a testing strategy to a workflow fundamentally changes what you might be able to expect from a research endeavour.
 
 == Caution first, last and always
 <caution-first-last-and-always>
@@ -1479,11 +1515,11 @@ This is where the connection to replication and multi-study approaches matters. 
 
 == Multilevel models as a sensible default
 <multilevel-models-as-a-sensible-default>
-Richard McElreath's textbook @mcelreathStatisticalRethinkingBayesian2020 suggests that starting with the expectation that your data might be best modelled using a multi-level structure is not a bad idea. If it turns out that a simpler, single level model is most appropriate, then that's fine. In our experience working in cognitive psychology and neuroscience, where data typically spans repeat observations within participants and/or stimulus types, this default expectation is sensible. We also adopt a maximal varying effects structure whenever possible, based on the suggestions by Dale Barr and colleagues @barrRandomEffectsStructure2013. And this is one reason why we use a Bayesian approach to building regression models because frequentist equivalents, such as those built lme4, frequently fail to converge. On a practical level, therefore, we are able to consistently fit fairly complex models, with the cost being that they take more time to setup and they take longer to build.
+Richard McElreath's textbook @mcelreathStatisticalRethinkingBayesian2020 suggests that starting with the expectation that your data might be best modelled using a multi-level structure is not a bad idea. If it turns out that a simpler, single level model is most appropriate, then that's fine. In our experience working in cognitive psychology and neuroscience, where data typically spans repeat observations within participants and/or stimulus types, this default expectation is sensible. We also adopt a maximal varying effects structure whenever possible, based on the suggestions by Dale Barr and colleagues @barrRandomEffectsStructure2013. And this is one reason why we use a Bayesian approach to building regression models because frequentist equivalents, such as those built using lme4, frequently fail to converge. On a practical level, therefore, we are able to consistently fit fairly complex models, with the cost being that they take more time to set up, and they take longer to build.
 
 == The value of posterior predictions
 <the-value-of-posterior-predictions>
-Posterior predictions are predicted data values that are generated from your model. They can be useful for at least two reasons. First, as part of a model checking procedure, they can be useful to check that your model can create data looks like the original data. Second, to draw inferences, rather than interpret coefficients and model parameters, it can often be more intuitive to take complex models and make predictions in the natural scale that the observations were made in @arel-bundockHowInterpretStatistical2024@arel-bundockModelMeaningHow2025@rohrerModelsPredictionMachines2026. Rather than trying to directly interpret parameters in a regression model, you get values on the natural scale as a function of the research design. This textbook by Vincent Arel-Bundock #link("https://marginaleffects.com/")[Model to meaning] is a really helpful starting point with easy-to-use code and practical examples.
+Posterior predictions are predicted data values that are generated from your model. They can be useful for at least two reasons. First, as part of a model checking procedure, they can be useful to check that your model can create data that looks like the original data. Second, to draw inferences, rather than interpret coefficients and model parameters, it can often be more intuitive to take complex models and make predictions in the natural scale that the observations were made in @arel-bundockHowInterpretStatistical2024@arel-bundockModelMeaningHow2025@rohrerModelsPredictionMachines2026. Rather than trying to directly interpret parameters in a regression model, you get values on the natural scale as a function of the research design. This textbook by Vincent Arel-Bundock #link("https://marginaleffects.com/")[Model to meaning] is a really helpful starting point with easy-to-use code and practical example @arel-bundockModelMeaningHow2025.
 
 = Dissemination
 <sec-dissemination>
@@ -1491,7 +1527,7 @@ Posterior predictions are predicted data values that are generated from your mod
 #callout(
 body: 
 [
-Use #link("https://quarto.org/")[#NormalTok("quarto");] for everything. It is magical.
+Use #link("https://quarto.org/")[quarto] for everything. It is magical.
 
 ]
 , 
@@ -1513,28 +1549,28 @@ body_background_color:
 white
 )
 ]
-Dissemination encapsulates something far broader and more diverse than a static pdf journal article. It includes preprints, talks, posters, blog posts, code releases, data deposits, and the various other ways that work leaves the lab and enters the world. It is also the point at which FAIR stops being a plan and hopefully becomes a reality.
+Dissemination encapsulates something far broader and more diverse than a static PDF journal article. It includes preprints, talks, posters, blog posts, code releases, data deposits, and the various other ways that work leaves the lab and enters the world. It is also the point at which FAIR stops being a plan and hopefully becomes a reality.
 
 == Why write scientific material in Quarto?
 <why-write-scientific-material-in-quarto>
-Quarto relies on markdown as a #link("https://plain-text.co/")[plain text format] that was designed to be easy to read and write with (see #link("https://quarto.org/docs/authoring/markdown-basics.html")[markdown basics] for details). Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs. The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., .html, pdf, presentation slides etc.). So, there is a clear and obvious separation of the content from the formatting.
+Quarto relies on Markdown as a #link("https://plain-text.co/")[plain text format] that was designed to be easy to read and write with (see #link("https://quarto.org/docs/authoring/markdown-basics.html")[markdown basics] for details). Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs. The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., \.html, PDF, presentation slides etc.). So, there is a clear and obvious separation of the content from the formatting.
 
 There are several advantages to writing scientific documents in Quarto:
 
 - it generates fully reproducible documents.
 - prose and code (in multiple programming languages) are combined.
-- easy integration with version control systems that provide a single source of truth.
+- there is easy integration with version control systems that provide a single source of truth.
 - collaboration can easily be coordinated via shared access to a repository.
 - one common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.
-- extensions, like #link("https://github.com/mvuorre/quarto-preprint")[#NormalTok("quarto-preprint");] automate the formatting, so you can focus on the content.
+- extensions like #link("https://github.com/mvuorre/quarto-preprint")[quarto-preprint] automate the formatting, so you can focus on the content.
 - citations are seamlessly integrated.
 - it is free and open source.
 
 And there is one legitimate limitation:
 
-- if your collaborators are not familiar with using Quarto and markdown documents, then it can be less straightforward.
+- if your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.
 
-Here is how we approach this issue. We output a pdf or MS word document and send it to collaborators and ask for their written feedback. We then incorporate that feedback into the version-controlled manuscript file with the project repository. This process typically relies on the lead author to request feedback, discuss it with the team, and then implement the changes. In practice, this is not an onerous task, and it is no worse than the torture of using track changes in MS Word. Of course, for very large collaborative teams (maybe those spanning 20 or more individuals), I would suggest that a different format is most suitable, such as a shared document, which anyone can edit.
+Here is how we approach this issue. We output a PDF or MS Word document and send it to collaborators and ask for their written feedback. We then incorporate that feedback into the version-controlled manuscript file within the project repository. This process typically relies on the lead author to request feedback, discuss it with the team, and then implement the changes. In practice, this is not an onerous task, and it is no worse than the torture of using track changes in MS Word. Of course, for very large collaborative teams (maybe those spanning 20 or more individuals), I would suggest that a different format is most suitable, such as a shared document, which anyone can edit.
 
 On balance, for the vast majority of cases in my experience, Quarto is a far superior tool for writing scientific documents when compared to the dominant alternatives.
 
@@ -1588,7 +1624,7 @@ This is also where a workflow can be used as a lens to view a data science proje
 
 == Barriers to uptake
 <barriers-to-uptake>
-As outlined in the #ref(<sec-overview>, supplement: [Chapter]) section, the workflow that we use spans a number of interconnected tools. And depending on your familiarity with such tools, the sheer volume can be overwhelming. If you do decide to adopt aspects of this workflow, I suggest embracing principles of effective behaviour change @poldrackHardBreakWhy2021. And watch this #link("https://en.wikipedia.org/wiki/The_Weight_of_the_Nation")[documentary] on weight loss programme effectiveness, which is instructive and engaging when it comes to thinking about principles of effective behaviour change.
+As outlined in the #ref(<sec-overview>, supplement: [Chapter]) section, the workflow that we use spans a number of interconnected tools. And depending on your familiarity with such tools, the sheer volume can be overwhelming. If you do decide to adopt aspects of this workflow, I suggest embracing principles of effective behaviour change @poldrackHardBreakWhy2021. And watch this #link("https://en.wikipedia.org/wiki/The_Weight_of_the_Nation")[documentary] on the effectiveness of weight loss programmes, which is instructive and engaging when it comes to thinking about principles of effective behaviour change.
 
 Some quick starting points would be:
 
