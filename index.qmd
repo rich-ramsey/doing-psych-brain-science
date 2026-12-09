@@ -104,7 +104,7 @@ I reviewed and verified all suggestions.
 
 ## Acknowledgements
 
-I thank the following people for helpful comments on an earlier version of this book: Sven Panis and Ryssa Moffat.
+I thank the following people for helpful comments on an earlier version of this book: Sven Panis, Ryssa Moffat and Emily Cross.
 I also thank lab members from over the years, as well as collaborators, for helping to shape my thinking on these topics.
 
 ## License

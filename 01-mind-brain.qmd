@@ -19,11 +19,11 @@ And that genuine level of excitement about the ***potential*** of psychological 
 
 But, how are research findings in relation to mental processes verified?
 How would anyone know if conclusions and subsequent societal decisions were based on solid foundations?
-A layperson may expect that a dispassionate, sober, professional, careful and "scientific" process exists for verifying scientific research.
+A layperson may expect that a dispassionate, sober, professional, careful and "scientific" process exists for independently verifying scientific research.
 And they would be wrong.
 And that is a big problem.
 
-For the vast majority of research reports in academic journals, the underlying research materials, such as data and code, are not available to ***anyone else*** to verify.
+For the vast majority of research reports in academic journals, the underlying research materials, such as data and code, are not available for independent verification by ***anyone*** outside the original research group.
 This is because they were simply never shared in the first place.
 Even the academics who peer-review the work at the request of a journal, and who make a formal recommendation about the quality of the research, do not typically get access to these materials. 
 Instead, all the reviewers see is a static PDF document and nothing else.
@@ -38,5 +38,5 @@ More generally, such attempts are situated in an environment that lacks widespre
 
 To realise the potential of cognitive and brain science, one that seeks credibility and legitimacy to impact society, then a more professional approach to the fundamental importance of verification is required.
 If these fundamentals are not achieved (or even strived for in a meaningful manner) then one might ask: What's the point of doing the research in the first place?
-For example, if research cannot be accessed or used by other professional scientists easily and reliably, then what chance is there of making genuine societal impact in the domains of health, education or public policy? 
+For example, if research cannot be accessed and independently verified by other professional scientists easily and reliably, then what chance is there of making genuine societal impact in the domains of health, education or public policy? 
 I agree with others that the chances are close to zero [@arslanScienceNeedsDownvotes2026]. 

@@ -16,7 +16,7 @@ It is closer to a basic obligation.
 Most psychological and brain science research is publicly funded. 
 The data collected, the analyses run, the findings reported were paid for by public money in the expectation that they would produce knowledge that is available to the public, to future researchers, to clinicians, to anyone with a legitimate interest. 
 Keeping those materials locked in a lab drive, or failing to document them well enough for anyone else to use them, is a failure of that obligation. 
-There can be legitimate exceptions to this obligation, such as in relation to participant privacy, commercial sensitivity, or genuine practical constraints, but they are a tiny minority of cases and far fewer than current practice implies [@chambersSevenDeadlySins2017].
+There can be legitimate exceptions to this obligation, such as in relation to participant privacy, commercial sensitivity, or genuine practical constraints, but they are a tiny minority of cases and far fewer than current practice implies [@chambersSevenDeadlySins2017].^[For more on limits to sharing data, see the Data Privacy chapter in @hussey-data-book-26.]
 
 ## Towards FAIRness 
 
