@@ -46,6 +46,12 @@ On balance, for the vast majority of cases in my experience, Quarto is a far sup
 For a variety of reasons [@bourneTenSimpleRules2017; @AcceleratingScientificProgress2024; @OpenScienceWhy2024], we preprint all of our scientific papers before we submit them to peer-review journals.
 Common preprint servers for psychology, neuroscience and related disciplines include [BioRxiv](https://www.biorxiv.org/), [MedRxiv](https://www.medrxiv.org/), [PsyArXiv](https://blog.psyarxiv.com/about-psyarxiv/).
 
+Preprints also make possible a different model of scientific publishing, known as publish-review-curate (PRC) [@OpenScienceWhat2024].
+Under this model, a paper is first made public as a preprint, then reviewed, and then curated or endorsed by a journal or community, with the reviews themselves often made public too ([publish-review-curate.org](https://publish-review-curate.org/)).
+Rather than relying on publishing houses that make extraordinary profits from unpaid scientific labour [@vuorrePublishing2025; @buranyiStaggeringlyProfitableBusiness2017], the PRC model puts values such as transparency first.
+[Peer Community In](https://peercommunityin.org/) is a good example of how this can work in practice.
+It is a set of thematic communities that review and recommend preprints, and recommended papers can then be published in the associated [Peer Community Journal](https://peercommunityjournal.org/) as diamond open access (free to read and free to publish).
+
 ## Talks and other formats
 
 I started writing talks in Quarto using [Revealjs](https://quarto.org/docs/presentations/revealjs/).
