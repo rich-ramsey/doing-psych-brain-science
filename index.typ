@@ -461,7 +461,7 @@
   title: [Doing Psychological and Brain Science Research],
   subtitle: [A Field Report On Scientific Workflows],
   author: "Rich Ramsey",
-  date: "2026-12-07",
+  date: "2026-12-09",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
@@ -500,7 +500,7 @@ What follows is not a suggestion that this workflow is "correct" in any meaningf
 <who-is-this-book-for>
 This book is primarily written for future me (so I don't forget), as well as for people in my lab and for collaborators. The hope is that it replaces conversations that tend to happen repeatedly as new people join a project. Such conversations are necessary but hard to scale, and people cannot reasonably retain everything instantly.
 
-Of course, other psychology or brain science researchers may find it useful too. At the broadest level, given that the fundamentals apply to #strong[#emph[any]] quantitative project, folks in wider domains of behavioural science, medicine, biology, and neuroscience might be interested too. Ultimately, the book is situated in psychological and brain science research, since that is what I am familiar with.
+Other psychology or brain science researchers may find it useful too. At the broadest level, given that the fundamentals apply to #strong[#emph[any]] quantitative project, folks in wider domains of behavioural science, medicine, biology, and neuroscience might be interested too. Ultimately, the book is situated in psychological and brain science research, since that is what I am familiar with.
 
 #heading(level: 2, numbering: none)[Prerequisites]
 <prerequisites>
@@ -609,7 +609,7 @@ The potential seemed enormous. It immediately made me want to do a PhD in a rela
 <research-materials-are-not-routinely-verified>
 But, how are research findings in relation to mental processes verified? How would anyone know if conclusions and subsequent societal decisions were based on solid foundations? A layperson may expect that a dispassionate, sober, professional, careful and "scientific" process exists for verifying scientific research. And they would be wrong. And that is a big problem.
 
-For the vast majority of research reports in academic journals, the underlying research materials, such as data and code, are not available to #strong[#emph[anyone else]] to verify. This is because they were simply never shared in the first place. Even the academics who peer-review the work at the request of a journal, and who make a formal recommendation about the quality of the research, do not typically get access to these materials. Instead, all the reviewers see is a static pdf document and nothing else.
+For the vast majority of research reports in academic journals, the underlying research materials, such as data and code, are not available to #strong[#emph[anyone else]] to verify. This is because they were simply never shared in the first place. Even the academics who peer-review the work at the request of a journal, and who make a formal recommendation about the quality of the research, do not typically get access to these materials. Instead, all the reviewers see is a static PDF document and nothing else.
 
 Sometimes data and code are made "available on request". But, when these materials are formally requested they are often not provided @husseyDataNotAvailable2025. And in many cases, the written report is hidden behind paywalls and only available via subscription, which excludes many institutions and the public from access. In response, there have been some recent changes in culture and expectations that have led to more sharing of data and code @wilkinsonFAIRGuidingPrinciples2016, albeit from a low baseline level. More generally, such attempts are situated in an environment that lacks widespread formal training and standardisation of procedures to make sharing more efficient and effective.
 
@@ -663,7 +663,7 @@ As a young trainee scientist, I was genuinely shocked that nobody else, other th
 
 == Towards "born open" science (2015 onwards)
 <towards-born-open-science-2015-onwards>
-Moving towards the present day, attitudes are slowly shifting. Instead of a static pdf document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is merely window dressing for everything else that supports the claims being made, such as data, code and experimental materials @buckheitWaveLabReproducibleResearch1995@donohoInvitationReproducibleComputational2010. The challenge now is to build workflows that can deliver in response to this challenge. What might that such a workflow look like, in terms of infrastructure in general and in terms of research workflows in cognitive neuroscience? That is what this book addresses, but from the perspective of one lab.
+Moving towards the present day, attitudes are slowly shifting. Instead of a static PDF document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is merely window dressing for everything else that supports the claims being made, such as data, code and experimental materials @buckheitWaveLabReproducibleResearch1995@donohoInvitationReproducibleComputational2010. The challenge now is to build workflows that can deliver in response to this challenge. What might that such a workflow look like, in terms of infrastructure in general and in terms of research workflows in cognitive neuroscience? That is what this book addresses, but from the perspective of one lab.
 
 = What Done Looks Like
 <sec-done>
@@ -671,7 +671,7 @@ Moving towards the present day, attitudes are slowly shifting. Instead of a stat
 #callout(
 body: 
 [
-Science is #strong[much] more than a static pdf article.
+Science is #strong[much] more than a static PDF article.
 
 ]
 , 
@@ -947,7 +947,7 @@ And we try to keep in mind that there is no single "correct" way to do science, 
 With this mindset, here are some questions that we routinely ask ourselves:
 
 - What kind of research is being conducted, or what "mode" of science are you operating in? And what literature is being used to determine this?
-- Is it helpful to consider a continuum between exploratory and confirmatory research, and how is the distinction being operationalised @feestMoreAccurateNotion2025?
+- Is it helpful to consider a continuum between exploratory and confirmatory research, and how is the distinction being operationalised @feestMoreAccurateNotion2026?
 - Are there particular parts of the project that are more or less exploratory or confirmatory?
 - Is the work trying to generate hypotheses that can be tested in future research, or confirm clearly specified hypotheses?
 - Is the work theory-driven or more focussed on observing and detecting phenomena?
@@ -1478,11 +1478,11 @@ And I also note the cautionary conclusion to Richard McElreath's textbook on bui
 We follow an estimation with uncertainty approach to Bayesian regression. Such approaches aim to quantify plausible values and their associated uncertainty in relation to a research question. Krushcke & Liddell @kruschkeBayesianNewStatistics2018 provide a nice comparison of the difference between estimation with uncertainty and hypothesis testing via the use of p-values or Bayes factors (#ref(<fig-kruschke>, supplement: [Figure])).
 
 #figure([
-#box(image("img/kruschke_fig1.png", alt: "Comparison of estimation, hypothesis testing, in frequentist and Bayesian workflows."))
+#box(image("10-inferential-workflow_files/figure-typst/fig-kruschke-1.svg"))
 ], caption: figure.caption(
 position: bottom, 
 [
-Adapted from Figure 1 in #cite(<kruschkeBayesianNewStatistics2018>, form: "prose").
+Adapted from Figure 1 in #cite(<kruschkeBayesianNewStatistics2018>, form: "prose"). Frequentist and Bayesian approaches to hypothesis testing and estimation with uncertainty are illustrated. Top row, hypothesis testing. A p value of 0.031 versus a Bayes factor of 0.22 in favour of the null. Bottom row, estimation with uncertainty. A maximum likelihood estimate of 0.778 with a 95% confidence interval from 0.53 to 0.92, versus a posterior distribution with mode 0.778 and a 95% highest density interval from 0.56 to 0.92.
 ]), 
 kind: "quarto-float-fig", 
 supplement: "Figure", 
@@ -1553,7 +1553,7 @@ Dissemination encapsulates something far broader and more diverse than a static 
 
 == Why write scientific material in Quarto?
 <why-write-scientific-material-in-quarto>
-Quarto relies on Markdown as a #link("https://plain-text.co/")[plain text format] that was designed to be easy to read and write with (see #link("https://quarto.org/docs/authoring/markdown-basics.html")[markdown basics] for details). Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs. The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., \.html, PDF, presentation slides etc.). So, there is a clear and obvious separation of the content from the formatting.
+Quarto relies on Markdown as a #link("https://plain-text.co/")[plain text format] that was designed to be easy to read and write with (see #link("https://quarto.org/docs/authoring/markdown-basics.html")[markdown basics] for details). Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs. The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., HTML, PDF, presentation slides etc.). So, there is a clear and obvious separation of the content from the formatting.
 
 There are several advantages to writing scientific documents in Quarto:
 

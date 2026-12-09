@@ -26,7 +26,7 @@ And that is a big problem.
 For the vast majority of research reports in academic journals, the underlying research materials, such as data and code, are not available to ***anyone else*** to verify.
 This is because they were simply never shared in the first place.
 Even the academics who peer-review the work at the request of a journal, and who make a formal recommendation about the quality of the research, do not typically get access to these materials. 
-Instead, all the reviewers see is a static pdf document and nothing else.
+Instead, all the reviewers see is a static PDF document and nothing else.
 
 Sometimes data and code are made "available on request".
 But, when these materials are formally requested they are often not provided [@husseyDataNotAvailable2025]. 

@@ -21,7 +21,7 @@ This book is primarily written for future me (so I don't forget), as well as for
 The hope is that it replaces conversations that tend to happen repeatedly as new people join a project. 
 Such conversations are necessary but hard to scale, and people cannot reasonably retain everything instantly. 
 
-Of course, other psychology or brain science researchers may find it useful too.
+Other psychology or brain science researchers may find it useful too.
 At the broadest level, given that the fundamentals apply to ***any*** quantitative project, folks in wider domains of behavioural science, medicine, biology, and neuroscience might be interested too. 
 Ultimately, the book is situated in psychological and brain science research, since that is what I am familiar with.
 

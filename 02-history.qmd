@@ -48,7 +48,7 @@ And it was also obvious that this was not how the public expected science to ope
 ## Towards "born open" science (2015 onwards)
 
 Moving towards the present day, attitudes are slowly shifting.
-Instead of a static pdf document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is merely window dressing for everything else that supports the claims being made, such as data, code and experimental materials [@buckheitWaveLabReproducibleResearch1995; @donohoInvitationReproducibleComputational2010].
+Instead of a static PDF document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is merely window dressing for everything else that supports the claims being made, such as data, code and experimental materials [@buckheitWaveLabReproducibleResearch1995; @donohoInvitationReproducibleComputational2010].
 The challenge now is to build workflows that can deliver in response to this challenge.
 What might that such a workflow look like, in terms of infrastructure in general and in terms of research workflows in cognitive neuroscience?
 That is what this book addresses, but from the perspective of one lab.

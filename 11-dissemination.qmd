@@ -14,7 +14,7 @@ It is also the point at which FAIR stops being a plan and hopefully becomes a re
 
 Quarto relies on Markdown as a [plain text format](https://plain-text.co/) that was designed to be easy to read and write with (see [markdown basics](https://quarto.org/docs/authoring/markdown-basics.html) for details).
 Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs.
-The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., .html, PDF, presentation slides etc.).
+The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., HTML, PDF, presentation slides etc.).
 So, there is a clear and obvious separation of the content from the formatting. 
 
 There are several advantages to writing scientific documents in Quarto:

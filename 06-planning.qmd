@@ -52,7 +52,7 @@ Other research is more theory-driven, aiming to explain phenomena or test clearl
 With this mindset, here are some questions that we routinely ask ourselves:
 
 - What kind of research is being conducted, or what "mode" of science are you operating in? And what literature is being used to determine this?
-- Is it helpful to consider a continuum between exploratory and confirmatory research, and how is the distinction being operationalised [@feestMoreAccurateNotion2025]?
+- Is it helpful to consider a continuum between exploratory and confirmatory research, and how is the distinction being operationalised [@feestMoreAccurateNotion2026]?
 - Are there particular parts of the project that are more or less exploratory or confirmatory? 
 - Is the work trying to generate hypotheses that can be tested in future research, or confirm clearly specified hypotheses? 
 - Is the work theory-driven or more focussed on observing and detecting phenomena?

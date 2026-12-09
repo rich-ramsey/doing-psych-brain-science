@@ -3,7 +3,7 @@
 ::: {.callout-tip}
 ## tl;dr
 
-Science is **much** more than a static pdf article.
+Science is **much** more than a static PDF article.
 :::
 
 Before getting into the details, it is worth being clear about what the workflow is working towards.
