@@ -43,3 +43,9 @@ format:
     code-fold: true
     code-tools: true
     link-external-newwindow: true
+    # By default, Quarto treats any link on the same host (rich-ramsey.github.io)
+    # as internal, so links to my other books (e.g., li-lab-workflow) would open
+    # in the same tab. The link-external-filter below narrows "internal" to this book's path only,
+    # so links to my other books also open in a new tab.
+    # Keep single quotes so YAML passes the regex backslashes through unchanged.
+    link-external-filter: '^(?:http:|https:)\/\/rich-ramsey\.github\.io\/doing-psych-brain-science\/'

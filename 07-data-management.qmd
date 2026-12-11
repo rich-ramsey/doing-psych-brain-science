@@ -109,6 +109,7 @@ Every variable is documented with its name, a plain-language label, type and for
 ```{r}
 #| label: tbl-rt-dictionary
 #| tbl-cap: "Data dictionary for the simulated reaction time dataset."
+#| tbl-colwidths: [10, 22, 12, 22, 22, 12]
 #| code-fold: true
 #| message: false
 #| warning: false

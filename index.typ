@@ -461,7 +461,7 @@
   title: [Doing Psychological and Brain Science Research],
   subtitle: [A Field Report On Scientific Workflows],
   author: "Rich Ramsey",
-  date: "2026-12-09",
+  date: "2026-12-11",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
@@ -472,6 +472,21 @@
 )
 
 
+// Sets body text size directly, because the Typst book template
+// doesn't apply the `fontsize` YAML option.
+#set text(size: 12pt)
+
+// Part pages: keep the mini table of contents at the template's original size,
+// otherwise it grows and overlaps the part title.
+#show outline: set text(size: 9pt)
+
+// Tables: slightly smaller text, left-aligned rather than justified, and no
+// hyphenation, so narrow columns don't split words like "Justifica-tion".
+#show table: set text(size: 10pt, hyphenate: false)
+#show table: set par(justify: false)
+
+// Tables: add space between columns so adjacent cells don't run together.
+#show table: set table(inset: (x: 5pt, y: 4pt))
 // Reset Quarto's custom figure counters at each chapter (level-1 heading).
 // Orange-book only resets kind:image and kind:table, but Quarto uses custom kinds.
 // This list is generated dynamically from crossref.categories.
@@ -623,7 +638,7 @@ To realise the potential of cognitive and brain science, one that seeks credibil
 #callout(
 body: 
 [
-Verifying other's research findings is an old endeavour, which has always been costly, and largely undervalued in recent times.
+Verifying others' research findings is an old endeavour, which has always been costly, and largely undervalued in recent times.
 
 ]
 , 
@@ -645,7 +660,7 @@ body_background_color:
 white
 )
 ]
-Checking others' research is an old endeavour. And it is not easy to do. Producing trustworthy scientific material is hard in any domain. Making that material easily accessible and verifiable complicates matters further. And widespread access to tools that make this easier are relatively new. Indeed, the notion of #link("https://www.youtube.com/watch?v=8qzVV7eEiaI")[science as practicing amateur software development] is a reasonably new possibility in the scheme of the history of science. To make this concrete, let's look at a few moments in history.
+Checking others' research has a long history. And it is not easy to do. Producing trustworthy scientific material is hard in any domain. Making that material easily accessible and verifiable complicates matters further. And widespread access to tools that make this easier are relatively new. Indeed, the notion of #link("https://www.youtube.com/watch?v=8qzVV7eEiaI")[science as practicing amateur software development] is a reasonably new possibility in the scheme of the history of science. To make this concrete, let's look at a few moments in history.
 
 == The emergence of the Royal Society (1600s)
 <the-emergence-of-the-royal-society-1600s>
@@ -653,7 +668,7 @@ The motto of the UK's #link("https://royalsociety.org/about-us/who-we-are/histor
 
 == The Industrial Publishing Complex (1950s onwards)
 <the-industrial-publishing-complex-1950s-onwards>
-From at least the 1950s onwards, academic publishing changed dramatically in pace, scale and reach with a proliferation of journals, institutions and people working as professional academics all over the world @buranyiStaggeringlyProfitableBusiness2017. But, prior to the mass availability of the internet, sharing research materials would have remained difficult and expensive. And responsibilities were unclear and/or unspecified. For example, should the journal host all raw materials and share them upon request from others? And who would pay for any or all of this? As such, before the internet revolution changed things, there were legitimate practical barriers to sharing materials.#footnote[Here and throughout, I am referring to digital research materials, such as data, code and experimental scripts, which are typical of research with human participants in psychology and neuroscience. The internet does little to change how physical materials, such as laboratory equipment in physics or chemistry, are shared.]
+From at least the 1950s onwards, academic publishing changed dramatically in pace, scale and reach with a proliferation of journals, institutions and people working as professional academics all over the world @buranyiStaggeringlyProfitableBusiness2017. But, prior to the mass availability of the internet, sharing research materials would have remained difficult and expensive. And responsibilities were unclear and/or unspecified. For example, should the journal host all raw materials and share them upon request from others? And who would pay for any or all of this? As such, before the internet revolution changed things, there were legitimate practical barriers to sharing materials.#footnote[Here and throughout, I am referring to digital research materials, such as data, code and experimental scripts, which are typical of research with human participants in psychology and neuroscience. The internet does little to change how physical materials, such as laboratory equipment in physics or chemistry, are shared. That said, even where the resources themselves are physical, their use can be recorded digitally, for example on video, and shared alongside standard operating procedures @pritskerHowVideoPublication2015@gilmoreVideoCanMake2017.]
 
 == My PhD days (2004-2007)
 <my-phd-days-2004-2007>
@@ -663,7 +678,7 @@ As a young trainee scientist, I was genuinely shocked that nobody else, other th
 
 == Towards "born open" science (2015 onwards)
 <towards-born-open-science-2015-onwards>
-Moving towards the present day, attitudes are slowly shifting. Instead of a static PDF document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is window dressing for everything else that supports the claims being made, such as data, code and experimental materials @buckheitWaveLabReproducibleResearch1995@donohoInvitationReproducibleComputational2010. The challenge now is to build workflows that can deliver in response to this challenge. What might that such a workflow look like, in terms of infrastructure in general and in terms of research workflows in cognitive neuroscience? That is what this book addresses, but from the perspective of one lab.
+Moving towards the present day, attitudes are slowly shifting. Instead of a static PDF document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is window dressing for everything else that supports the claims being made, such as data, code and experimental materials @buckheitWaveLabReproducibleResearch1995@donohoInvitationReproducibleComputational2010. The challenge now is to build workflows that treat these materials as primary research outputs. What might such workflows look like, both in terms of general infrastructure and in cognitive neuroscience research specifically? That is the question this book addresses, from the perspective of one lab.
 
 = What Done Looks Like
 <sec-done>
@@ -789,7 +804,7 @@ Some key themes in summary are as follows. Start the project with the intention 
 <version-control-backup-and-collaboration>
 In my lab, we use Git to version control all projects, and use GitHub for an online backup of code and to collaborate on projects. If you are unfamiliar with version control software, such as Git, then there are many helpful tutorials online (see #link("https://happygitwithr.com/")[here] and #link("https://www.atlassian.com/git/tutorials")[here]). And if you use R and R Studio (or Positron), then this paper is particularly helpful @vuorreCuratingResearchAssets2018.
 
-Git is designed primarily for code and limited to relatively small file sizes, but larger files (e.g., data and model objects) can be stored in other data repositories. Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron (previously RStudio), this can make working with data and code so much easier, as well as more efficient and enjoyable. Local projects can be connected to an online repo, in order to iterate and collaborate with colleagues. The online repo can remain private during development, before being made public at a suitable point.
+Git is designed primarily for code and limited to relatively small file sizes, but larger files (e.g., data and model objects) can be stored in other data repositories. Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron or RStudio, this can make working with data and code so much easier, as well as more efficient and enjoyable. Local projects can be connected to an online repo, in order to iterate and collaborate with colleagues. The online repo can remain private during development, before being made public at a suitable point.
 
 === Reproducible pipelines
 <reproducible-pipelines>
@@ -859,7 +874,7 @@ Here I build on the #ref(<sec-infrastructure>, supplement: [Chapter]) section, b
 - #strong[Literature]: #link("https://www.zotero.org/")[Zotero]
   - We store all literature sources in Zotero.
 - #strong[IDE]: #link("https://positron.posit.co")[Positron] (VS Code-based, R/Python)
-  - We use Positron as the primary IDE (previously RStudio).
+  - We use Positron as the primary IDE (we previously used RStudio).
 - #strong[Version control/Collaboration/Backup/Sharing]: Git and GitHub (see #link("https://happygitwithr.com/")[here] and #link("https://www.atlassian.com/git/tutorials")[here])
   - We use Git for version control and GitHub for collaboration, backup and sharing.
 - #strong[Language]: #link("https://www.r-project.org/")[R]
@@ -871,9 +886,9 @@ Here I build on the #ref(<sec-infrastructure>, supplement: [Chapter]) section, b
 - #strong[Modelling]: #link("https://paul-buerkner.github.io/brms/")[#NormalTok("brms");] + #link("https://mc-stan.org/cmdstanr/")[#NormalTok("cmdstanr");] + #link("https://mc-stan.org/docs/cmdstan-guide/")[CmdStan]
   - We use brms to fit Bayesian regression models, which uses Stan on the backend.
 - #strong[Package management]: #link("https://rstudio.github.io/renv/")[#NormalTok("renv");]
-  - We use renv to manage and track the exact package versions used in each specific project.
+  - We use #NormalTok("renv"); to manage and track the exact package versions used in each specific project.
 - #strong[Manuscript]: #link("https://quarto.org")[Quarto] + #link("https://github.com/mvuorre/quarto-preprint")[quarto-preprint] (Typst PDF + HTML)
-  - We write manuscripts in Quarto and output to \.html, \.pdf and even MS Word (if forced).
+  - We write manuscripts in Quarto and output to HTML, PDF and even MS Word (if forced).
 - #strong[Reproducible environment]: #link("https://www.docker.com")[Docker] + #link("https://rocker-project.org")[#NormalTok("rocker");]
   - We have recently started using Docker to containerise our work.
 - #strong[Data and model storage]: #link("https://osf.io")[OSF] / #link("https://zenodo.org")[Zenodo] (for large files)
@@ -888,7 +903,7 @@ Although the above may seem like a long list, a worked example of the main phase
 
 + #strong[Setup.] We always start by pointing the IDE (Positron) to the project folder and initialising Git and #NormalTok("renv");. From then on, we are working in a self-contained project, which is version controlled and uses project-specific R package versions. And we only ever use a handful of commands from Git and #NormalTok("renv");, so it is not overly cumbersome.
 
-+ #strong[Project development.] We use Quarto docs for everything that we possibly can. They can combine prose and code and are therefore suitable for programmatic data analysis pipelines, as well as technical reports such as journal articles. We collaborate in teams at this point via GitHub.
++ #strong[Project development.] We use Quarto docs for everything that we possibly can. They can combine prose and code and are therefore suitable for programmatic data analysis pipelines, as well as technical reports such as journal articles. We collaborate as a team at this point via GitHub.
 
 + #strong[Dissemination.] We publish a pre-print that includes links to the GitHub repo, as well as any other relevant links, such as OSF pages and any records of pre-registrations.
 
@@ -946,7 +961,7 @@ And we try to keep in mind that there is no single "correct" way to do science, 
 
 With this mindset, here are some questions that we routinely ask ourselves:
 
-- What kind of research is being conducted, or what "mode" of science are you operating in? And what literature is being used to determine this?
+- What kind of research is being conducted, or what "mode" of science are we operating in? And what literature is being used to determine this?
 - Is it helpful to consider a continuum between exploratory and confirmatory research, and how is the distinction being operationalised @feestMoreAccurateNotion2026?
 - Are there particular parts of the project that are more or less exploratory or confirmatory?
 - Is the work trying to generate hypotheses that can be tested in future research, or confirm clearly specified hypotheses?
@@ -1003,7 +1018,7 @@ There are many different ways to determine a sample size @lakensSampleSizeJustif
 
 #figure([
 #table(
-  columns: (14.36%, 85.64%),
+  columns: (25%, 75%),
   align: (left,left,),
   table.header([Type of Justification], [When is this justification applicable?],),
   table.hline(),
@@ -1031,9 +1046,9 @@ Given that we typically use multi-level models, which account for the nested str
 
 === Simulation
 <simulation>
-I have found the recent rise in popularity of data simulation approaches to be one of the biggest advantages to psychology and brain science research. I think it should become a core component of graduate training.
+I have found the recent rise in popularity of data simulation approaches to be one of the biggest gains to psychology and brain science research in recent years. I think it should become a core component of graduate training.
 
-There are many reasons to simulate data throughout different phases of a scientific project @gelman2024before@debruineUnderstandingMixedEffectsModels2021. Lisa DeBruine summarises these reasons in this #link("https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide")[talk]. When planning a project, one may use simulation to determine a sample size. Good examples include Solomon Kurz's blog #link("https://solomonkurz.netlify.app/tags/power/")[posts], and Lisa Debruine's R package #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] @debruineUnderstandingMixedEffectsModels2021. In particular, the faux package #link("https://www.scienceverse.org/faux/articles/")[vignettes] are excellent resources to get a foothold in the world of data simulation for planning purposes. I have also written up a worked example of planning via simulation in the context of education research, which outlines some key steps in the process (see this book #link("https://rich-ramsey.github.io/li-lab-workflow/01-planning.html")[chapter]\; #cite(<RamseyliLabworkflow2026>, form: "prose")).
+There are many reasons to simulate data throughout different phases of a scientific project @gelman2024before@debruineUnderstandingMixedEffectsModels2021. Lisa DeBruine summarises these reasons in this #link("https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide")[talk]. When planning a project, one may use simulation to determine a sample size. Good examples include Solomon Kurz's blog #link("https://solomonkurz.netlify.app/tags/power/")[posts], and Lisa Debruine's R package #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] @debruineUnderstandingMixedEffectsModels2021. In particular, the faux package #link("https://www.scienceverse.org/faux/articles/")[vignettes] are excellent resources to get a foothold in the world of data simulation for planning purposes. I have also written up a worked example of planning via simulation in the context of education research, which outlines some key steps in the process (see this book #link("https://rich-ramsey.github.io/li-lab-workflow/01-planning.html")[chapter]\; #cite(<ramsey-education-research-workflow-2026>, form: "prose")).
 
 == Pre-registration
 <pre-registration>
@@ -1041,7 +1056,7 @@ Lots has been written about the pros and cons of pre-registration @krypotosPrere
 
 My lab has been routinely pre-registering experiments since 2017. In our experience, it fundamentally changes the conversation that team members have before running the study. The depth of discussion is qualitatively different if you have to address concrete and hard questions before you run the study, and you know that you will be accountable to those decisions after you get the data.
 
-It often forces a reckoning about the actual aims of the research and/or the resources available. In many situations, during the process of drafting a pre-registration, it made us realise that we were not ready or able to run the experiment that we had initially conceived. So, we changed the project in substantial ways, or we simply didn't run the study at all. Overall, the process has been really beneficial in using resources more efficiently in our view. For more of my thoughts on pre-registration, see this book #link("https://rich-ramsey.github.io/li-lab-workflow/02-prereg.html")[chapter] @RamseyliLabworkflow2026.
+It often forces a reckoning about the actual aims of the research and/or the resources available. In many situations, during the process of drafting a pre-registration, it made us realise that we were not ready or able to run the experiment that we had initially conceived. So, we changed the project in substantial ways, or we simply didn't run the study at all. Overall, the process has been really beneficial in using resources more efficiently in our view. For more of my thoughts on pre-registration, see this book #link("https://rich-ramsey.github.io/li-lab-workflow/02-prereg.html")[chapter] @ramsey-education-research-workflow-2026.
 
 = Data Management
 <sec-data-management>
@@ -1125,7 +1140,7 @@ Now here is the corresponding data dictionary. Every variable is documented with
 
 #figure([
 #table(
-  columns: (9.01%, 22.52%, 9.01%, 27.93%, 24.32%, 7.21%),
+  columns: (10%, 22%, 12%, 22%, 22%, 12%),
   align: (left,left,left,left,left,left,),
   table.header([Variable], [Label], [Type], [Format], [Allowable values], [Origin],),
   table.hline(),
@@ -1211,7 +1226,7 @@ The raw-to-processed pipeline should be fully reproducible from a script. This m
 <the-tidy-data-format>
 #link("https://tidyr.tidyverse.org/articles/tidy-data.html")[Tidy data] is long format data rather than wide format data. This means one observation is recorded per row of a data structure. We find this helpful for many reasons:
 
-+ It makes data visualisation easy and natural in ggplot2 #ref(<sec-data-visualisation>, supplement: [see]).
++ It makes data visualisation easy and natural in ggplot2 (#ref(<sec-data-visualisation>, supplement: [see])).
 + The structure is suitable for fitting multi-level regression models, which is our default approach to inferential modelling.
 + Team members (and anyone else) can expect and understand a certain data format, which aids collaboration, peer-review and ease of re-use.
 + If another format is required, we like the idea that one default version is in the tidy, long format.
@@ -1219,7 +1234,7 @@ The raw-to-processed pipeline should be fully reproducible from a script. This m
 
 == The ease of "dplyr" commands
 <the-ease-of-dplyr-commands>
-My feelings about using R + Tidyverse tools for data science is nicely summarised in this #link("https://borkar.substack.com/p/unlocking-zen-powerful-analytics")[post] by Amol Borkar.
+My feelings about using R + #NormalTok("Tidyverse"); tools for data science are nicely summarised in this #link("https://borkar.substack.com/p/unlocking-zen-powerful-analytics")[post] by Amol Borkar.
 
 More specifically, I like using #NormalTok("dplyr"); verbs for at least four reasons.
 
@@ -1403,7 +1418,7 @@ Then make some plots. The top row is raw data. The bottom row is from the fitted
 ], caption: figure.caption(
 position: bottom, 
 [
-Four visualisation approaches illustrated using the Palmer Penguins dataset. (A) Distribution check: density plots with a rug for spotting outliers after wrangling. (B) Raincloud plot: raw data, distribution, and summary in one panel. (C) Posterior predictive check: observed data density (dark) overlaid with draws from the posterior predictive distribution (light), as a model fit check. (D) Quantile intervals: median with 66%, and 95% intervals to show uncertainty.
+Four visualisation approaches illustrated using the Palmer Penguins dataset. (A) Distribution check: density plots with a rug for spotting outliers after wrangling. (B) Raincloud plot: raw data, distribution, and summary in one panel. (C) Posterior predictive check: observed data density (dark) overlaid with draws from the posterior predictive distribution (light), as a model fit check. (D) Quantile intervals: median with 66% and 95% intervals to show uncertainty.
 ]), 
 kind: "quarto-float-fig", 
 supplement: "Figure", 
@@ -1439,7 +1454,7 @@ body_background_color:
 white
 )
 ]
-The approach described here follows aspects of Bayesian workflows that have been outlined by several researchers @mcelreathStatisticalRethinkingBayesian2020@kruschkeDoingBayesianData2015@gelmanBayesianWorkflow2020@gelmanBayesianWorkflow2026. We implement the approach in R using #link("https://paulbuerkner.com/brms/")[#NormalTok("brms");] and #link("https://mc-stan.org/")[#NormalTok("Stan");]. Of course, this is not the only principled approach to data analysis. It is the one we use, and it is general enough to handle the vast majority of data structures encountered in cognitive and brain science.
+The approach described here follows aspects of Bayesian workflows that have been outlined by several researchers @mcelreathStatisticalRethinkingBayesian2020@kruschkeDoingBayesianData2015@gelmanBayesianWorkflow2020@gelmanBayesianWorkflow2026. We implement the approach in R using #link("https://paulbuerkner.com/brms/")[#NormalTok("brms");] and #link("https://mc-stan.org/")[#NormalTok("Stan");]. Of course, this is not the only principled approach to data analysis. It is the one we use, and it is general enough to handle the vast majority of data structures that we encounter.
 
 A disclaimer: we do not use the entire workflow in every project (although I wish we did). Instead, because we find the general approach very satisfying, we borrow from it whenever we can, in combination with other tools and approaches. In the subsections that follow, I outline key features of our preferred inferential workflow, along with some cautionary notes and examples.
 
@@ -1475,7 +1490,7 @@ And I also note the cautionary conclusion to Richard McElreath's textbook on bui
 ]
 == Estimation with uncertainty vs hypothesis testing
 <estimation-with-uncertainty-vs-hypothesis-testing>
-We follow an estimation with uncertainty approach to Bayesian regression. Such approaches aim to quantify plausible values and their associated uncertainty in relation to a research question. Krushcke & Liddell @kruschkeBayesianNewStatistics2018 provide a nice comparison of the difference between estimation with uncertainty and hypothesis testing via the use of p-values or Bayes factors (#ref(<fig-kruschke>, supplement: [Figure])).
+We follow an estimation with uncertainty approach to Bayesian regression. Such approaches aim to quantify plausible values and their associated uncertainty in relation to a research question. #cite(<kruschkeBayesianNewStatistics2018>, form: "prose") provide a nice comparison of the difference between estimation with uncertainty and hypothesis testing approaches (#ref(<fig-kruschke>, supplement: [Figure])).
 
 #figure([
 #box(image("10-inferential-workflow_files/figure-typst/fig-kruschke-1.svg"))
@@ -1492,7 +1507,7 @@ supplement: "Figure",
 
 Importantly, both estimation and hypothesis testing approaches can be used to evaluate the evidence for or against hypotheses. The difference is that hypothesis tests require some form of arbitrary cut-off, which can lead to dichotomous thinking. In contrast, estimation approaches have no bright lines to form inferences, and instead require some evaluative thinking to summarise the sign, size and precision of the estimate in the context of the specifics of the research domain @cummingNewStatisticsWhy2014@frankExperimentology2025@kruschkeBayesianNewStatistics2018@mcelreathStatisticalRethinkingBayesian2020. The additional benefit is that the outcome can remain closer to a meaningful value of interest, rather than a p-value statistic or Bayes factor. For a longer treatment of what I like about Bayesian estimation approaches and some practical examples, see this #link("https://rich-ramsey.com/posts/2023-07-14_data_analysis_workflow/")[blog post].
 
-Here I just illustrate the basic idea in a few plots to give you a sense of the general approach. Let's say you ran an experiment measuring reaction times between two experimental conditions. You predict that condition A will lead to longer reaction times that condition B. You calculate the contrast between two conditions and evaluate the outcome. Here are four possibilities based on simulated data, just to illustrate the process.
+Here I illustrate the basic idea in a few plots to give you a sense of the general approach. Let's say you ran an experiment measuring reaction times between two experimental conditions. You predict that condition A will lead to longer reaction times that condition B. You calculate the contrast between two conditions and evaluate the outcome. Here are four possibilities based on simulated data, just to illustrate the process.
 
 #figure([
 #box(image("10-inferential-workflow_files/figure-typst/fig-estimation-scenarios-1.svg"))
@@ -1515,7 +1530,7 @@ This is where the connection to replication and multi-study approaches matters. 
 
 == Multilevel models as a sensible default
 <multilevel-models-as-a-sensible-default>
-Richard McElreath's textbook @mcelreathStatisticalRethinkingBayesian2020 suggests that starting with the expectation that your data might be best modelled using a multi-level structure is not a bad idea. If it turns out that a simpler, single level model is most appropriate, then that's fine. In our experience working in cognitive psychology and neuroscience, where data typically spans repeat observations within participants and/or stimulus types, this default expectation is sensible. We also adopt a maximal varying effects structure whenever possible, based on the suggestions by Dale Barr and colleagues @barrRandomEffectsStructure2013. And this is one reason why we use a Bayesian approach to building regression models because frequentist equivalents, such as those built using lme4, frequently fail to converge. On a practical level, therefore, we are able to consistently fit fairly complex models, with the cost being that they take more time to set up, and they take longer to build.
+Richard McElreath's textbook @mcelreathStatisticalRethinkingBayesian2020 suggests that starting with the expectation that your data might be best modelled using a multi-level structure is not a bad idea. If it turns out that a simpler, single level model is most appropriate, then that's fine. In our experience working in cognitive psychology and neuroscience, where data typically spans repeat observations within participants and/or stimulus types, this default expectation is sensible. We also adopt a maximal varying effects structure whenever possible, based on the suggestions by Dale Barr and colleagues @barrRandomEffectsStructure2013. And this is one reason why we use a Bayesian approach to building regression models because frequentist equivalents, such as those built using #NormalTok("lme4"); @batesFittingLinearMixedEffects2015, frequently fail to converge. On a practical level, therefore, we are able to consistently fit fairly complex models, with the cost being that they take more time to set up, and they take longer to build.
 
 == The value of posterior predictions
 <the-value-of-posterior-predictions>
@@ -1527,7 +1542,7 @@ Posterior predictions are predicted data values that are generated from your mod
 #callout(
 body: 
 [
-Use #link("https://quarto.org/")[quarto] for everything. It is magical.
+Use #link("https://quarto.org/")[Quarto] for everything. It is magical.
 
 ]
 , 
@@ -1553,22 +1568,24 @@ Dissemination encapsulates something far broader and more diverse than a static 
 
 == Why write scientific material in Quarto?
 <why-write-scientific-material-in-quarto>
-Quarto relies on Markdown as a #link("https://plain-text.co/")[plain text format] that was designed to be easy to read and write with (see #link("https://quarto.org/docs/authoring/markdown-basics.html")[markdown basics] for details). Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs. The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., HTML, PDF, presentation slides etc.). So, there is a clear and obvious separation of the content from the formatting.
+Quarto relies on Markdown as a #link("https://plain-text.co/")[plain text format] that was designed to be easy to read and write with (see #link("https://quarto.org/docs/authoring/markdown-basics.html")[markdown basics] for details). Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs. The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., HTML, PDF, presentation slides etc.). So, there is a clear and obvious separation of the content from the formatting of the output.
 
 There are several advantages to writing scientific documents in Quarto:
 
-- it generates fully reproducible documents.
-- prose and code (in multiple programming languages) are combined.
-- there is easy integration with version control systems that provide a single source of truth.
-- collaboration can easily be coordinated via shared access to a repository.
-- one common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.
-- extensions like #link("https://github.com/mvuorre/quarto-preprint")[quarto-preprint] automate the formatting, so you can focus on the content.
-- citations are seamlessly integrated.
-- it is free and open source.
+- The full analysis pipeline (data processing, visualisation and statistical modelling) can live in the same document as the written report.
+- Numbers, tables and figures in the text are generated directly from the code, so they update automatically when the data or analysis change, with no copying and pasting between programs.
+- The entire document is reproducible, such that anyone with the source files can regenerate the report from the raw data.
+- Code can be written in multiple programming languages, such as R, Python and Julia.
+- There is easy integration with version control systems that provide a single source of truth.
+- Collaboration can easily be coordinated via shared access to a repository.
+- One common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.
+- Extensions like #link("https://github.com/mvuorre/quarto-preprint")[quarto-preprint] automate the formatting, so you can focus on the content.
+- Citations are seamlessly integrated.
+- It is free and open source.
 
 And there is one legitimate limitation:
 
-- if your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.
+- If your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.
 
 Here is how we approach this issue. We output a PDF or MS Word document and send it to collaborators and ask for their written feedback. We then incorporate that feedback into the version-controlled manuscript file within the project repository. This process typically relies on the lead author to request feedback, discuss it with the team, and then implement the changes. In practice, this is not an onerous task, and it is no worse than the torture of using track changes in MS Word. Of course, for very large collaborative teams (maybe those spanning 20 or more individuals), I would suggest that a different format is most suitable, such as a shared document, which anyone can edit.
 
@@ -1620,7 +1637,7 @@ In this chapter, I consider constraints on the generality of the workflow, as we
 
 == Constraints on generality
 <constraints-on-generality>
-The outlined workflow aims to be general enough for a majority of use cases that we come into contact with. But I'm sure there are exceptions where the workflow may not transfer so effectively, and which represent necessary constraints on the generality of the proposed workflow @simonsConstraintsGeneralityCOG2017. For instance, maybe some research tools, such as MRI, EEG or pupillometry measures, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines. This is to be expected.
+The outlined workflow aims to be general enough for a majority of use cases that we come into contact with. But I'm sure there are exceptions where the workflow may not transfer so effectively, and which represent necessary constraints on the generality of the proposed workflow @simonsConstraintsGeneralityCOG2017. For instance, maybe some research tools, such as MRI or EEG, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines. This is to be expected.
 
 This is also where a workflow can be used as a lens to view a data science project through, rather than a toolchain with a handle that gets cranked. A one-size-fits-all workflow is unrealistic anyway, given the complex nature of scientific data and associated materials. Instead, a workflow can be seen as a toolkit, aspects of which can be deployed in a variety of contexts and across distinct projects. And one may not use #strong[any] of the tools that I presented, but instead use another set of tools to satisfy the principle that it should be a minimum expectation and routine that scientific materials are reasonably easy to verify.
 

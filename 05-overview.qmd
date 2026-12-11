@@ -41,7 +41,7 @@ Here I build on the @sec-infrastructure section, by including other tools that f
 - **Literature**: [Zotero](https://www.zotero.org/)
     - We store all literature sources in Zotero.
 - **IDE**: [Positron](https://positron.posit.co) (VS Code-based, R/Python)
-    - We use Positron as the primary IDE (previously RStudio).
+    - We use Positron as the primary IDE (we previously used RStudio).
 - **Version control/Collaboration/Backup/Sharing**: Git and GitHub (see [here](https://happygitwithr.com/) and [here](https://www.atlassian.com/git/tutorials))
     - We use Git for version control and GitHub for collaboration, backup and sharing.
 - **Language**: [R](https://www.r-project.org/)
@@ -53,9 +53,9 @@ Here I build on the @sec-infrastructure section, by including other tools that f
 - **Modelling**: [`brms`](https://paul-buerkner.github.io/brms/) + [`cmdstanr`](https://mc-stan.org/cmdstanr/) + [CmdStan](https://mc-stan.org/docs/cmdstan-guide/)
     - We use brms to fit Bayesian regression models, which uses Stan on the backend.
 - **Package management**: [`renv`](https://rstudio.github.io/renv/)
-    - We use renv to manage and track the exact package versions used in each specific project.
+    - We use `renv` to manage and track the exact package versions used in each specific project.
 - **Manuscript**: [Quarto](https://quarto.org) + [quarto-preprint](https://github.com/mvuorre/quarto-preprint) (Typst PDF + HTML)
-    - We write manuscripts in Quarto and output to .html, .pdf and even MS Word (if forced).
+    - We write manuscripts in Quarto and output to HTML, PDF and even MS Word (if forced).
 - **Reproducible environment**: [Docker](https://www.docker.com) + [`rocker`](https://rocker-project.org)
     - We have recently started using Docker to containerise our work.
 - **Data and model storage**: [OSF](https://osf.io) / [Zenodo](https://zenodo.org) (for large files)
@@ -77,7 +77,7 @@ And we only ever use a handful of commands from Git and `renv`, so it is not ove
 2. **Project development.**
 We use Quarto docs for everything that we possibly can.
 They can combine prose and code and are therefore suitable for programmatic data analysis pipelines, as well as technical reports such as journal articles.
-We collaborate in teams at this point via GitHub.
+We collaborate as a team at this point via GitHub.
 
 3. **Dissemination.**
 We publish a pre-print that includes links to the GitHub repo, as well as any other relevant links, such as OSF pages and any records of pre-registrations. 

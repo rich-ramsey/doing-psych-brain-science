@@ -504,7 +504,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></li>
 <li><strong>IDE</strong>: <a href="https://positron.posit.co">Positron</a> (VS Code-based, R/Python)
 <ul>
-<li>We use Positron as the primary IDE (previously RStudio).</li>
+<li>We use Positron as the primary IDE (we previously used RStudio).</li>
 </ul></li>
 <li><strong>Version control/Collaboration/Backup/Sharing</strong>: Git and GitHub (see <a href="https://happygitwithr.com/">here</a> and <a href="https://www.atlassian.com/git/tutorials">here</a>)
 <ul>
@@ -528,11 +528,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></li>
 <li><strong>Package management</strong>: <a href="https://rstudio.github.io/renv/"><code>renv</code></a>
 <ul>
-<li>We use renv to manage and track the exact package versions used in each specific project.</li>
+<li>We use <code>renv</code> to manage and track the exact package versions used in each specific project.</li>
 </ul></li>
 <li><strong>Manuscript</strong>: <a href="https://quarto.org">Quarto</a> + <a href="https://github.com/mvuorre/quarto-preprint">quarto-preprint</a> (Typst PDF + HTML)
 <ul>
-<li>We write manuscripts in Quarto and output to .html, .pdf and even MS Word (if forced).</li>
+<li>We write manuscripts in Quarto and output to HTML, PDF and even MS Word (if forced).</li>
 </ul></li>
 <li><strong>Reproducible environment</strong>: <a href="https://www.docker.com">Docker</a> + <a href="https://rocker-project.org"><code>rocker</code></a>
 <ul>
@@ -554,7 +554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Although the above may seem like a long list, a worked example of the main phases may help contextualise the workflow. More specifically, it will hopefully highlight a set of practices that have been developed in an attempt to make them habitual and thus easier to use in a routine and cognitively efficient manner.</p>
 <ol type="1">
 <li><p><strong>Setup.</strong> We always start by pointing the IDE (Positron) to the project folder and initialising Git and <code>renv</code>. From then on, we are working in a self-contained project, which is version controlled and uses project-specific R package versions. And we only ever use a handful of commands from Git and <code>renv</code>, so it is not overly cumbersome.</p></li>
-<li><p><strong>Project development.</strong> We use Quarto docs for everything that we possibly can. They can combine prose and code and are therefore suitable for programmatic data analysis pipelines, as well as technical reports such as journal articles. We collaborate in teams at this point via GitHub.</p></li>
+<li><p><strong>Project development.</strong> We use Quarto docs for everything that we possibly can. They can combine prose and code and are therefore suitable for programmatic data analysis pipelines, as well as technical reports such as journal articles. We collaborate as a team at this point via GitHub.</p></li>
 <li><p><strong>Dissemination.</strong> We publish a pre-print that includes links to the GitHub repo, as well as any other relevant links, such as OSF pages and any records of pre-registrations.</p></li>
 <li><p><strong>Archive.</strong> In addition to the GitHub repo, which is publicly available, once the paper is accepted at a journal and/or we feel that we have enough peer-review feedback, we have started linking GitHub repos to Zenodo. Zenodo provides an independent and versioned archive via a DOI and can be easily linked to existing GitHub repos with minimal setup.</p></li>
 </ol>
@@ -747,7 +747,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/rich-ramsey\.github\.io\/doing-psych-brain-science\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
@@ -1229,7 +1229,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Literature**: <span class="co">[</span><span class="ot">Zotero</span><span class="co">](https://www.zotero.org/)</span></span>
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We store all literature sources in Zotero.</span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**IDE**: <span class="co">[</span><span class="ot">Positron</span><span class="co">](https://positron.posit.co)</span> (VS Code-based, R/Python)</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We use Positron as the primary IDE (previously RStudio).</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We use Positron as the primary IDE (we previously used RStudio).</span>
 <span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Version control/Collaboration/Backup/Sharing**: Git and GitHub (see <span class="co">[</span><span class="ot">here</span><span class="co">](https://happygitwithr.com/)</span> and <span class="co">[</span><span class="ot">here</span><span class="co">](https://www.atlassian.com/git/tutorials)</span>)</span>
 <span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We use Git for version control and GitHub for collaboration, backup and sharing.</span>
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Language**: <span class="co">[</span><span class="ot">R</span><span class="co">](https://www.r-project.org/)</span></span>
@@ -1241,9 +1241,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Modelling**: <span class="co">[</span><span class="ot">`brms`</span><span class="co">](https://paul-buerkner.github.io/brms/)</span> + <span class="co">[</span><span class="ot">`cmdstanr`</span><span class="co">](https://mc-stan.org/cmdstanr/)</span> + <span class="co">[</span><span class="ot">CmdStan</span><span class="co">](https://mc-stan.org/docs/cmdstan-guide/)</span></span>
 <span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We use brms to fit Bayesian regression models, which uses Stan on the backend.</span>
 <span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Package management**: <span class="co">[</span><span class="ot">`renv`</span><span class="co">](https://rstudio.github.io/renv/)</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We use renv to manage and track the exact package versions used in each specific project.</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We use <span class="in">`renv`</span> to manage and track the exact package versions used in each specific project.</span>
 <span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Manuscript**: <span class="co">[</span><span class="ot">Quarto</span><span class="co">](https://quarto.org)</span> + <span class="co">[</span><span class="ot">quarto-preprint</span><span class="co">](https://github.com/mvuorre/quarto-preprint)</span> (Typst PDF + HTML)</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We write manuscripts in Quarto and output to .html, .pdf and even MS Word (if forced).</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We write manuscripts in Quarto and output to HTML, PDF and even MS Word (if forced).</span>
 <span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Reproducible environment**: <span class="co">[</span><span class="ot">Docker</span><span class="co">](https://www.docker.com)</span> + <span class="co">[</span><span class="ot">`rocker`</span><span class="co">](https://rocker-project.org)</span></span>
 <span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>We have recently started using Docker to containerise our work.</span>
 <span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Data and model storage**: <span class="co">[</span><span class="ot">OSF</span><span class="co">](https://osf.io)</span> / <span class="co">[</span><span class="ot">Zenodo</span><span class="co">](https://zenodo.org)</span> (for large files)</span>
@@ -1265,7 +1265,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Project development.**</span>
 <span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>We use Quarto docs for everything that we possibly can.</span>
 <span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>They can combine prose and code and are therefore suitable for programmatic data analysis pipelines, as well as technical reports such as journal articles.</span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>We collaborate in teams at this point via GitHub.</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>We collaborate as a team at this point via GitHub.</span>
 <span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Dissemination.**</span>
 <span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>We publish a pre-print that includes links to the GitHub repo, as well as any other relevant links, such as OSF pages and any records of pre-registrations. </span>

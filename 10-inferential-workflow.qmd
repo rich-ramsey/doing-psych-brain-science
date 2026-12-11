@@ -21,7 +21,7 @@ library(patchwork)
 The approach described here follows aspects of Bayesian workflows that have been outlined by several researchers [@mcelreathStatisticalRethinkingBayesian2020; @kruschkeDoingBayesianData2015; @gelmanBayesianWorkflow2020; @gelmanBayesianWorkflow2026].
 We implement the approach in R using [`brms`](https://paulbuerkner.com/brms/) and [`Stan`](https://mc-stan.org/). 
 Of course, this is not the only principled approach to data analysis. 
-It is the one we use, and it is general enough to handle the vast majority of data structures encountered in cognitive and brain science.
+It is the one we use, and it is general enough to handle the vast majority of data structures that we encounter.
 
 A disclaimer: we do not use the entire workflow in every project (although I wish we did).
 Instead, because we find the general approach very satisfying, we borrow from it whenever we can, in combination with other tools and approaches.
@@ -70,7 +70,7 @@ He makes it clear that **all** statistical models are fundamentally limited and 
 
 We follow an estimation with uncertainty approach to Bayesian regression.
 Such approaches aim to quantify plausible values and their associated uncertainty in relation to a research question.
-Krushcke & Liddell [@kruschkeBayesianNewStatistics2018] provide a nice comparison of the difference between estimation with uncertainty and hypothesis testing via the use of p-values or Bayes factors (@fig-kruschke).
+@kruschkeBayesianNewStatistics2018 provide a nice comparison of the difference between estimation with uncertainty and hypothesis testing approaches (@fig-kruschke).
 
 ```{r}
 #| label: fig-kruschke
@@ -244,7 +244,7 @@ In contrast, estimation approaches have no bright lines to form inferences, and 
 The additional benefit is that the outcome can remain closer to a meaningful value of interest, rather than a p-value statistic or Bayes factor.
 For a longer treatment of what I like about Bayesian estimation approaches and some practical examples, see this [blog post](https://rich-ramsey.com/posts/2023-07-14_data_analysis_workflow/).
 
-Here I just illustrate the basic idea in a few plots to give you a sense of the general approach.
+Here I illustrate the basic idea in a few plots to give you a sense of the general approach.
 Let's say you ran an experiment measuring reaction times between two experimental conditions.
 You predict that condition A will lead to longer reaction times that condition B.
 You calculate the contrast between two conditions and evaluate the outcome. 
@@ -363,7 +363,7 @@ Richard McElreath's textbook [@mcelreathStatisticalRethinkingBayesian2020] sugge
 If it turns out that a simpler, single level model is most appropriate, then that's fine.
 In our experience working in cognitive psychology and neuroscience, where data typically spans repeat observations within participants and/or stimulus types, this default expectation is sensible.
 We also adopt a maximal varying effects structure whenever possible, based on the suggestions by Dale Barr and colleagues [@barrRandomEffectsStructure2013].
-And this is one reason why we use a Bayesian approach to building regression models because frequentist equivalents, such as those built using lme4, frequently fail to converge. 
+And this is one reason why we use a Bayesian approach to building regression models because frequentist equivalents, such as those built using `lme4` [@batesFittingLinearMixedEffects2015], frequently fail to converge. 
 On a practical level, therefore, we are able to consistently fit fairly complex models, with the cost being that they take more time to set up, and they take longer to build.
 
 ## The value of posterior predictions

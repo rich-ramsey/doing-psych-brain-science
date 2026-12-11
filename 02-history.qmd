@@ -3,10 +3,10 @@
 ::: {.callout-tip}
 ## tl;dr
 
-Verifying other's research findings is an old endeavour, which has always been costly, and largely undervalued in recent times.
+Verifying others' research findings is an old endeavour, which has always been costly, and largely undervalued in recent times.
 :::
 
-Checking others' research is an old endeavour.
+Checking others' research has a long history.
 And it is not easy to do. 
 Producing trustworthy scientific material is hard in any domain. 
 Making that material easily accessible and verifiable complicates matters further.
@@ -28,7 +28,7 @@ But, prior to the mass availability of the internet, sharing research materials 
 And responsibilities were unclear and/or unspecified. 
 For example, should the journal host all raw materials and share them upon request from others?
 And who would pay for any or all of this?
-As such, before the internet revolution changed things, there were legitimate practical barriers to sharing materials.^[Here and throughout, I am referring to digital research materials, such as data, code and experimental scripts, which are typical of research with human participants in psychology and neuroscience. The internet does little to change how physical materials, such as laboratory equipment in physics or chemistry, are shared.]
+As such, before the internet revolution changed things, there were legitimate practical barriers to sharing materials.^[Here and throughout, I am referring to digital research materials, such as data, code and experimental scripts, which are typical of research with human participants in psychology and neuroscience. The internet does little to change how physical materials, such as laboratory equipment in physics or chemistry, are shared. That said, even where the resources themselves are physical, their use can be recorded digitally, for example on video, and shared alongside standard operating procedures [@pritskerHowVideoPublication2015; @gilmoreVideoCanMake2017].]
 
 ## My PhD days (2004-2007)
 
@@ -49,6 +49,6 @@ And it seemed obvious to me that research funded by taxpayers' money ought to be
 
 Moving towards the present day, attitudes are slowly shifting.
 Instead of a static PDF document being the sole "product" of a scientific project, more and more actors - spanning individuals, journals, funding agencies and learned societies - recognise that the written report is window dressing for everything else that supports the claims being made, such as data, code and experimental materials [@buckheitWaveLabReproducibleResearch1995; @donohoInvitationReproducibleComputational2010].
-The challenge now is to build workflows that can deliver in response to this challenge.
-What might that such a workflow look like, in terms of infrastructure in general and in terms of research workflows in cognitive neuroscience?
-That is what this book addresses, but from the perspective of one lab.
+The challenge now is to build workflows that treat these materials as primary research outputs.
+What might such workflows look like, both in terms of general infrastructure and in cognitive neuroscience research specifically?
+That is the question this book addresses, from the perspective of one lab.

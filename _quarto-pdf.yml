@@ -33,3 +33,4 @@ format:
     echo: false
     papersize: a4
     include-in-header: _typst-style.typ
+    include-before-body: _typst-body.typ

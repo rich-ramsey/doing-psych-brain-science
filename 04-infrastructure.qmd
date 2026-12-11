@@ -51,7 +51,7 @@ If you are unfamiliar with version control software, such as Git, then there are
 And if you use R and R Studio (or Positron), then this paper is particularly helpful [@vuorreCuratingResearchAssets2018].
 
 Git is designed primarily for code and limited to relatively small file sizes, but larger files (e.g., data and model objects) can be stored in other data repositories.
-Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron (previously RStudio), this can make working with data and code so much easier, as well as more efficient and enjoyable.
+Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron or RStudio, this can make working with data and code so much easier, as well as more efficient and enjoyable.
 Local projects can be connected to an online repo, in order to iterate and collaborate with colleagues.
 The online repo can remain private during development, before being made public at a suitable point.
 

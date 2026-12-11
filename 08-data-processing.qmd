@@ -40,7 +40,7 @@ And it means that any changes to analysis decisions can be easily made with the 
 This means one observation is recorded per row of a data structure. 
 We find this helpful for many reasons:
 
-1. It makes data visualisation easy and natural in ggplot2 [see @sec-data-visualisation].
+1. It makes data visualisation easy and natural in ggplot2 ([see @sec-data-visualisation]).
 2. The structure is suitable for fitting multi-level regression models, which is our default approach to inferential modelling.
 3. Team members (and anyone else) can expect and understand a certain data format, which aids collaboration, peer-review and ease of re-use. 
 4. If another format is required, we like the idea that one default version is in the tidy, long format.
@@ -48,7 +48,7 @@ We find this helpful for many reasons:
 
 ## The ease of "dplyr" commands
 
-My feelings about using R + Tidyverse tools for data science is nicely summarised in this [post](https://borkar.substack.com/p/unlocking-zen-powerful-analytics) by Amol Borkar.
+My feelings about using R + `Tidyverse` tools for data science are nicely summarised in this [post](https://borkar.substack.com/p/unlocking-zen-powerful-analytics) by Amol Borkar.
 
 More specifically, I like using `dplyr` verbs for at least four reasons.
 

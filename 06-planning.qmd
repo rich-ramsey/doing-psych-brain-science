@@ -51,7 +51,7 @@ Other research is more theory-driven, aiming to explain phenomena or test clearl
 
 With this mindset, here are some questions that we routinely ask ourselves:
 
-- What kind of research is being conducted, or what "mode" of science are you operating in? And what literature is being used to determine this?
+- What kind of research is being conducted, or what "mode" of science are we operating in? And what literature is being used to determine this?
 - Is it helpful to consider a continuum between exploratory and confirmatory research, and how is the distinction being operationalised [@feestMoreAccurateNotion2026]?
 - Are there particular parts of the project that are more or less exploratory or confirmatory? 
 - Is the work trying to generate hypotheses that can be tested in future research, or confirm clearly specified hypotheses? 
@@ -119,6 +119,7 @@ And this table from Daniel Laken's paper nicely summarises some of the options (
 ```{r}
 #| label: tbl-lakens-justification
 #| tbl-cap: "Types of justification for sample size decisions, and when each applies. Adapted from Lakens (2022)."
+#| tbl-colwidths: [25, 75]
 #| code-fold: true
 #| echo: false
 
@@ -166,7 +167,7 @@ Instead, most often we find that simulation-based approaches are required.
 
 ### Simulation 
 
-I have found the recent rise in popularity of data simulation approaches to be one of the biggest advantages to psychology and brain science research.
+I have found the recent rise in popularity of data simulation approaches to be one of the biggest gains to psychology and brain science research in recent years.
 I think it should become a core component of graduate training.
 
 There are many reasons to simulate data throughout different phases of a scientific project [@gelman2024before; @debruineUnderstandingMixedEffectsModels2021]. 
@@ -174,7 +175,7 @@ Lisa DeBruine summarises these reasons in this [talk](https://debruine.github.io
 When planning a project, one may use simulation to determine a sample size. 
 Good examples include Solomon Kurz's blog [posts](https://solomonkurz.netlify.app/tags/power/), and Lisa Debruine's R package [`faux`](https://www.scienceverse.org/faux/) [@debruineUnderstandingMixedEffectsModels2021]. 
 In particular, the faux package [vignettes](https://www.scienceverse.org/faux/articles/) are excellent resources to get a foothold in the world of data simulation for planning purposes.
-I have also written up a worked example of planning via simulation in the context of education research, which outlines some key steps in the process (see this book [chapter](https://rich-ramsey.github.io/li-lab-workflow/01-planning.html); @RamseyliLabworkflow2026).
+I have also written up a worked example of planning via simulation in the context of education research, which outlines some key steps in the process (see this book [chapter](https://rich-ramsey.github.io/li-lab-workflow/01-planning.html); @ramsey-education-research-workflow-2026).
 
 ## Pre-registration
 
@@ -190,7 +191,7 @@ It often forces a reckoning about the actual aims of the research and/or the res
 In many situations, during the process of drafting a pre-registration, it made us realise that we were not ready or able to run the experiment that we had initially conceived.
 So, we changed the project in substantial ways, or we simply didn't run the study at all.
 Overall, the process has been really beneficial in using resources more efficiently in our view.
-For more of my thoughts on pre-registration, see this book [chapter](https://rich-ramsey.github.io/li-lab-workflow/02-prereg.html) [@RamseyliLabworkflow2026].
+For more of my thoughts on pre-registration, see this book [chapter](https://rich-ramsey.github.io/li-lab-workflow/02-prereg.html) [@ramsey-education-research-workflow-2026].
 
 
 

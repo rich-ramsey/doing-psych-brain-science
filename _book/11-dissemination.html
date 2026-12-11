@@ -488,27 +488,29 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Use <a href="https://quarto.org/">quarto</a> for everything. It is magical.</p>
+<p>Use <a href="https://quarto.org/">Quarto</a> for everything. It is magical.</p>
 </div>
 </div>
 <p>Dissemination encapsulates something far broader and more diverse than a static PDF journal article. It includes preprints, talks, posters, blog posts, code releases, data deposits, and the various other ways that work leaves the lab and enters the world. It is also the point at which FAIR stops being a plan and hopefully becomes a reality.</p>
 <section id="why-write-scientific-material-in-quarto" class="level2">
 <h2 class="anchored" data-anchor-id="why-write-scientific-material-in-quarto">Why write scientific material in Quarto?</h2>
-<p>Quarto relies on Markdown as a <a href="https://plain-text.co/">plain text format</a> that was designed to be easy to read and write with (see <a href="https://quarto.org/docs/authoring/markdown-basics.html">markdown basics</a> for details). Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs. The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., HTML, PDF, presentation slides etc.). So, there is a clear and obvious separation of the content from the formatting.</p>
+<p>Quarto relies on Markdown as a <a href="https://plain-text.co/">plain text format</a> that was designed to be easy to read and write with (see <a href="https://quarto.org/docs/authoring/markdown-basics.html">markdown basics</a> for details). Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs. The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., HTML, PDF, presentation slides etc.). So, there is a clear and obvious separation of the content from the formatting of the output.</p>
 <p>There are several advantages to writing scientific documents in Quarto:</p>
 <ul>
-<li>it generates fully reproducible documents.</li>
-<li>prose and code (in multiple programming languages) are combined.</li>
-<li>there is easy integration with version control systems that provide a single source of truth.</li>
-<li>collaboration can easily be coordinated via shared access to a repository.</li>
-<li>one common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.</li>
-<li>extensions like <a href="https://github.com/mvuorre/quarto-preprint">quarto-preprint</a> automate the formatting, so you can focus on the content.</li>
-<li>citations are seamlessly integrated.</li>
-<li>it is free and open source.</li>
+<li>The full analysis pipeline (data processing, visualisation and statistical modelling) can live in the same document as the written report.</li>
+<li>Numbers, tables and figures in the text are generated directly from the code, so they update automatically when the data or analysis change, with no copying and pasting between programs.</li>
+<li>The entire document is reproducible, such that anyone with the source files can regenerate the report from the raw data.</li>
+<li>Code can be written in multiple programming languages, such as R, Python and Julia.</li>
+<li>There is easy integration with version control systems that provide a single source of truth.</li>
+<li>Collaboration can easily be coordinated via shared access to a repository.</li>
+<li>One common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.</li>
+<li>Extensions like <a href="https://github.com/mvuorre/quarto-preprint">quarto-preprint</a> automate the formatting, so you can focus on the content.</li>
+<li>Citations are seamlessly integrated.</li>
+<li>It is free and open source.</li>
 </ul>
 <p>And there is one legitimate limitation:</p>
 <ul>
-<li>if your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.</li>
+<li>If your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.</li>
 </ul>
 <p>Here is how we approach this issue. We output a PDF or MS Word document and send it to collaborators and ask for their written feedback. We then incorporate that feedback into the version-controlled manuscript file within the project repository. This process typically relies on the lead author to request feedback, discuss it with the team, and then implement the changes. In practice, this is not an onerous task, and it is no worse than the torture of using track changes in MS Word. Of course, for very large collaborative teams (maybe those spanning 20 or more individuals), I would suggest that a different format is most suitable, such as a shared document, which anyone can edit.</p>
 <p>On balance, for the vast majority of cases in my experience, Quarto is a far superior tool for writing scientific documents when compared to the dominant alternatives.</p>
@@ -727,7 +729,7 @@ Vuorre, M., &amp; Curley, J. P. (2018). Curating <span>Research Assets</span>: <
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/rich-ramsey\.github\.io\/doing-psych-brain-science\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
@@ -1171,7 +1173,7 @@ Vuorre, M., &amp; Curley, J. P. (2018). Curating <span>Research Assets</span>: <
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">## tl;dr</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Use <span class="co">[</span><span class="ot">quarto</span><span class="co">](https://quarto.org/)</span> for everything. It is magical.</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Use <span class="co">[</span><span class="ot">Quarto</span><span class="co">](https://quarto.org/)</span> for everything. It is magical.</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Dissemination encapsulates something far broader and more diverse than a static PDF journal article. </span>
@@ -1183,55 +1185,57 @@ Vuorre, M., &amp; Curley, J. P. (2018). Curating <span>Research Assets</span>: <
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>Quarto relies on Markdown as a <span class="co">[</span><span class="ot">plain text format</span><span class="co">](https://plain-text.co/)</span> that was designed to be easy to read and write with (see <span class="co">[</span><span class="ot">markdown basics</span><span class="co">](https://quarto.org/docs/authoring/markdown-basics.html)</span> for details).</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs.</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., HTML, PDF, presentation slides etc.).</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>So, there is a clear and obvious separation of the content from the formatting. </span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>So, there is a clear and obvious separation of the content from the formatting of the output. </span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>There are several advantages to writing scientific documents in Quarto:</span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>it generates fully reproducible documents.</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>prose and code (in multiple programming languages) are combined.</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>there is easy integration with version control systems that provide a single source of truth.</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>collaboration can easily be coordinated via shared access to a repository.</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>one common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>extensions like <span class="co">[</span><span class="ot">quarto-preprint</span><span class="co">](https://github.com/mvuorre/quarto-preprint)</span> automate the formatting, so you can focus on the content.</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>citations are seamlessly integrated.</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>it is free and open source.</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>And there is one legitimate limitation:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The full analysis pipeline (data processing, visualisation and statistical modelling) can live in the same document as the written report.</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Numbers, tables and figures in the text are generated directly from the code, so they update automatically when the data or analysis change, with no copying and pasting between programs.</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The entire document is reproducible, such that anyone with the source files can regenerate the report from the raw data.</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Code can be written in multiple programming languages, such as R, Python and Julia.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>There is easy integration with version control systems that provide a single source of truth.</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Collaboration can easily be coordinated via shared access to a repository.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>One common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Extensions like <span class="co">[</span><span class="ot">quarto-preprint</span><span class="co">](https://github.com/mvuorre/quarto-preprint)</span> automate the formatting, so you can focus on the content.</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Citations are seamlessly integrated.</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>It is free and open source.</span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>if your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>And there is one legitimate limitation:</span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>Here is how we approach this issue.</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>We output a PDF or MS Word document and send it to collaborators and ask for their written feedback. </span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>We then incorporate that feedback into the version-controlled manuscript file within the project repository.</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>This process typically relies on the lead author to request feedback, discuss it with the team, and then implement the changes.</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>In practice, this is not an onerous task, and it is no worse than the torture of using track changes in MS Word.</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>Of course, for very large collaborative teams (maybe those spanning 20 or more individuals), I would suggest that a different format is most suitable, such as a shared document, which anyone can edit.</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>On balance, for the vast majority of cases in my experience, Quarto is a far superior tool for writing scientific documents when compared to the dominant alternatives.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>If your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Here is how we approach this issue.</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>We output a PDF or MS Word document and send it to collaborators and ask for their written feedback. </span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>We then incorporate that feedback into the version-controlled manuscript file within the project repository.</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>This process typically relies on the lead author to request feedback, discuss it with the team, and then implement the changes.</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>In practice, this is not an onerous task, and it is no worse than the torture of using track changes in MS Word.</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>Of course, for very large collaborative teams (maybe those spanning 20 or more individuals), I would suggest that a different format is most suitable, such as a shared document, which anyone can edit.</span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="fu">## The value of preprints</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>On balance, for the vast majority of cases in my experience, Quarto is a far superior tool for writing scientific documents when compared to the dominant alternatives.</span>
 <span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>For a variety of reasons <span class="co">[</span><span class="ot">@bourneTenSimpleRules2017; @AcceleratingScientificProgress2024; @OpenScienceWhy2024</span><span class="co">]</span>, we preprint all of our scientific papers before we submit them to peer-review journals.</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>Common preprint servers for psychology, neuroscience and related disciplines include <span class="co">[</span><span class="ot">BioRxiv</span><span class="co">](https://www.biorxiv.org/)</span>, <span class="co">[</span><span class="ot">MedRxiv</span><span class="co">](https://www.medrxiv.org/)</span>, <span class="co">[</span><span class="ot">PsyArXiv</span><span class="co">](https://blog.psyarxiv.com/about-psyarxiv/)</span>.</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>Preprints also make possible a different model of scientific publishing, known as publish-review-curate (PRC) <span class="co">[</span><span class="ot">@OpenScienceWhat2024</span><span class="co">]</span>.</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>Under this model, a paper is first made public as a preprint, then reviewed, and then curated or endorsed by a journal or community, with the reviews themselves often made public too (<span class="co">[</span><span class="ot">publish-review-curate.org</span><span class="co">](https://publish-review-curate.org/)</span>).</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>Rather than relying on publishing houses that make extraordinary profits from unpaid scientific labour <span class="co">[</span><span class="ot">@vuorrePublishing2025; @buranyiStaggeringlyProfitableBusiness2017</span><span class="co">]</span>, the PRC model puts values such as transparency first.</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Peer Community In</span><span class="co">](https://peercommunityin.org/)</span> is a good example of how this can work in practice.</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>It is a set of thematic communities that review and recommend preprints, and recommended papers can then be published in the associated <span class="co">[</span><span class="ot">Peer Community Journal</span><span class="co">](https://peercommunityjournal.org/)</span> as diamond open access (free to read and free to publish).</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="fu">## Talks and other formats</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## The value of preprints</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>For a variety of reasons <span class="co">[</span><span class="ot">@bourneTenSimpleRules2017; @AcceleratingScientificProgress2024; @OpenScienceWhy2024</span><span class="co">]</span>, we preprint all of our scientific papers before we submit them to peer-review journals.</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>Common preprint servers for psychology, neuroscience and related disciplines include <span class="co">[</span><span class="ot">BioRxiv</span><span class="co">](https://www.biorxiv.org/)</span>, <span class="co">[</span><span class="ot">MedRxiv</span><span class="co">](https://www.medrxiv.org/)</span>, <span class="co">[</span><span class="ot">PsyArXiv</span><span class="co">](https://blog.psyarxiv.com/about-psyarxiv/)</span>.</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>Preprints also make possible a different model of scientific publishing, known as publish-review-curate (PRC) <span class="co">[</span><span class="ot">@OpenScienceWhat2024</span><span class="co">]</span>.</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>Under this model, a paper is first made public as a preprint, then reviewed, and then curated or endorsed by a journal or community, with the reviews themselves often made public too (<span class="co">[</span><span class="ot">publish-review-curate.org</span><span class="co">](https://publish-review-curate.org/)</span>).</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>Rather than relying on publishing houses that make extraordinary profits from unpaid scientific labour <span class="co">[</span><span class="ot">@vuorrePublishing2025; @buranyiStaggeringlyProfitableBusiness2017</span><span class="co">]</span>, the PRC model puts values such as transparency first.</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Peer Community In</span><span class="co">](https://peercommunityin.org/)</span> is a good example of how this can work in practice.</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>It is a set of thematic communities that review and recommend preprints, and recommended papers can then be published in the associated <span class="co">[</span><span class="ot">Peer Community Journal</span><span class="co">](https://peercommunityjournal.org/)</span> as diamond open access (free to read and free to publish).</span>
 <span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>I started writing talks in Quarto using <span class="co">[</span><span class="ot">Revealjs</span><span class="co">](https://quarto.org/docs/presentations/revealjs/)</span>.</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>This means that slides for <span class="co">[</span><span class="ot">talks</span><span class="co">](https://rich-ramsey.com/talks/)</span> and <span class="co">[</span><span class="ot">teaching</span><span class="co">](https://rich-ramsey.com/teaching/)</span> can be made using a common workflow.</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>You can also write blog posts, websites, and books using the same underlying format.  </span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="fu">## Make the repository public</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="fu">## Talks and other formats</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>I started writing talks in Quarto using <span class="co">[</span><span class="ot">Revealjs</span><span class="co">](https://quarto.org/docs/presentations/revealjs/)</span>.</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>This means that slides for <span class="co">[</span><span class="ot">talks</span><span class="co">](https://rich-ramsey.com/talks/)</span> and <span class="co">[</span><span class="ot">teaching</span><span class="co">](https://rich-ramsey.com/teaching/)</span> can be made using a common workflow.</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>You can also write blog posts, websites, and books using the same underlying format.  </span>
 <span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>If you've followed along with the previous chapters, then this is the point in proceedings that you make the repository public (if it is not already public).</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>This means that you typically turn any private settings to public in GitHub, the OSF or Zenodo, or wherever else you have aspects of your work stored.</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>In practice, however, we find that we work with a public facing repository once we start writing up the paper for submission to a journal <span class="co">[</span><span class="ot">@vuorreCuratingResearchAssets2018</span><span class="co">]</span>.</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="fu">## Make the repository public</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>If you've followed along with the previous chapters, then this is the point in proceedings that you make the repository public (if it is not already public).</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>This means that you typically turn any private settings to public in GitHub, the OSF or Zenodo, or wherever else you have aspects of your work stored.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>In practice, however, we find that we work with a public facing repository once we start writing up the paper for submission to a journal <span class="co">[</span><span class="ot">@vuorreCuratingResearchAssets2018</span><span class="co">]</span>.</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

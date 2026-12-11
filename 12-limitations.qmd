@@ -12,7 +12,7 @@ In this chapter, I consider constraints on the generality of the workflow, as we
 
 The outlined workflow aims to be general enough for a majority of use cases that we come into contact with.
 But I'm sure there are exceptions where the workflow may not transfer so effectively, and which represent necessary constraints on the generality of the proposed workflow [@simonsConstraintsGeneralityCOG2017]. 
-For instance, maybe some research tools, such as MRI, EEG or pupillometry measures, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines.
+For instance, maybe some research tools, such as MRI or EEG, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines.
 This is to be expected. 
 
 This is also where a workflow can be used as a lens to view a data science project through, rather than a toolchain with a handle that gets cranked.

@@ -517,7 +517,7 @@ If the materials used to make scientific claims should be routinely accessible a
 <section id="version-control-backup-and-collaboration" class="level3">
 <h3 class="anchored" data-anchor-id="version-control-backup-and-collaboration">Version control, backup and collaboration</h3>
 <p>In my lab, we use Git to version control all projects, and use GitHub for an online backup of code and to collaborate on projects. If you are unfamiliar with version control software, such as Git, then there are many helpful tutorials online (see <a href="https://happygitwithr.com/">here</a> and <a href="https://www.atlassian.com/git/tutorials">here</a>). And if you use R and R Studio (or Positron), then this paper is particularly helpful <span class="citation" data-cites="vuorreCuratingResearchAssets2018">(<a href="references.html#ref-vuorreCuratingResearchAssets2018" role="doc-biblioref">Vuorre &amp; Curley, 2018</a>)</span>.</p>
-<p>Git is designed primarily for code and limited to relatively small file sizes, but larger files (e.g., data and model objects) can be stored in other data repositories. Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron (previously RStudio), this can make working with data and code so much easier, as well as more efficient and enjoyable. Local projects can be connected to an online repo, in order to iterate and collaborate with colleagues. The online repo can remain private during development, before being made public at a suitable point.</p>
+<p>Git is designed primarily for code and limited to relatively small file sizes, but larger files (e.g., data and model objects) can be stored in other data repositories. Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron or RStudio, this can make working with data and code so much easier, as well as more efficient and enjoyable. Local projects can be connected to an online repo, in order to iterate and collaborate with colleagues. The online repo can remain private during development, before being made public at a suitable point.</p>
 </section>
 <section id="reproducible-pipelines" class="level3">
 <h3 class="anchored" data-anchor-id="reproducible-pipelines">Reproducible pipelines</h3>
@@ -725,7 +725,7 @@ Wiebels, K., &amp; Moreau, D. (2021). Leveraging <span>Containers</span> for <sp
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/rich-ramsey\.github\.io\/doing-psych-brain-science\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
@@ -1217,7 +1217,7 @@ Wiebels, K., &amp; Moreau, D. (2021). Leveraging <span>Containers</span> for <sp
 <span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>And if you use R and R Studio (or Positron), then this paper is particularly helpful <span class="co">[</span><span class="ot">@vuorreCuratingResearchAssets2018</span><span class="co">]</span>.</span>
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>Git is designed primarily for code and limited to relatively small file sizes, but larger files (e.g., data and model objects) can be stored in other data repositories.</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron (previously RStudio), this can make working with data and code so much easier, as well as more efficient and enjoyable.</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>Within an Integrated Development Environment (IDE) that is designed for data science, such as Positron or RStudio, this can make working with data and code so much easier, as well as more efficient and enjoyable.</span>
 <span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>Local projects can be connected to an online repo, in order to iterate and collaborate with colleagues.</span>
 <span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>The online repo can remain private during development, before being made public at a suitable point.</span>
 <span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>

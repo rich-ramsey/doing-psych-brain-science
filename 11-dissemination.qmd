@@ -3,7 +3,7 @@
 ::: {.callout-tip}
 ## tl;dr
 
-Use [quarto](https://quarto.org/) for everything. It is magical.
+Use [Quarto](https://quarto.org/) for everything. It is magical.
 :::
 
 Dissemination encapsulates something far broader and more diverse than a static PDF journal article. 
@@ -15,22 +15,24 @@ It is also the point at which FAIR stops being a plan and hopefully becomes a re
 Quarto relies on Markdown as a [plain text format](https://plain-text.co/) that was designed to be easy to read and write with (see [markdown basics](https://quarto.org/docs/authoring/markdown-basics.html) for details).
 Compared to a word processor like MS Word, the main conceptual distinction is that the source content appears in a different format to the appearance of the document that it outputs.
 The source format is largely plain text and code chunks, whereas the output format depends on what you want to produce (e.g., HTML, PDF, presentation slides etc.).
-So, there is a clear and obvious separation of the content from the formatting. 
+So, there is a clear and obvious separation of the content from the formatting of the output. 
 
 There are several advantages to writing scientific documents in Quarto:
 
-- it generates fully reproducible documents.
-- prose and code (in multiple programming languages) are combined.
-- there is easy integration with version control systems that provide a single source of truth.
-- collaboration can easily be coordinated via shared access to a repository.
-- one common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.
-- extensions like [quarto-preprint](https://github.com/mvuorre/quarto-preprint) automate the formatting, so you can focus on the content.
-- citations are seamlessly integrated.
-- it is free and open source.
+- The full analysis pipeline (data processing, visualisation and statistical modelling) can live in the same document as the written report.
+- Numbers, tables and figures in the text are generated directly from the code, so they update automatically when the data or analysis change, with no copying and pasting between programs.
+- The entire document is reproducible, such that anyone with the source files can regenerate the report from the raw data.
+- Code can be written in multiple programming languages, such as R, Python and Julia.
+- There is easy integration with version control systems that provide a single source of truth.
+- Collaboration can easily be coordinated via shared access to a repository.
+- One common workflow can output to a variety of formats, such as websites, blogs, books, scientific reports, presentations.
+- Extensions like [quarto-preprint](https://github.com/mvuorre/quarto-preprint) automate the formatting, so you can focus on the content.
+- Citations are seamlessly integrated.
+- It is free and open source.
 
 And there is one legitimate limitation:
 
-- if your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.
+- If your collaborators are not familiar with using Quarto and Markdown documents, then it can be less straightforward.
 
 Here is how we approach this issue.
 We output a PDF or MS Word document and send it to collaborators and ask for their written feedback. 
