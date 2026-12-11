@@ -492,7 +492,7 @@ div.csl-indent {
 <p>In this chapter, I consider constraints on the generality of the workflow, as well as some potential barriers to uptake.</p>
 <section id="constraints-on-generality" class="level2">
 <h2 class="anchored" data-anchor-id="constraints-on-generality">Constraints on generality</h2>
-<p>The outlined workflow aims to be general enough for a majority of use cases that we come into contact with. But I’m sure there are exceptions where the workflow may not transfer so effectively, and which represent necessary constraints on the generality of the proposed workflow <span class="citation" data-cites="simonsConstraintsGeneralityCOG2017">(<a href="references.html#ref-simonsConstraintsGeneralityCOG2017" role="doc-biblioref">Simons et al., 2017</a>)</span>. For instance, maybe some research tools, such as MRI, EEG or pupillometry measures, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines. This is to be expected.</p>
+<p>The outlined workflow aims to be general enough for a majority of use cases that we come into contact with. But I’m sure there are exceptions where the workflow may not transfer so effectively, and which represent necessary constraints on the generality of the proposed workflow <span class="citation" data-cites="simonsConstraintsGeneralityCOG2017">(<a href="references.html#ref-simonsConstraintsGeneralityCOG2017" role="doc-biblioref">Simons et al., 2017</a>)</span>. For instance, maybe some research tools, such as MRI or EEG, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines. This is to be expected.</p>
 <p>This is also where a workflow can be used as a lens to view a data science project through, rather than a toolchain with a handle that gets cranked. A one-size-fits-all workflow is unrealistic anyway, given the complex nature of scientific data and associated materials. Instead, a workflow can be seen as a toolkit, aspects of which can be deployed in a variety of contexts and across distinct projects. And one may not use <strong>any</strong> of the tools that I presented, but instead use another set of tools to satisfy the principle that it should be a minimum expectation and routine that scientific materials are reasonably easy to verify.</p>
 </section>
 <section id="barriers-to-uptake" class="level2">
@@ -692,7 +692,7 @@ Simons, D. J., Shoda, Y., &amp; Lindsay, D. S. (2017). Constraints on <span>Gene
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/rich-ramsey\.github\.io\/doing-psych-brain-science\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
@@ -1145,7 +1145,7 @@ Simons, D. J., Shoda, Y., &amp; Lindsay, D. S. (2017). Constraints on <span>Gene
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>The outlined workflow aims to be general enough for a majority of use cases that we come into contact with.</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>But I'm sure there are exceptions where the workflow may not transfer so effectively, and which represent necessary constraints on the generality of the proposed workflow <span class="co">[</span><span class="ot">@simonsConstraintsGeneralityCOG2017</span><span class="co">]</span>. </span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>For instance, maybe some research tools, such as MRI, EEG or pupillometry measures, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines.</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>For instance, maybe some research tools, such as MRI or EEG, generate specialised data formats and/or require specific software (FSL, SPM, EEGLAB) that may impose its own data processing pipelines.</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>This is to be expected. </span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>This is also where a workflow can be used as a lens to view a data science project through, rather than a toolchain with a handle that gets cranked.</span>
