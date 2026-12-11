@@ -14,8 +14,8 @@ library(dplyr)
 library(tidyr)
 library(stringr)
 library(tibble)
-library(knitr)
-library(kableExtra)
+library(tinytable)
+source("_theme-book.R")
 ```
 
 Data management is the least glamorous part of the research workflow and probably one of the most foundational. 
@@ -93,10 +93,8 @@ dat <- crossing(
 # Show the first six rows
 dat |>
   head() |>
-  kable(
-    col.names = c("subj", "item", "condition", "rt", "acc"),
-    align = "lllrr"
-  )
+  tt() |>
+  style_tt(j = c("rt", "acc"), align = "r")
 ```
 
 The dataset has `r nrow(dat)` rows (`r n_distinct(dat$subj)` participants × `r n_distinct(dat$item)` items × `r n_distinct(dat$condition)` conditions) and `r ncol(dat)` variables.
@@ -109,8 +107,6 @@ Every variable is documented with its name, a plain-language label, type and for
 ```{r}
 #| label: tbl-rt-dictionary
 #| tbl-cap: "Data dictionary for the simulated reaction time dataset."
-#| tbl-colwidths: [10, 22, 12, 22, 22, 12]
-#| code-fold: true
 #| message: false
 #| warning: false
 #| echo: false
@@ -151,24 +147,10 @@ tbl <- tibble(
     "primary",
     "primary"
   )
-) |>
-  kable(align = "llllll")
+)
 
-if (is_html_output()) {
-  tbl |>
-    kable_styling(
-      bootstrap_options = c("striped", "hover"),
-      full_width = TRUE
-    ) |>
-    column_spec(1, bold = TRUE, monospace = TRUE, width = "10%") |>
-    column_spec(2, width = "20%") |>
-    column_spec(3, width = "10%") |>
-    column_spec(4, width = "15%") |>
-    column_spec(5, width = "35%") |>
-    column_spec(6, width = "10%")
-} else {
-  tbl
-}
+tt(tbl) |>
+  style_tt(i = "~groupi", j = "Variable", bold = TRUE, monospace = TRUE)
 ```
 
 A few things worth noting about this dictionary:

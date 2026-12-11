@@ -1017,18 +1017,100 @@ What evidence is there available that the measures that you intend to use are bo
 There are many different ways to determine a sample size @lakensSampleSizeJustification2022. And this table from Daniel Laken's paper nicely summarises some of the options (#ref(<tbl-lakens-justification>, supplement: [Table])).
 
 #figure([
-#table(
-  columns: (25%, 75%),
-  align: (left,left,),
-  table.header([Type of Justification], [When is this justification applicable?],),
-  table.hline(),
-  [Measure entire population], [A researcher can specify the entire population, it is finite, and it is possible to measure (almost) every entity in the population.],
-  [Resource constraints], [Limited resources are the primary reason for the choice of the sample size a researcher can collect.],
-  [Accuracy], [The research question focusses on the size of a parameter, and a researcher collects sufficient data to have an estimate with a desired level of accuracy.],
-  [A-priori power analysis], [The research question has the aim to test whether certain effect sizes can be statistically rejected with a desired statistical power.],
-  [Heuristics], [A researcher decides upon the sample size based on a heuristic, general rule or norm that is described in the literature, or communicated orally.],
-  [No justification], [A researcher has no reason to choose a specific sample size, or does not have a clearly specified inferential goal and wants to communicate this honestly.],
-)
+#show figure: set block(breakable: false)
+
+#block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "5_1": 0, "1_0": 1, "3_0": 1, "5_0": 1, "0_0": 2, "2_0": 2, "4_0": 2, "6_0": 2, "0_1": 2, "2_1": 3, "4_1": 3, "6_1": 3
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (25.00%, 75.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 7, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 7, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Type of Justification], [When is this justification applicable?],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[Measure entire population], [A researcher can specify the entire population, it is finite, and it is possible to measure (almost) every entity in the population.],
+[Resource constraints], [Limited resources are the primary reason for the choice of the sample size a researcher can collect.],
+[Accuracy], [The research question focusses on the size of a parameter, and a researcher collects sufficient data to have an estimate with a desired level of accuracy.],
+[A-priori power analysis], [The research question has the aim to test whether certain effect sizes can be statistically rejected with a desired statistical power.],
+[Heuristics], [A researcher decides upon the sample size based on a heuristic, general rule or norm that is described in the literature, or communicated orally.],
+[No justification], [A researcher has no reason to choose a specific sample size, or does not have a clearly specified inferential goal and wants to communicate this honestly.],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
 ], caption: figure.caption(
 position: top, 
 [
@@ -1111,18 +1193,108 @@ As already mentioned in the #ref(<sec-infrastructure>, supplement: [Chapter]) se
 A data dictionary is a standardised way of reporting features of all variables in a dataset. Every person who has worked with behavioural data has at some point encountered a dataset where it is unclear which way round the coding goes. A data dictionary makes that unambiguous. To make this concrete, consider a typical reaction time dataset with five variables. First, I simulate some reaction time data and take a look at the first few rows.
 
 #figure([
-#table(
-  columns: 5,
-  align: (left,left,left,right,right,),
-  table.header([subj], [item], [condition], [rt], [acc],),
-  table.hline(),
-  [01], [01], [congruent], [423], [1],
-  [01], [01], [incongruent], [683], [1],
-  [01], [02], [congruent], [607], [1],
-  [01], [02], [incongruent], [683], [1],
-  [01], [03], [congruent], [554], [1],
-  [01], [03], [incongruent], [688], [1],
-)
+#show figure: set block(breakable: false)
+
+#block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_0": 0, "3_0": 0, "5_0": 0, "1_1": 0, "3_1": 0, "5_1": 0, "1_2": 0, "3_2": 0, "5_2": 0, "1_3": 1, "3_3": 1, "5_3": 1, "1_4": 1, "3_4": 1, "5_4": 1, "0_0": 2, "0_1": 2, "0_2": 2, "0_3": 3, "0_4": 3, "2_0": 4, "4_0": 4, "6_0": 4, "2_1": 4, "4_1": 4, "6_1": 4, "2_2": 4, "4_2": 4, "6_2": 4, "2_3": 5, "4_3": 5, "6_3": 5, "2_4": 5, "4_4": 5, "6_4": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: right,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: right,),
+    (fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: right,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (auto, auto, auto, auto, auto),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 7, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 5, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 7, start: 0, end: 5, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 5, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 5, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[subj], [item], [condition], [rt], [acc],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[01], [01], [congruent], [423], [1],
+[01], [01], [incongruent], [683], [1],
+[01], [02], [congruent], [607], [1],
+[01], [02], [incongruent], [683], [1],
+[01], [03], [congruent], [554], [1],
+[01], [03], [incongruent], [688], [1],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
 ], caption: figure.caption(
 position: top, 
 [
@@ -1139,17 +1311,107 @@ The dataset has 200 rows (10 participants × 10 items × 2 conditions) and 5 var
 Now here is the corresponding data dictionary. Every variable is documented with its name, a plain-language label, type and format, allowable values, units where applicable, and whether it is a primary collected variable or derived from other variables.
 
 #figure([
-#table(
-  columns: (10%, 22%, 12%, 22%, 22%, 12%),
-  align: (left,left,left,left,left,left,),
-  table.header([Variable], [Label], [Type], [Format], [Allowable values], [Origin],),
-  table.hline(),
-  [subj], [Participant identifier], [character], [zero-padded string (e.g.~'01')], [01 -- 10], [primary],
-  [item], [Stimulus item identifier], [character], [zero-padded string (e.g.~'01')], [01 -- 10], [primary],
-  [condition], [Trial condition], [character], [string], [congruent, incongruent], [primary],
-  [rt], [Reaction time], [numeric], [milliseconds (ms)], [positive numeric], [primary],
-  [acc], [Response accuracy], [integer], [binary], [0 = incorrect, 1 = correct], [primary],
-)
+#show figure: set block(breakable: false)
+
+#block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "5_1": 0, "1_2": 0, "3_2": 0, "5_2": 0, "1_3": 0, "3_3": 0, "5_3": 0, "1_4": 0, "3_4": 0, "5_4": 0, "1_5": 0, "3_5": 0, "5_5": 0, "0_0": 1, "0_1": 1, "0_2": 1, "0_3": 1, "0_4": 1, "0_5": 1, "1_0": 2, "3_0": 2, "5_0": 2, "2_0": 3, "4_0": 3, "2_1": 4, "4_1": 4, "2_2": 4, "4_2": 4, "2_3": 4, "4_3": 4, "2_4": 4, "4_4": 4, "2_5": 4, "4_5": 4
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, mono: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, mono: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (auto, auto, auto, auto, auto, auto),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 6, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 6, start: 0, end: 6, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 6, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 5, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 5, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 6, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Variable], [Label], [Type], [Format], [Allowable values], [Origin],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[subj], [Participant identifier], [character], [zero-padded string (e.g. '01')], [01 – 10], [primary],
+[item], [Stimulus item identifier], [character], [zero-padded string (e.g. '01')], [01 – 10], [primary],
+[condition], [Trial condition], [character], [string], [congruent, incongruent], [primary],
+[rt], [Reaction time], [numeric], [milliseconds (ms)], [positive numeric], [primary],
+[acc], [Response accuracy], [integer], [binary], [0 = incorrect, 1 = correct], [primary],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
 ], caption: figure.caption(
 position: top, 
 [
@@ -1248,22 +1510,111 @@ In the following subsections, I outline each of these benefits in a little more 
 #heading(level: 3, numbering: none)[\(1) Syntax for common dplyr verbs]
 <syntax-for-common-dplyr-verbs>
 #figure([
-#table(
-  columns: (15.73%, 44.94%, 39.33%),
-  align: (left,left,left,),
-  table.header([Verb], [Purpose], [Example],),
-  table.hline(),
-  [#NormalTok("filter()");], [Keep rows matching a condition], [#NormalTok("filter(rt > 200)");],
-  [#NormalTok("select()");], [Keep or drop columns by name], [#NormalTok("select(id, condition, rt)");],
-  [#NormalTok("mutate()");], [Create or transform columns], [#NormalTok("mutate(log_rt = log(rt))");],
-  [#NormalTok("summarise()");], [Collapse rows to summary statistics], [#NormalTok("summarise(mean_rt = mean(rt))");],
-  [#NormalTok("arrange()");], [Sort rows by one or more columns], [#NormalTok("arrange(desc(rt))");],
-  [#NormalTok("group_by()");], [Define groups for subsequent operations], [#NormalTok("group_by(participant, condition)");],
-  [#NormalTok("rename()");], [Rename columns], [#NormalTok("rename(response_time = rt)");],
-  [#NormalTok("distinct()");], [Keep unique rows], [#NormalTok("distinct(participant)");],
-  [#NormalTok("count()");], [Count observations by group], [#NormalTok("count(condition)");],
-  [#NormalTok("left_join()");], [Join two data frames by a key column], [#NormalTok("left_join(data, demo, by = 'id')");],
-)
+#show figure: set block(breakable: false)
+
+#block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "5_1": 0, "7_1": 0, "9_1": 0, "0_0": 1, "0_1": 1, "0_2": 1, "2_1": 2, "4_1": 2, "6_1": 2, "8_1": 2, "10_1": 2, "1_0": 3, "3_0": 3, "5_0": 3, "7_0": 3, "9_0": 3, "1_2": 3, "3_2": 3, "5_2": 3, "7_2": 3, "9_2": 3, "2_0": 4, "4_0": 4, "6_0": 4, "8_0": 4, "10_0": 4, "2_2": 4, "4_2": 4, "6_2": 4, "8_2": 4, "10_2": 4
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+    (mono: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (mono: true, fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (16.00%, 38.00%, 46.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 7, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 8, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 9, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 10, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 11, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 3, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 11, start: 0, end: 3, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 3, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 11, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 11, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 11, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 11, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 11, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 11, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Verb], [Purpose], [Example],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[filter()], [Keep rows matching a condition], [`filter(rt > 200)`],
+[select()], [Keep or drop columns by name], [`select(id, condition, rt)`],
+[mutate()], [Create or transform columns], [`mutate(log_rt = log(rt))`],
+[summarise()], [Collapse rows to summary statistics], [`summarise(mean_rt = mean(rt))`],
+[arrange()], [Sort rows by one or more columns], [`arrange(desc(rt))`],
+[group_by()], [Define groups for subsequent operations], [`group_by(participant, condition)`],
+[rename()], [Rename columns], [`rename(response_time = rt)`],
+[distinct()], [Keep unique rows], [`distinct(participant)`],
+[count()], [Count observations by group], [`count(condition)`],
+[left_join()], [Join two data frames by a key column], [`left_join(data, demo, by = 'id')`],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
 ], caption: figure.caption(
 position: top, 
 [

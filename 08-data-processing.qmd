@@ -13,8 +13,8 @@ Learn to love [tidy data](https://tidyr.tidyverse.org/articles/tidy-data.html) a
 library(dplyr)
 library(ggplot2)
 library(palmerpenguins)
-library(knitr)
-library(kableExtra)
+library(tinytable)
+source("_theme-book.R")
 ```
 
 Data processing, which typically involves re-shaping and cleaning data, is where most of the actual work happens and where methods sections can fall somewhat silent. 
@@ -69,16 +69,16 @@ In the following subsections, I outline each of these benefits in a little more 
 #| warning: false
 verbs <- tibble(
   Verb = c(
-    "`filter()`",
-    "`select()`",
-    "`mutate()`",
-    "`summarise()`",
-    "`arrange()`",
-    "`group_by()`",
-    "`rename()`",
-    "`distinct()`",
-    "`count()`",
-    "`left_join()`"
+    "filter()",
+    "select()",
+    "mutate()",
+    "summarise()",
+    "arrange()",
+    "group_by()",
+    "rename()",
+    "distinct()",
+    "count()",
+    "left_join()"
   ),
   Purpose = c(
     "Keep rows matching a condition",
@@ -106,21 +106,8 @@ verbs <- tibble(
   )
 )
 
-tbl <- verbs |>
-  kable(col.names = c("Verb", "Purpose", "Example"))
-
-if (is_html_output()) {
-  tbl |>
-    kable_styling(
-      bootstrap_options = c("striped", "hover", "bordered"),
-      full_width = TRUE,
-      font_size = 14
-    ) |>
-    column_spec(1, monospace = TRUE) |>
-    column_spec(3, monospace = TRUE)
-} else {
-  tbl
-}
+tt(verbs, width = c(0.75, 1.75, 2.1)) |>
+  style_tt(i = "~groupi", j = c("Verb", "Example"), monospace = TRUE)
 ```
 
 ### (2) Piping verbs together {.unnumbered}

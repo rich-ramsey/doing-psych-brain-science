@@ -11,8 +11,8 @@ Spend more time planning, and run fewer experiments [@scheelWhyHypothesisTesters
 #| include: false
 
 library(tibble)
-library(knitr)
-library(kableExtra)
+library(tinytable)
+source("_theme-book.R")
 ```
 
 Planning is the part of the research process that gets surprisingly little attention in methods training in my view, given the impact that it has on everything else that follows. 
@@ -119,8 +119,6 @@ And this table from Daniel Laken's paper nicely summarises some of the options (
 ```{r}
 #| label: tbl-lakens-justification
 #| tbl-cap: "Types of justification for sample size decisions, and when each applies. Adapted from Lakens (2022)."
-#| tbl-colwidths: [25, 75]
-#| code-fold: true
 #| echo: false
 
 lakens_table <- tibble(
@@ -142,19 +140,8 @@ lakens_table <- tibble(
   )
 )
 
-tbl <- lakens_table |> kable(align = "ll")
-
-if (is_html_output()) {
-  tbl |>
-    kable_styling(
-      bootstrap_options = c("striped", "hover"),
-      full_width = TRUE
-    ) |>
-    column_spec(1, bold = TRUE, width = "25%") |>
-    column_spec(2, width = "75%")
-} else {
-  tbl
-}
+tt(lakens_table, width = c(1, 3)) |>
+  style_tt(i = "~groupi", j = 1, bold = TRUE)
 ```
 
 Such considerations do not solely rely on determining the number of participants to test.
