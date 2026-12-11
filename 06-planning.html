@@ -133,8 +133,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
 
 </head>
@@ -568,48 +566,83 @@ div.csl-indent {
 <section id="sampling" class="level2">
 <h2 class="anchored" data-anchor-id="sampling">Sampling</h2>
 <p>There are many different ways to determine a sample size <span class="citation" data-cites="lakensSampleSizeJustification2022">(<a href="references.html#ref-lakensSampleSizeJustification2022" role="doc-biblioref">Lakens, 2022</a>)</span>. And this table from Daniel Laken’s paper nicely summarises some of the options (<a href="#tbl-lakens-justification" class="quarto-xref">Table&nbsp;<span>6.1</span></a>).</p>
-<div class="cell" data-tbl-colwidths="[25,75]">
-<div id="tbl-lakens-justification" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,75]">
+<div class="cell">
+<div id="tbl-lakens-justification" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lakens-justification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.1: Types of justification for sample size decisions, and when each applies. Adapted from Lakens (2022).
 </figcaption>
 <div aria-describedby="tbl-lakens-justification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover cell caption-top table-sm small">
-<thead>
-<tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Type of Justification</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">When is this justification applicable?</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left; width: 25%; font-weight: bold;">Measure entire population</td>
-<td style="text-align: left; width: 75%;">A researcher can specify the entire population, it is finite, and it is possible to measure (almost) every entity in the population.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; width: 25%; font-weight: bold;">Resource constraints</td>
-<td style="text-align: left; width: 75%;">Limited resources are the primary reason for the choice of the sample size a researcher can collect.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; width: 25%; font-weight: bold;">Accuracy</td>
-<td style="text-align: left; width: 75%;">The research question focusses on the size of a parameter, and a researcher collects sufficient data to have an estimate with a desired level of accuracy.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; width: 25%; font-weight: bold;">A-priori power analysis</td>
-<td style="text-align: left; width: 75%;">The research question has the aim to test whether certain effect sizes can be statistically rejected with a desired statistical power.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; width: 25%; font-weight: bold;">Heuristics</td>
-<td style="text-align: left; width: 75%;">A researcher decides upon the sample size based on a heuristic, general rule or norm that is described in the literature, or communicated orally.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; width: 25%; font-weight: bold;">No justification</td>
-<td style="text-align: left; width: 75%;">A researcher has no reason to choose a specific sample size, or does not have a clearly specified inferential goal and wants to communicate this honestly.</td>
-</tr>
-</tbody>
-</table>
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_skkam7gnxlteoq0van67 = TinyTable.createTableFunctions("tinytable_skkam7gnxlteoq0van67");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_natmfv3ji0g8w8xejjyt',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_mocd5qied2e43gd46zf5',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 } ], css_id: 'tinytable_css_ek5o77adcwp4mwoayync',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_skkam7gnxlteoq0van67.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_skkam7gnxlteoq0van67 td.tinytable_css_natmfv3ji0g8w8xejjyt, #tinytable_skkam7gnxlteoq0van67 th.tinytable_css_natmfv3ji0g8w8xejjyt { text-align: left; font-size: 0.9em; width: 75%; }
+    #tinytable_skkam7gnxlteoq0van67 td.tinytable_css_mocd5qied2e43gd46zf5, #tinytable_skkam7gnxlteoq0van67 th.tinytable_css_mocd5qied2e43gd46zf5 { font-weight: bold; text-align: left; font-size: 0.9em; width: 75%; }
+    #tinytable_skkam7gnxlteoq0van67 td.tinytable_css_ek5o77adcwp4mwoayync, #tinytable_skkam7gnxlteoq0van67 th.tinytable_css_ek5o77adcwp4mwoayync { font-weight: bold; text-align: left; font-size: 0.9em; width: 25%; }
+    </style>
+    <div>
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_skkam7gnxlteoq0van67" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Type of Justification</th>
+                <th scope="col" data-row="0" data-col="2">When is this justification applicable?</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Measure entire population</td>
+                  <td data-row="1" data-col="2">A researcher can specify the entire population, it is finite, and it is possible to measure (almost) every entity in the population.</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">Resource constraints</td>
+                  <td data-row="2" data-col="2">Limited resources are the primary reason for the choice of the sample size a researcher can collect.</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Accuracy</td>
+                  <td data-row="3" data-col="2">The research question focusses on the size of a parameter, and a researcher collects sufficient data to have an estimate with a desired level of accuracy.</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">A-priori power analysis</td>
+                  <td data-row="4" data-col="2">The research question has the aim to test whether certain effect sizes can be statistically rejected with a desired statistical power.</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Heuristics</td>
+                  <td data-row="5" data-col="2">A researcher decides upon the sample size based on a heuristic, general rule or norm that is described in the literature, or communicated orally.</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1">No justification</td>
+                  <td data-row="6" data-col="2">A researcher has no reason to choose a specific sample size, or does not have a clearly specified inferential goal and wants to communicate this honestly.</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
@@ -1375,8 +1408,8 @@ Stevenson, N., Donzallaz, M., Innes, R., Forstmann, B., Matzke, D., &amp; Heathc
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"_theme-book.R"</span>)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>Planning is the part of the research process that gets surprisingly little attention in methods training in my view, given the impact that it has on everything else that follows. </span>
@@ -1483,81 +1516,68 @@ Stevenson, N., Donzallaz, M., Innes, R., Forstmann, B., Matzke, D., &amp; Heathc
 <span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-lakens-justification</span></span>
 <span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Types of justification for sample size decisions, and when each applies. Adapted from Lakens (2022)."</span></span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-colwidths: [25, 75]</span></span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>lakens_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Type of Justification</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Measure entire population"</span>,</span>
-<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Resource constraints"</span>,</span>
-<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Accuracy"</span>,</span>
-<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A-priori power analysis"</span>,</span>
-<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Heuristics"</span>,</span>
-<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>    <span class="st">"No justification"</span></span>
-<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">When is this justification applicable?</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A researcher can specify the entire population, it is finite, and it is possible to measure (almost) every entity in the population."</span>,</span>
-<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Limited resources are the primary reason for the choice of the sample size a researcher can collect."</span>,</span>
-<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The research question focusses on the size of a parameter, and a researcher collects sufficient data to have an estimate with a desired level of accuracy."</span>,</span>
-<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The research question has the aim to test whether certain effect sizes can be statistically rejected with a desired statistical power."</span>,</span>
-<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A researcher decides upon the sample size based on a heuristic, general rule or norm that is described in the literature, or communicated orally."</span>,</span>
-<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A researcher has no reason to choose a specific sample size, or does not have a clearly specified inferential goal and wants to communicate this honestly."</span></span>
-<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>tbl <span class="ot">&lt;-</span> lakens_table <span class="sc">|&gt;</span> <span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"ll"</span>)</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>lakens_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Type of Justification</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Measure entire population"</span>,</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Resource constraints"</span>,</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Accuracy"</span>,</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A-priori power analysis"</span>,</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Heuristics"</span>,</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>    <span class="st">"No justification"</span></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">When is this justification applicable?</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A researcher can specify the entire population, it is finite, and it is possible to measure (almost) every entity in the population."</span>,</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Limited resources are the primary reason for the choice of the sample size a researcher can collect."</span>,</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The research question focusses on the size of a parameter, and a researcher collects sufficient data to have an estimate with a desired level of accuracy."</span>,</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The research question has the aim to test whether certain effect sizes can be statistically rejected with a desired statistical power."</span>,</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A researcher decides upon the sample size based on a heuristic, general rule or norm that is described in the literature, or communicated orally."</span>,</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A researcher has no reason to choose a specific sample size, or does not have a clearly specified inferential goal and wants to communicate this honestly."</span></span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a><span class="fu">tt</span>(lakens_table, <span class="at">width =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">i =</span> <span class="st">"~groupi"</span>, <span class="at">j =</span> <span class="dv">1</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is_html_output</span>()) {</span>
-<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>  tbl <span class="sc">|&gt;</span></span>
-<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(</span>
-<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>      <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>),</span>
-<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>      <span class="at">full_width =</span> <span class="cn">TRUE</span></span>
-<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>    <span class="fu">column_spec</span>(<span class="dv">1</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">width =</span> <span class="st">"25%"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>    <span class="fu">column_spec</span>(<span class="dv">2</span>, <span class="at">width =</span> <span class="st">"75%"</span>)</span>
-<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>  tbl</span>
-<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>Such considerations do not solely rely on determining the number of participants to test.</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>They can also rely on the number of data points per participant <span class="co">[</span><span class="ot">@bakerPowerContoursOptimising2021</span><span class="co">]</span>.</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>Therefore, it is the number of observations in relation to your research design that matters.</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>Given that we typically use multi-level models, which account for the nested structure within the data, off the shelf tools like <span class="co">[</span><span class="ot">G\*Power</span><span class="co">](https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower)</span> can only really be useful for a quick-and-dirty estimate.</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>But they have limited value if a more realistic appreciation of data is desired.</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>Instead, most often we find that simulation-based approaches are required.</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a><span class="fu">### Simulation </span></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>I have found the recent rise in popularity of data simulation approaches to be one of the biggest gains to psychology and brain science research in recent years.</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>I think it should become a core component of graduate training.</span>
 <span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>Such considerations do not solely rely on determining the number of participants to test.</span>
-<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>They can also rely on the number of data points per participant <span class="co">[</span><span class="ot">@bakerPowerContoursOptimising2021</span><span class="co">]</span>.</span>
-<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>Therefore, it is the number of observations in relation to your research design that matters.</span>
-<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>Given that we typically use multi-level models, which account for the nested structure within the data, off the shelf tools like <span class="co">[</span><span class="ot">G\*Power</span><span class="co">](https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower)</span> can only really be useful for a quick-and-dirty estimate.</span>
-<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>But they have limited value if a more realistic appreciation of data is desired.</span>
-<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>Instead, most often we find that simulation-based approaches are required.</span>
-<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a><span class="fu">### Simulation </span></span>
-<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>I have found the recent rise in popularity of data simulation approaches to be one of the biggest gains to psychology and brain science research in recent years.</span>
-<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>I think it should become a core component of graduate training.</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>There are many reasons to simulate data throughout different phases of a scientific project <span class="co">[</span><span class="ot">@gelman2024before; @debruineUnderstandingMixedEffectsModels2021</span><span class="co">]</span>. </span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>Lisa DeBruine summarises these reasons in this <span class="co">[</span><span class="ot">talk</span><span class="co">](https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide)</span>.</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>When planning a project, one may use simulation to determine a sample size. </span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>Good examples include Solomon Kurz's blog <span class="co">[</span><span class="ot">posts</span><span class="co">](https://solomonkurz.netlify.app/tags/power/)</span>, and Lisa Debruine's R package <span class="co">[</span><span class="ot">`faux`</span><span class="co">](https://www.scienceverse.org/faux/)</span> <span class="co">[</span><span class="ot">@debruineUnderstandingMixedEffectsModels2021</span><span class="co">]</span>. </span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>In particular, the faux package <span class="co">[</span><span class="ot">vignettes</span><span class="co">](https://www.scienceverse.org/faux/articles/)</span> are excellent resources to get a foothold in the world of data simulation for planning purposes.</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>I have also written up a worked example of planning via simulation in the context of education research, which outlines some key steps in the process (see this book <span class="co">[</span><span class="ot">chapter</span><span class="co">](https://rich-ramsey.github.io/li-lab-workflow/01-planning.html)</span>; @ramsey-education-research-workflow-2026).</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pre-registration</span></span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>Lots has been written about the pros and cons of pre-registration <span class="co">[</span><span class="ot">@krypotosPreregistrationDefinitionAdvantages2022; @p.simmonsPreregistrationWhyHow2021; @nosekPreregistrationHardWorthwhile2019</span><span class="co">]</span>.</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>For instance, pre-registation has several benefits built-in by design as it prevents p-hacking, HARKing, and publication bias, whilst also placing constraints on underpowered studies <span class="co">[</span><span class="ot">@scheelExcessPositiveResults2021; @lakensBenefitsPreregistrationRegistered2024</span><span class="co">]</span>.</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>But it is just one tool, and therefore it has a restrictive use case, which does not apply to all forms of science.</span>
 <span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>There are many reasons to simulate data throughout different phases of a scientific project <span class="co">[</span><span class="ot">@gelman2024before; @debruineUnderstandingMixedEffectsModels2021</span><span class="co">]</span>. </span>
-<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>Lisa DeBruine summarises these reasons in this <span class="co">[</span><span class="ot">talk</span><span class="co">](https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide)</span>.</span>
-<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>When planning a project, one may use simulation to determine a sample size. </span>
-<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>Good examples include Solomon Kurz's blog <span class="co">[</span><span class="ot">posts</span><span class="co">](https://solomonkurz.netlify.app/tags/power/)</span>, and Lisa Debruine's R package <span class="co">[</span><span class="ot">`faux`</span><span class="co">](https://www.scienceverse.org/faux/)</span> <span class="co">[</span><span class="ot">@debruineUnderstandingMixedEffectsModels2021</span><span class="co">]</span>. </span>
-<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>In particular, the faux package <span class="co">[</span><span class="ot">vignettes</span><span class="co">](https://www.scienceverse.org/faux/articles/)</span> are excellent resources to get a foothold in the world of data simulation for planning purposes.</span>
-<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>I have also written up a worked example of planning via simulation in the context of education research, which outlines some key steps in the process (see this book <span class="co">[</span><span class="ot">chapter</span><span class="co">](https://rich-ramsey.github.io/li-lab-workflow/01-planning.html)</span>; @ramsey-education-research-workflow-2026).</span>
-<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pre-registration</span></span>
-<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>Lots has been written about the pros and cons of pre-registration <span class="co">[</span><span class="ot">@krypotosPreregistrationDefinitionAdvantages2022; @p.simmonsPreregistrationWhyHow2021; @nosekPreregistrationHardWorthwhile2019</span><span class="co">]</span>.</span>
-<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>For instance, pre-registation has several benefits built-in by design as it prevents p-hacking, HARKing, and publication bias, whilst also placing constraints on underpowered studies <span class="co">[</span><span class="ot">@scheelExcessPositiveResults2021; @lakensBenefitsPreregistrationRegistered2024</span><span class="co">]</span>.</span>
-<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>But it is just one tool, and therefore it has a restrictive use case, which does not apply to all forms of science.</span>
-<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>My lab has been routinely pre-registering experiments since 2017.</span>
-<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>In our experience, it fundamentally changes the conversation that team members have before running the study.</span>
-<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>The depth of discussion is qualitatively different if you have to address concrete and hard questions before you run the study, and you know that you will be accountable to those decisions after you get the data.</span>
-<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>It often forces a reckoning about the actual aims of the research and/or the resources available. </span>
-<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>In many situations, during the process of drafting a pre-registration, it made us realise that we were not ready or able to run the experiment that we had initially conceived.</span>
-<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>So, we changed the project in substantial ways, or we simply didn't run the study at all.</span>
-<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>Overall, the process has been really beneficial in using resources more efficiently in our view.</span>
-<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>For more of my thoughts on pre-registration, see this book <span class="co">[</span><span class="ot">chapter</span><span class="co">](https://rich-ramsey.github.io/li-lab-workflow/02-prereg.html)</span> <span class="co">[</span><span class="ot">@ramsey-education-research-workflow-2026</span><span class="co">]</span>.</span>
-<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>My lab has been routinely pre-registering experiments since 2017.</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>In our experience, it fundamentally changes the conversation that team members have before running the study.</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>The depth of discussion is qualitatively different if you have to address concrete and hard questions before you run the study, and you know that you will be accountable to those decisions after you get the data.</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>It often forces a reckoning about the actual aims of the research and/or the resources available. </span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>In many situations, during the process of drafting a pre-registration, it made us realise that we were not ready or able to run the experiment that we had initially conceived.</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>So, we changed the project in substantial ways, or we simply didn't run the study at all.</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>Overall, the process has been really beneficial in using resources more efficiently in our view.</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>For more of my thoughts on pre-registration, see this book <span class="co">[</span><span class="ot">chapter</span><span class="co">](https://rich-ramsey.github.io/li-lab-workflow/02-prereg.html)</span> <span class="co">[</span><span class="ot">@ramsey-education-research-workflow-2026</span><span class="co">]</span>.</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

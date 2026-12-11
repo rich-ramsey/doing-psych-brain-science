@@ -133,8 +133,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
 
 </head>
@@ -523,61 +521,98 @@ Table&nbsp;7.1: First six rows of a simulated reaction time dataset.
 </figcaption>
 <div aria-describedby="tbl-rt-head-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">subj</th>
-<th style="text-align: left;">item</th>
-<th style="text-align: left;">condition</th>
-<th style="text-align: right;">rt</th>
-<th style="text-align: right;">acc</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">congruent</td>
-<td style="text-align: right;">423</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">incongruent</td>
-<td style="text-align: right;">683</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">02</td>
-<td style="text-align: left;">congruent</td>
-<td style="text-align: right;">607</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">02</td>
-<td style="text-align: left;">incongruent</td>
-<td style="text-align: right;">683</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">03</td>
-<td style="text-align: left;">congruent</td>
-<td style="text-align: right;">554</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">03</td>
-<td style="text-align: left;">incongruent</td>
-<td style="text-align: right;">688</td>
-<td style="text-align: right;">1</td>
-</tr>
-</tbody>
-</table>
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_ek5o77adcwp4mwoayync = TinyTable.createTableFunctions("tinytable_ek5o77adcwp4mwoayync");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 } ], css_id: 'tinytable_css_t5z4xy0v2pttt5ddifpy',}, 
+          { positions: [ { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_atoa1zz5hrrll3xqox3j',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 } ], css_id: 'tinytable_css_natmfv3ji0g8w8xejjyt',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 } ], css_id: 'tinytable_css_mocd5qied2e43gd46zf5',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_ek5o77adcwp4mwoayync.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_ek5o77adcwp4mwoayync td.tinytable_css_t5z4xy0v2pttt5ddifpy, #tinytable_ek5o77adcwp4mwoayync th.tinytable_css_t5z4xy0v2pttt5ddifpy { text-align: right; font-size: 0.9em }
+    #tinytable_ek5o77adcwp4mwoayync td.tinytable_css_atoa1zz5hrrll3xqox3j, #tinytable_ek5o77adcwp4mwoayync th.tinytable_css_atoa1zz5hrrll3xqox3j { font-weight: bold; text-align: right; font-size: 0.9em }
+    #tinytable_ek5o77adcwp4mwoayync td.tinytable_css_natmfv3ji0g8w8xejjyt, #tinytable_ek5o77adcwp4mwoayync th.tinytable_css_natmfv3ji0g8w8xejjyt { text-align: left; font-size: 0.9em }
+    #tinytable_ek5o77adcwp4mwoayync td.tinytable_css_mocd5qied2e43gd46zf5, #tinytable_ek5o77adcwp4mwoayync th.tinytable_css_mocd5qied2e43gd46zf5 { font-weight: bold; text-align: left; font-size: 0.9em }
+    </style>
+    <div>
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_ek5o77adcwp4mwoayync" style="width: 100%;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">subj</th>
+                <th scope="col" data-row="0" data-col="2">item</th>
+                <th scope="col" data-row="0" data-col="3">condition</th>
+                <th scope="col" data-row="0" data-col="4">rt</th>
+                <th scope="col" data-row="0" data-col="5">acc</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">01</td>
+                  <td data-row="1" data-col="2">01</td>
+                  <td data-row="1" data-col="3">congruent</td>
+                  <td data-row="1" data-col="4">423</td>
+                  <td data-row="1" data-col="5">1</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">01</td>
+                  <td data-row="2" data-col="2">01</td>
+                  <td data-row="2" data-col="3">incongruent</td>
+                  <td data-row="2" data-col="4">683</td>
+                  <td data-row="2" data-col="5">1</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">01</td>
+                  <td data-row="3" data-col="2">02</td>
+                  <td data-row="3" data-col="3">congruent</td>
+                  <td data-row="3" data-col="4">607</td>
+                  <td data-row="3" data-col="5">1</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">01</td>
+                  <td data-row="4" data-col="2">02</td>
+                  <td data-row="4" data-col="3">incongruent</td>
+                  <td data-row="4" data-col="4">683</td>
+                  <td data-row="4" data-col="5">1</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">01</td>
+                  <td data-row="5" data-col="2">03</td>
+                  <td data-row="5" data-col="3">congruent</td>
+                  <td data-row="5" data-col="4">554</td>
+                  <td data-row="5" data-col="5">1</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1">01</td>
+                  <td data-row="6" data-col="2">03</td>
+                  <td data-row="6" data-col="3">incongruent</td>
+                  <td data-row="6" data-col="4">688</td>
+                  <td data-row="6" data-col="5">1</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
@@ -585,68 +620,103 @@ Table&nbsp;7.1: First six rows of a simulated reaction time dataset.
 </div>
 <p>The dataset has 200 rows (10 participants × 10 items × 2 conditions) and 5 variables. Notice that <code>subj</code> and <code>item</code> are zero-padded strings rather than integers. This is a small but important choice that ensures correct alphabetical sorting and avoids accidental arithmetic on ID variables.</p>
 <p>Now here is the corresponding data dictionary. Every variable is documented with its name, a plain-language label, type and format, allowable values, units where applicable, and whether it is a primary collected variable or derived from other variables.</p>
-<div class="cell" data-tbl-colwidths="[10,22,12,22,22,12]">
-<div id="tbl-rt-dictionary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[10,22,12,22,22,12]">
+<div class="cell">
+<div id="tbl-rt-dictionary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rt-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;7.2: Data dictionary for the simulated reaction time dataset.
 </figcaption>
 <div aria-describedby="tbl-rt-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover cell caption-top table-sm small">
-<thead>
-<tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Variable</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Label</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Type</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Format</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Allowable values</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Origin</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left; width: 10%; font-weight: bold; font-family: monospace;">subj</td>
-<td style="text-align: left; width: 20%;">Participant identifier</td>
-<td style="text-align: left; width: 10%;">character</td>
-<td style="text-align: left; width: 15%;">zero-padded string (e.g. '01')</td>
-<td style="text-align: left; width: 35%;">01 – 10</td>
-<td style="text-align: left; width: 10%;">primary</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; width: 10%; font-weight: bold; font-family: monospace;">item</td>
-<td style="text-align: left; width: 20%;">Stimulus item identifier</td>
-<td style="text-align: left; width: 10%;">character</td>
-<td style="text-align: left; width: 15%;">zero-padded string (e.g. '01')</td>
-<td style="text-align: left; width: 35%;">01 – 10</td>
-<td style="text-align: left; width: 10%;">primary</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; width: 10%; font-weight: bold; font-family: monospace;">condition</td>
-<td style="text-align: left; width: 20%;">Trial condition</td>
-<td style="text-align: left; width: 10%;">character</td>
-<td style="text-align: left; width: 15%;">string</td>
-<td style="text-align: left; width: 35%;">congruent, incongruent</td>
-<td style="text-align: left; width: 10%;">primary</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; width: 10%; font-weight: bold; font-family: monospace;">rt</td>
-<td style="text-align: left; width: 20%;">Reaction time</td>
-<td style="text-align: left; width: 10%;">numeric</td>
-<td style="text-align: left; width: 15%;">milliseconds (ms)</td>
-<td style="text-align: left; width: 35%;">positive numeric</td>
-<td style="text-align: left; width: 10%;">primary</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; width: 10%; font-weight: bold; font-family: monospace;">acc</td>
-<td style="text-align: left; width: 20%;">Response accuracy</td>
-<td style="text-align: left; width: 10%;">integer</td>
-<td style="text-align: left; width: 15%;">binary</td>
-<td style="text-align: left; width: 35%;">0 = incorrect, 1 = correct</td>
-<td style="text-align: left; width: 10%;">primary</td>
-</tr>
-</tbody>
-</table>
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_ubd9trnmw4cx9e74rj4l = TinyTable.createTableFunctions("tinytable_ubd9trnmw4cx9e74rj4l");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 }, { i: '1', j: 6 }, { i: '2', j: 6 }, { i: '3', j: 6 }, { i: '4', j: 6 }, { i: '5', j: 6 } ], css_id: 'tinytable_css_35091c6krd5a7chu5tki',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 } ], css_id: 'tinytable_css_wvbb2pfqa7uw0cmo9wol',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_9erhoxjvv6x0l92z41bb',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_ubd9trnmw4cx9e74rj4l.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_ubd9trnmw4cx9e74rj4l td.tinytable_css_35091c6krd5a7chu5tki, #tinytable_ubd9trnmw4cx9e74rj4l th.tinytable_css_35091c6krd5a7chu5tki { text-align: left; font-size: 0.9em }
+    #tinytable_ubd9trnmw4cx9e74rj4l td.tinytable_css_wvbb2pfqa7uw0cmo9wol, #tinytable_ubd9trnmw4cx9e74rj4l th.tinytable_css_wvbb2pfqa7uw0cmo9wol { font-weight: bold; font-family: monospace; text-align: left; font-size: 0.9em }
+    #tinytable_ubd9trnmw4cx9e74rj4l td.tinytable_css_9erhoxjvv6x0l92z41bb, #tinytable_ubd9trnmw4cx9e74rj4l th.tinytable_css_9erhoxjvv6x0l92z41bb { font-weight: bold; text-align: left; font-size: 0.9em }
+    </style>
+    <div>
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_ubd9trnmw4cx9e74rj4l" style="width: 100%;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Variable</th>
+                <th scope="col" data-row="0" data-col="2">Label</th>
+                <th scope="col" data-row="0" data-col="3">Type</th>
+                <th scope="col" data-row="0" data-col="4">Format</th>
+                <th scope="col" data-row="0" data-col="5">Allowable values</th>
+                <th scope="col" data-row="0" data-col="6">Origin</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">subj</td>
+                  <td data-row="1" data-col="2">Participant identifier</td>
+                  <td data-row="1" data-col="3">character</td>
+                  <td data-row="1" data-col="4">zero-padded string (e.g. '01')</td>
+                  <td data-row="1" data-col="5">01 – 10</td>
+                  <td data-row="1" data-col="6">primary</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">item</td>
+                  <td data-row="2" data-col="2">Stimulus item identifier</td>
+                  <td data-row="2" data-col="3">character</td>
+                  <td data-row="2" data-col="4">zero-padded string (e.g. '01')</td>
+                  <td data-row="2" data-col="5">01 – 10</td>
+                  <td data-row="2" data-col="6">primary</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">condition</td>
+                  <td data-row="3" data-col="2">Trial condition</td>
+                  <td data-row="3" data-col="3">character</td>
+                  <td data-row="3" data-col="4">string</td>
+                  <td data-row="3" data-col="5">congruent, incongruent</td>
+                  <td data-row="3" data-col="6">primary</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">rt</td>
+                  <td data-row="4" data-col="2">Reaction time</td>
+                  <td data-row="4" data-col="3">numeric</td>
+                  <td data-row="4" data-col="4">milliseconds (ms)</td>
+                  <td data-row="4" data-col="5">positive numeric</td>
+                  <td data-row="4" data-col="6">primary</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">acc</td>
+                  <td data-row="5" data-col="2">Response accuracy</td>
+                  <td data-row="5" data-col="3">integer</td>
+                  <td data-row="5" data-col="4">binary</td>
+                  <td data-row="5" data-col="5">0 = incorrect, 1 = correct</td>
+                  <td data-row="5" data-col="6">primary</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </figure>
@@ -1313,8 +1383,8 @@ Lewis, C. (2024). <em>Data <span>Management</span> in <span>Large-Scale Educatio
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stringr)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"_theme-book.R"</span>)</span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>Data management is the least glamorous part of the research workflow and probably one of the most foundational. </span>
@@ -1392,111 +1462,93 @@ Lewis, C. (2024). <em>Data <span>Management</span> in <span>Large-Scale Educatio
 <span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the first six rows</span></span>
 <span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>dat <span class="sc">|&gt;</span></span>
 <span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"subj"</span>, <span class="st">"item"</span>, <span class="st">"condition"</span>, <span class="st">"rt"</span>, <span class="st">"acc"</span>),</span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">"lllrr"</span></span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>The dataset has <span class="in">`r nrow(dat)`</span> rows (<span class="in">`r n_distinct(dat$subj)`</span> participants × <span class="in">`r n_distinct(dat$item)`</span> items × <span class="in">`r n_distinct(dat$condition)`</span> conditions) and <span class="in">`r ncol(dat)`</span> variables.</span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>Notice that <span class="in">`subj`</span> and <span class="in">`item`</span> are zero-padded strings rather than integers.</span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>This is a small but important choice that ensures correct alphabetical sorting and avoids accidental arithmetic on ID variables.</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>Now here is the corresponding data dictionary.</span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>Every variable is documented with its name, a plain-language label, type and format, allowable values, units where applicable, and whether it is a primary collected variable or derived from other variables.</span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-rt-dictionary</span></span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Data dictionary for the simulated reaction time dataset."</span></span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-colwidths: [10, 22, 12, 22, 22, 12]</span></span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>tbl <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">"subj"</span>, <span class="st">"item"</span>, <span class="st">"condition"</span>, <span class="st">"rt"</span>, <span class="st">"acc"</span>),</span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>  <span class="at">Label =</span> <span class="fu">c</span>(</span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Participant identifier"</span>,</span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Stimulus item identifier"</span>,</span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Trial condition"</span>,</span>
-<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reaction time"</span>,</span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Response accuracy"</span></span>
-<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>  <span class="at">Type =</span> <span class="fu">c</span>(</span>
-<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>    <span class="st">"character"</span>,</span>
-<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>    <span class="st">"character"</span>,</span>
-<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>    <span class="st">"character"</span>,</span>
-<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>    <span class="st">"numeric"</span>,</span>
-<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>    <span class="st">"integer"</span></span>
-<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>  <span class="at">Format =</span> <span class="fu">c</span>(</span>
-<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zero-padded string (e.g. '01')"</span>,</span>
-<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zero-padded string (e.g. '01')"</span>,</span>
-<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>    <span class="st">"string"</span>,</span>
-<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>    <span class="st">"milliseconds (ms)"</span>,</span>
-<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>    <span class="st">"binary"</span></span>
-<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Allowable values</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>    <span class="st">"01 – 10"</span>,</span>
-<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>    <span class="st">"01 – 10"</span>,</span>
-<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>    <span class="st">"congruent, incongruent"</span>,</span>
-<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>    <span class="st">"positive numeric"</span>,</span>
-<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>    <span class="st">"0 = incorrect, 1 = correct"</span></span>
-<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>  <span class="at">Origin =</span> <span class="fu">c</span>(</span>
-<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span>,</span>
-<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span>,</span>
-<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span>,</span>
-<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span>,</span>
-<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span></span>
-<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"llllll"</span>)</span>
-<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is_html_output</span>()) {</span>
-<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>  tbl <span class="sc">|&gt;</span></span>
-<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(</span>
-<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>      <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>),</span>
-<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>      <span class="at">full_width =</span> <span class="cn">TRUE</span></span>
-<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>    <span class="fu">column_spec</span>(<span class="dv">1</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">monospace =</span> <span class="cn">TRUE</span>, <span class="at">width =</span> <span class="st">"10%"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>    <span class="fu">column_spec</span>(<span class="dv">2</span>, <span class="at">width =</span> <span class="st">"20%"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>    <span class="fu">column_spec</span>(<span class="dv">3</span>, <span class="at">width =</span> <span class="st">"10%"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>    <span class="fu">column_spec</span>(<span class="dv">4</span>, <span class="at">width =</span> <span class="st">"15%"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>    <span class="fu">column_spec</span>(<span class="dv">5</span>, <span class="at">width =</span> <span class="st">"35%"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>    <span class="fu">column_spec</span>(<span class="dv">6</span>, <span class="at">width =</span> <span class="st">"10%"</span>)</span>
-<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>  tbl</span>
-<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>A few things worth noting about this dictionary:</span>
-<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="in">`subj`</span> and <span class="in">`item`</span> columns are documented as character strings, not integers, which reflects how they are actually stored.</span>
-<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="in">`acc`</span> column documents the coding explicitly (0 = incorrect, 1 = correct).</span>
-<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>The dictionary itself should be stored as a plain CSV file alongside the data.</span>
-<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>That way it is machine-readable, version-controlled, and readable by anyone without specialist software.</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">j =</span> <span class="fu">c</span>(<span class="st">"rt"</span>, <span class="st">"acc"</span>), <span class="at">align =</span> <span class="st">"r"</span>)</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>The dataset has <span class="in">`r nrow(dat)`</span> rows (<span class="in">`r n_distinct(dat$subj)`</span> participants × <span class="in">`r n_distinct(dat$item)`</span> items × <span class="in">`r n_distinct(dat$condition)`</span> conditions) and <span class="in">`r ncol(dat)`</span> variables.</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>Notice that <span class="in">`subj`</span> and <span class="in">`item`</span> are zero-padded strings rather than integers.</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>This is a small but important choice that ensures correct alphabetical sorting and avoids accidental arithmetic on ID variables.</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>Now here is the corresponding data dictionary.</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>Every variable is documented with its name, a plain-language label, type and format, allowable values, units where applicable, and whether it is a primary collected variable or derived from other variables.</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-rt-dictionary</span></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Data dictionary for the simulated reaction time dataset."</span></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>tbl <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">"subj"</span>, <span class="st">"item"</span>, <span class="st">"condition"</span>, <span class="st">"rt"</span>, <span class="st">"acc"</span>),</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>  <span class="at">Label =</span> <span class="fu">c</span>(</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Participant identifier"</span>,</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Stimulus item identifier"</span>,</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Trial condition"</span>,</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reaction time"</span>,</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Response accuracy"</span></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>  <span class="at">Type =</span> <span class="fu">c</span>(</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>    <span class="st">"character"</span>,</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>    <span class="st">"character"</span>,</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>    <span class="st">"character"</span>,</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>    <span class="st">"numeric"</span>,</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>    <span class="st">"integer"</span></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>  <span class="at">Format =</span> <span class="fu">c</span>(</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zero-padded string (e.g. '01')"</span>,</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zero-padded string (e.g. '01')"</span>,</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>    <span class="st">"string"</span>,</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>    <span class="st">"milliseconds (ms)"</span>,</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>    <span class="st">"binary"</span></span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Allowable values</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>    <span class="st">"01 – 10"</span>,</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>    <span class="st">"01 – 10"</span>,</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>    <span class="st">"congruent, incongruent"</span>,</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>    <span class="st">"positive numeric"</span>,</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>    <span class="st">"0 = incorrect, 1 = correct"</span></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>  <span class="at">Origin =</span> <span class="fu">c</span>(</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span>,</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span>,</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span>,</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span>,</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>    <span class="st">"primary"</span></span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a><span class="fu">tt</span>(tbl) <span class="sc">|&gt;</span></span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">i =</span> <span class="st">"~groupi"</span>, <span class="at">j =</span> <span class="st">"Variable"</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">monospace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>A few things worth noting about this dictionary:</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="in">`subj`</span> and <span class="in">`item`</span> columns are documented as character strings, not integers, which reflects how they are actually stored.</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="in">`acc`</span> column documents the coding explicitly (0 = incorrect, 1 = correct).</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>The dictionary itself should be stored as a plain CSV file alongside the data.</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>That way it is machine-readable, version-controlled, and readable by anyone without specialist software.</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a><span class="fu">## A style guide</span></span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>Adopting a style guide within a lab aids in standardisation within and across projects. </span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>A style guide simply means consistent and standardised way of doing things, such as naming folder and files.</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>For example, @lewisDataManagementLargeScale2024 suggests being consistent in the following processes:</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Directory structures.</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>File naming.</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Variable naming.</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Assigning variable values.</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Writing code.</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>Although this seems a bit fussy, it makes your data science life so much easier.</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>And like any other standardisation procedure, it makes it so much easier for collaborators, lab members and anyone else to quickly get on board with your data science workflow.</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a><span class="fu">## Open data formats</span></span>
 <span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a><span class="fu">## A style guide</span></span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>Adopting a style guide within a lab aids in standardisation within and across projects. </span>
-<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>A style guide simply means consistent and standardised way of doing things, such as naming folder and files.</span>
-<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>For example, @lewisDataManagementLargeScale2024 suggests being consistent in the following processes:</span>
-<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Directory structures.</span>
-<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>File naming.</span>
-<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Variable naming.</span>
-<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Assigning variable values.</span>
-<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Writing code.</span>
-<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>Although this seems a bit fussy, it makes your data science life so much easier.</span>
-<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>And like any other standardisation procedure, it makes it so much easier for collaborators, lab members and anyone else to quickly get on board with your data science workflow.</span>
-<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a><span class="fu">## Open data formats</span></span>
-<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>Data should be stored in open (non-proprietary) file formats, such as CSV for tabular data, so that they can be accessed by any software.</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>Data should be stored in open (non-proprietary) file formats, such as CSV for tabular data, so that they can be accessed by any software.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
