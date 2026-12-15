@@ -3,6 +3,8 @@ project:
   output-dir: _book
   
 book:
+  cover-image: "book-cover/img/cover-band-bottom.jpg"
+  cover-image-alt: "Book cover: a grey and white husky malamute dog in profile on a woodland path at sunset, above the title Doing Psychological and Brain Science Research"
   sidebar:
     tools:
       - icon: file-pdf

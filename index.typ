@@ -461,7 +461,7 @@
   title: [Doing Psychological and Brain Science Research],
   subtitle: [A Field Report On Scientific Workflows],
   author: "Rich Ramsey",
-  date: "2026-12-11",
+  date: "2026-12-15",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
@@ -581,6 +581,8 @@ Text and figures are licensed under #link("https://creativecommons.org/licenses/
 
 Code licensed under the #link("https://opensource.org/licenses/MIT")[MIT License].
 
+The cover photo is used with permission © Agnė Dankutė & Modestas Eitmantis. It is not covered by the book's CC BY licence.
+
 #heading(level: 2, numbering: none)[Citation]
 <citation>
 Please cite as:
@@ -660,7 +662,7 @@ body_background_color:
 white
 )
 ]
-Checking others' research has a long history. And it is not easy to do. Producing trustworthy scientific material is hard in any domain. Making that material easily accessible and verifiable complicates matters further. And widespread access to tools that make this easier are relatively new. Indeed, the notion of #link("https://www.youtube.com/watch?v=8qzVV7eEiaI")[science as practicing amateur software development] is a reasonably new possibility in the scheme of the history of science. To make this concrete, let's look at a few moments in history.
+The process of checking others' research has a long history in science. And it is not easy to do. Producing trustworthy scientific material is hard in any domain. Making that material easily accessible and verifiable complicates matters further. And widespread access to tools that make this easier are relatively new. Indeed, the notion of #link("https://www.youtube.com/watch?v=8qzVV7eEiaI")[science as practicing amateur software development] is a reasonably new possibility in the scheme of the history of science. To make this concrete, let's look at a few moments in history.
 
 == The emergence of the Royal Society (1600s)
 <the-emergence-of-the-royal-society-1600s>
@@ -1944,9 +1946,9 @@ On balance, for the vast majority of cases in my experience, Quarto is a far sup
 
 == The value of preprints
 <the-value-of-preprints>
-For a variety of reasons @bourneTenSimpleRules2017@AcceleratingScientificProgress2024@OpenScienceWhy2024, we preprint all of our scientific papers before we submit them to peer-review journals. Common preprint servers for psychology, neuroscience and related disciplines include #link("https://www.biorxiv.org/")[BioRxiv], #link("https://www.medrxiv.org/")[MedRxiv], #link("https://blog.psyarxiv.com/about-psyarxiv/")[PsyArXiv].
+For a variety of reasons @bourneTenSimpleRules2017@AcceleratingScientificProgress2024@OpenScienceWhy2024@sternWantBetterScholarly2026, we preprint all of our scientific papers before we submit them to peer-review journals. Common preprint servers for psychology, neuroscience and related disciplines include #link("https://www.biorxiv.org/")[BioRxiv], #link("https://www.medrxiv.org/")[MedRxiv], #link("https://blog.psyarxiv.com/about-psyarxiv/")[PsyArXiv].
 
-Preprints also make possible a different model of scientific publishing, known as publish-review-curate (PRC) @OpenScienceWhat2024. Under this model, a paper is first made public as a preprint, then reviewed, and then curated or endorsed by a journal or community, with the reviews themselves often made public too (#link("https://publish-review-curate.org/")[publish-review-curate.org]). Rather than relying on publishing houses that make extraordinary profits from unpaid scientific labour @vuorrePublishing2025@buranyiStaggeringlyProfitableBusiness2017, the PRC model puts values such as transparency first. #link("https://peercommunityin.org/")[Peer Community In] is a good example of how this can work in practice. It is a set of thematic communities that review and recommend preprints, and recommended papers can then be published in the associated #link("https://peercommunityjournal.org/")[Peer Community Journal] as diamond open access (free to read and free to publish).
+Preprints also make possible a different model of scientific publishing, known as publish-review-curate (PRC) @OpenScienceWhat2024@corkerUnderstandingPublishReviewCuratePRC2024. Under this model, a paper is first made public as a preprint, then reviewed, and then curated or endorsed by a journal or community, with the reviews themselves often made public too (#link("https://publish-review-curate.org/")[publish-review-curate.org]). Rather than relying on publishing houses that make extraordinary profits from unpaid scientific labour @vuorrePublishing2025@buranyiStaggeringlyProfitableBusiness2017, the PRC model puts values such as transparency first. #link("https://peercommunityin.org/")[Peer Community In] is a good example of how this can work in practice. It is a set of thematic communities that review and recommend preprints, and recommended papers can then be published in the associated #link("https://peercommunityjournal.org/")[Peer Community Journal] as diamond open access (free to read and free to publish).
 
 == Talks and other formats
 <talks-and-other-formats>
