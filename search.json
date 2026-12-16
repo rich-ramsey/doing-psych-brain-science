@@ -124,7 +124,7 @@
     "href": "index.html#citation",
     "title": "Doing Psychological and Brain Science Research",
     "section": "Citation",
-    "text": "Citation\nPlease cite as:\nRamsey, R. (2026). Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows. https://rich-ramsey.github.io/doing-psych-brain-science/. doi: TBC\n\n\nShow BibTeX entry\n@book{ramsey-doing-psych-brain-science-2026,\n  title = {Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows},\n  author = {Ramsey, Richard},\n  year = {2026},\n  month = {12},\n  version = {0.9.0},\n  url = {https://rich-ramsey.github.io/doing-psych-brain-science/}\n}",
+    "text": "Citation\nPlease cite as:\nRamsey, R. (2026). Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows. (Version 1.0.0). doi: 10.5281/zenodo.25280063.\n\n\n\nShow BibTeX entry\n@book{ramsey-doing-psych-brain-science-2026,\n  title = {Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows},\n  author = {Ramsey, Richard},\n  year = {2026},\n  month = {12},\n  version   = {1.0.0},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.25280063},\n  url = {https://rich-ramsey.github.io/doing-psych-brain-science/}\n}",
     "crumbs": [
       "Preface"
     ]
