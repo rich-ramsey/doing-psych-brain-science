@@ -587,7 +587,7 @@ The cover photo is used with permission © Agnė Dankutė & Modestas Eitmantis. 
 <citation>
 Please cite as:
 
-Ramsey, R. (2026). #link("https://rich-ramsey.github.io/doing-psych-brain-science/")[#emph[Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows].] (Version 1.0.0). doi: #link("https://doi.org/10.5281/zenodo.25280063")[10.5281/zenodo.25280063].
+Ramsey, R. (2026). #link("https://rich-ramsey.github.io/doing-psych-brain-science/")[#emph[Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows]] (Version 1.0.0). doi: #link("https://doi.org/10.5281/zenodo.25280063")[10.5281/zenodo.25280063].
 
 #link("https://doi.org/10.5281/zenodo.25280063")[#box(image("index_files/mediabag/zenodo.25280063.svg", alt: "DOI"))]
 
