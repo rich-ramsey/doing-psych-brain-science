@@ -19,13 +19,13 @@
 _A Field Report on Scientific Workflows_ \
 Richard Ramsey
 
-Version 0.9.0 · PDF generated #datetime.today().display("[day] [month repr:long] [year]")
+Version 1.0.0 · PDF generated #datetime.today().display("[day] [month repr:long] [year]")
 
 *Online version (definitive):* #link("https://rich-ramsey.github.io/doing-psych-brain-science/") \
 This PDF is a snapshot of the online book. If in doubt, download the latest version.
 
 *Please cite as:* \
-Ramsey, R. (2026). _Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows_ (Version 0.9.0). #link("https://rich-ramsey.github.io/doing-psych-brain-science/")
+Ramsey, R. (2026). _Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows_ (Version 1.0.0). doi: #link("https://doi.org/10.5281/zenodo.25280063")
 
 *Contact:* #link("mailto:git.ramsey@gmail.com")[Email] \
 *Website:* #link("https://rich-ramsey.com")[Lab website] \
