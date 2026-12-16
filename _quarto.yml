@@ -7,9 +7,9 @@ profile:
   
 book:
   title: "Doing Psychological and Brain Science Research"
-  subtitle: "A Field Report On Scientific Workflows"
+  subtitle: "A Field Report on Scientific Workflows"
   author: 
-    - name: "Rich Ramsey"
+    - name: "Richard Ramsey"
       orcid: 0000-0002-0329-2112
       email: git.ramsey@gmail.com
       url: https://rich-ramsey.com

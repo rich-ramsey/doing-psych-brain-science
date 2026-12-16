@@ -17,3 +17,11 @@ Errors, suggestions, and perspectives are welcome via the issue tracker: https:/
 Text and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Code licensed under the [MIT License](https://opensource.org/licenses/MIT).
+
+The cover photo is used with permission © Agnė Dankutė & Modestas Eitmantis. It is not covered by the book's CC BY licence.
+
+## Citation
+
+Please cite as:
+
+Ramsey, R. (2026). *Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows.* [https://rich-ramsey.github.io/doing-psych-brain-science/](https://rich-ramsey.github.io/doing-psych-brain-science/). doi: TBC

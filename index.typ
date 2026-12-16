@@ -459,9 +459,9 @@
 
 #show: book.with(
   title: [Doing Psychological and Brain Science Research],
-  subtitle: [A Field Report On Scientific Workflows],
-  author: "Rich Ramsey",
-  date: "2026-12-15",
+  subtitle: [A Field Report on Scientific Workflows],
+  author: "Richard Ramsey",
+  date: "2026-12-16",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
@@ -587,7 +587,7 @@ The cover photo is used with permission © Agnė Dankutė & Modestas Eitmantis. 
 <citation>
 Please cite as:
 
-Ramsey, R. (2026). #emph[Doing Psychological and Brain Science Research: A Field Report On Scientific Workflows.] #link("https://rich-ramsey.github.io/doing-psych-brain-science/"). doi: TBC
+Ramsey, R. (2026). #emph[Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows.] #link("https://rich-ramsey.github.io/doing-psych-brain-science/"). doi: TBC
 
 #part[Introduction]
 = What's in your head?
