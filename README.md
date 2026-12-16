@@ -26,5 +26,5 @@ Please cite as:
 
 Ramsey, R. (2026). [*Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows*.](https://rich-ramsey.github.io/doing-psych-brain-science/) (Version 1.0.0). doi: [10.5281/zenodo.25280063](https://doi.org/10.5281/zenodo.25280063).
 
-[![](https://zenodo.org/badge/DOI/10.5281/zenodo.25280063.svg){fig-alt="DOI"}](https://doi.org/10.5281/zenodo.25280063)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25280063.svg)](https://doi.org/10.5281/zenodo.25280063)
 
